@@ -1,0 +1,205 @@
+<!doctype html><html lang="sr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Email templates · DB FitLife</title>
+<style>
+body{margin:0;background:#EFE7DA;color:#0F372B;font-family:-apple-system,Helvetica,Arial,sans-serif;padding:20px 16px 60px}
+h1{font-size:24px;margin:0 0 6px} .sub{font-size:14px;color:#4b5d56;margin:0 0 20px;line-height:1.5}
+section{background:#FBF7F1;border:1px solid #ddd3c3;border-radius:18px;padding:16px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 10px} .lab{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#E8392B;margin:12px 0 6px}
+.row{display:flex;gap:8px} input{flex:1;min-width:0;font-size:14px;padding:10px;border:1px solid #ddd3c3;border-radius:10px;background:#fff}
+textarea{width:100%;box-sizing:border-box;height:110px;font-size:11px;font-family:monospace;padding:10px;border:1px solid #ddd3c3;border-radius:10px;background:#fff}
+button{background:#0F372B;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600}
+.big{width:100%;margin-top:8px;padding:14px;background:#E8392B;border-radius:999px}
+</style></head><body>
+<h1>Email templates</h1>
+<p class="sub">Za Supabase → Authentication → Emails → Templates. Tapni <b>Kopiraj</b>, pa nalepi u Supabase (Subject u Subject, email u Message body) i tapni Save.</p>
+
+<section>
+  <h2>1. Confirm signup</h2>
+  <p class="lab">Subject</p>
+  <div class="row"><input id="s0" readonly value="DB FitLife | Potvrdi email · Confirm your email"><button onclick="cp('s0',this)">Kopiraj</button></div>
+  <p class="lab">Message body</p>
+  <textarea id="b0" readonly>&lt;!doctype html&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;DB FitLife&lt;/title&gt;&lt;/head&gt;
+&lt;body style=&quot;margin:0;padding:0;background:#EFE7DA;&quot;&gt;
+&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; style=&quot;background:#EFE7DA;&quot;&gt;
+  &lt;tr&gt;&lt;td align=&quot;center&quot; style=&quot;padding:28px 14px;&quot;&gt;
+    &lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; style=&quot;max-width:520px;&quot;&gt;
+      &lt;tr&gt;&lt;td align=&quot;center&quot; style=&quot;background:#0F372B;border-radius:22px 22px 0 0;padding:30px 20px 26px;&quot;&gt;
+        &lt;span style=&quot;font-family:Georgia,&#x27;Times New Roman&#x27;,serif;font-size:40px;color:#E8392B;&quot;&gt;D&lt;/span&gt;&lt;span style=&quot;font-family:Georgia,serif;font-size:40px;color:#7d968c;font-style:italic;&quot;&gt;/&lt;/span&gt;&lt;span style=&quot;font-family:Georgia,serif;font-size:40px;color:#EFE7DA;font-style:italic;&quot;&gt;B&lt;/span&gt;
+        &lt;p style=&quot;margin:8px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#cfc6b8;&quot;&gt;Dalila Bahtijarevic · FitLife Coach&lt;/p&gt;
+      &lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td style=&quot;background:#FBF7F1;border-radius:0 0 22px 22px;padding:34px 30px 32px;&quot;&gt;{{ if eq .Data.lang &quot;de&quot; }}
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#E8392B;&quot;&gt;DB FitLife&lt;/p&gt;
+          &lt;h1 style=&quot;margin:0 0 18px;font-family:Georgia,&#x27;Times New Roman&#x27;,serif;font-weight:normal;font-size:32px;line-height:1.15;color:#0F372B;&quot;&gt;Willkommen bei DB FitLife&lt;/h1&gt;
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#0F372B;&quot;&gt;Hallo{{ if .Data.name }} {{ .Data.name }}{{ end }},&lt;/p&gt;
+          &lt;p style=&quot;margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#3d4f48;&quot;&gt;Nur noch ein Schritt. Bestätige deine E-Mail und du bekommst sofort deinen persönlichen Plan: Kalorien, Mahlzeiten und Trainings, abgestimmt auf dich.&lt;/p&gt;
+          &lt;table role=&quot;presentation&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-radius:999px;background:#E8392B;&quot;&gt;
+            &lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;display:inline-block;padding:16px 34px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;text-decoration:none;border-radius:999px;&quot;&gt;E-Mail bestätigen&lt;/a&gt;
+          &lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+          &lt;p style=&quot;margin:28px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#6b7a74;&quot;&gt;Wenn du kein Konto erstellt hast, kannst du diese E-Mail ignorieren.&lt;/p&gt;
+          &lt;p style=&quot;margin:22px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#0F372B;&quot;&gt;Bis gleich,&lt;br&gt;&lt;span style=&quot;font-family:Georgia,serif;font-style:italic;font-size:20px;color:#E8392B;&quot;&gt;Dalila&lt;/span&gt;&lt;/p&gt;
+          &lt;p style=&quot;margin:26px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;color:#8a968f;&quot;&gt;Falls der Button nicht funktioniert, kopiere diesen Link in den Browser:&lt;br&gt;&lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;color:#0F372B;word-break:break-all;&quot;&gt;{{ .ConfirmationURL }}&lt;/a&gt;&lt;/p&gt;
+          {{ else if eq .Data.lang &quot;en&quot; }}
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#E8392B;&quot;&gt;DB FitLife&lt;/p&gt;
+          &lt;h1 style=&quot;margin:0 0 18px;font-family:Georgia,&#x27;Times New Roman&#x27;,serif;font-weight:normal;font-size:32px;line-height:1.15;color:#0F372B;&quot;&gt;Welcome to DB FitLife&lt;/h1&gt;
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#0F372B;&quot;&gt;Hi{{ if .Data.name }} {{ .Data.name }}{{ end }},&lt;/p&gt;
+          &lt;p style=&quot;margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#3d4f48;&quot;&gt;Just one more step. Confirm your email and get your personal plan right away: calories, meals and workouts made for you.&lt;/p&gt;
+          &lt;table role=&quot;presentation&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-radius:999px;background:#E8392B;&quot;&gt;
+            &lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;display:inline-block;padding:16px 34px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;text-decoration:none;border-radius:999px;&quot;&gt;Confirm email&lt;/a&gt;
+          &lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+          &lt;p style=&quot;margin:28px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#6b7a74;&quot;&gt;If you didn&#x27;t create an account, you can ignore this email.&lt;/p&gt;
+          &lt;p style=&quot;margin:22px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#0F372B;&quot;&gt;See you inside,&lt;br&gt;&lt;span style=&quot;font-family:Georgia,serif;font-style:italic;font-size:20px;color:#E8392B;&quot;&gt;Dalila&lt;/span&gt;&lt;/p&gt;
+          &lt;p style=&quot;margin:26px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;color:#8a968f;&quot;&gt;If the button doesn&#x27;t work, copy this link into your browser:&lt;br&gt;&lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;color:#0F372B;word-break:break-all;&quot;&gt;{{ .ConfirmationURL }}&lt;/a&gt;&lt;/p&gt;
+          {{ else }}
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#E8392B;&quot;&gt;DB FitLife&lt;/p&gt;
+          &lt;h1 style=&quot;margin:0 0 18px;font-family:Georgia,&#x27;Times New Roman&#x27;,serif;font-weight:normal;font-size:32px;line-height:1.15;color:#0F372B;&quot;&gt;Dobrodošla u DB FitLife&lt;/h1&gt;
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#0F372B;&quot;&gt;Zdravo{{ if .Data.name }} {{ .Data.name }}{{ end }},&lt;/p&gt;
+          &lt;p style=&quot;margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#3d4f48;&quot;&gt;Još samo jedan korak. Potvrdi svoj email i odmah dobijaš svoj lični plan: kalorije, obroke i treninge prilagođene tebi.&lt;/p&gt;
+          &lt;table role=&quot;presentation&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-radius:999px;background:#E8392B;&quot;&gt;
+            &lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;display:inline-block;padding:16px 34px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;text-decoration:none;border-radius:999px;&quot;&gt;Potvrdi email&lt;/a&gt;
+          &lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+          &lt;p style=&quot;margin:28px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#6b7a74;&quot;&gt;Ako nisi ti napravila nalog, slobodno ignoriši ovaj email.&lt;/p&gt;
+          &lt;p style=&quot;margin:22px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#0F372B;&quot;&gt;Vidimo se unutra,&lt;br&gt;&lt;span style=&quot;font-family:Georgia,serif;font-style:italic;font-size:20px;color:#E8392B;&quot;&gt;Dalila&lt;/span&gt;&lt;/p&gt;
+          &lt;p style=&quot;margin:26px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;color:#8a968f;&quot;&gt;Ako dugme ne radi, kopiraj ovaj link u browser:&lt;br&gt;&lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;color:#0F372B;word-break:break-all;&quot;&gt;{{ .ConfirmationURL }}&lt;/a&gt;&lt;/p&gt;
+          {{ end }}
+      &lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td align=&quot;center&quot; style=&quot;padding:20px 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.6;color:#7d8a84;&quot;&gt;
+        &lt;a href=&quot;https://dbfitlife.com&quot; style=&quot;color:#0F372B;text-decoration:none;font-weight:bold;&quot;&gt;dbfitlife.com&lt;/a&gt; · Instagram &lt;a href=&quot;https://www.instagram.com/dalilafitlife/&quot; style=&quot;color:#0F372B;text-decoration:none;&quot;&gt;@dalilafitlife&lt;/a&gt;&lt;br&gt;
+        Strong body. Strong mind. Better life.
+      &lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;/body&gt;&lt;/html&gt;
+</textarea>
+  <button class="big" onclick="cp('b0',this)">Kopiraj email</button>
+</section>
+<section>
+  <h2>2. Reset Password</h2>
+  <p class="lab">Subject</p>
+  <div class="row"><input id="s1" readonly value="DB FitLife | Nova lozinka · New password"><button onclick="cp('s1',this)">Kopiraj</button></div>
+  <p class="lab">Message body</p>
+  <textarea id="b1" readonly>&lt;!doctype html&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;DB FitLife&lt;/title&gt;&lt;/head&gt;
+&lt;body style=&quot;margin:0;padding:0;background:#EFE7DA;&quot;&gt;
+&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; style=&quot;background:#EFE7DA;&quot;&gt;
+  &lt;tr&gt;&lt;td align=&quot;center&quot; style=&quot;padding:28px 14px;&quot;&gt;
+    &lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; style=&quot;max-width:520px;&quot;&gt;
+      &lt;tr&gt;&lt;td align=&quot;center&quot; style=&quot;background:#0F372B;border-radius:22px 22px 0 0;padding:30px 20px 26px;&quot;&gt;
+        &lt;span style=&quot;font-family:Georgia,&#x27;Times New Roman&#x27;,serif;font-size:40px;color:#E8392B;&quot;&gt;D&lt;/span&gt;&lt;span style=&quot;font-family:Georgia,serif;font-size:40px;color:#7d968c;font-style:italic;&quot;&gt;/&lt;/span&gt;&lt;span style=&quot;font-family:Georgia,serif;font-size:40px;color:#EFE7DA;font-style:italic;&quot;&gt;B&lt;/span&gt;
+        &lt;p style=&quot;margin:8px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#cfc6b8;&quot;&gt;Dalila Bahtijarevic · FitLife Coach&lt;/p&gt;
+      &lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td style=&quot;background:#FBF7F1;border-radius:0 0 22px 22px;padding:34px 30px 32px;&quot;&gt;{{ if eq .Data.lang &quot;de&quot; }}
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#E8392B;&quot;&gt;DB FitLife&lt;/p&gt;
+          &lt;h1 style=&quot;margin:0 0 18px;font-family:Georgia,&#x27;Times New Roman&#x27;,serif;font-weight:normal;font-size:32px;line-height:1.15;color:#0F372B;&quot;&gt;Neues Passwort&lt;/h1&gt;
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#0F372B;&quot;&gt;Hallo{{ if .Data.name }} {{ .Data.name }}{{ end }},&lt;/p&gt;
+          &lt;p style=&quot;margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#3d4f48;&quot;&gt;Wir haben eine Anfrage erhalten, das Passwort deines DB FitLife Kontos zu ändern. Klicke unten und wähle ein neues Passwort.&lt;/p&gt;
+          &lt;table role=&quot;presentation&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-radius:999px;background:#E8392B;&quot;&gt;
+            &lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;display:inline-block;padding:16px 34px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;text-decoration:none;border-radius:999px;&quot;&gt;Neues Passwort festlegen&lt;/a&gt;
+          &lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+          &lt;p style=&quot;margin:28px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#6b7a74;&quot;&gt;Wenn du das nicht angefordert hast, ignoriere diese E-Mail. Dein Passwort bleibt gleich.&lt;/p&gt;
+          &lt;p style=&quot;margin:22px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#0F372B;&quot;&gt;Bis gleich,&lt;br&gt;&lt;span style=&quot;font-family:Georgia,serif;font-style:italic;font-size:20px;color:#E8392B;&quot;&gt;Dalila&lt;/span&gt;&lt;/p&gt;
+          &lt;p style=&quot;margin:26px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;color:#8a968f;&quot;&gt;Falls der Button nicht funktioniert, kopiere diesen Link in den Browser:&lt;br&gt;&lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;color:#0F372B;word-break:break-all;&quot;&gt;{{ .ConfirmationURL }}&lt;/a&gt;&lt;/p&gt;
+          {{ else if eq .Data.lang &quot;en&quot; }}
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#E8392B;&quot;&gt;DB FitLife&lt;/p&gt;
+          &lt;h1 style=&quot;margin:0 0 18px;font-family:Georgia,&#x27;Times New Roman&#x27;,serif;font-weight:normal;font-size:32px;line-height:1.15;color:#0F372B;&quot;&gt;New password&lt;/h1&gt;
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#0F372B;&quot;&gt;Hi{{ if .Data.name }} {{ .Data.name }}{{ end }},&lt;/p&gt;
+          &lt;p style=&quot;margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#3d4f48;&quot;&gt;We received a request to change the password of your DB FitLife account. Tap the button below to choose a new one.&lt;/p&gt;
+          &lt;table role=&quot;presentation&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-radius:999px;background:#E8392B;&quot;&gt;
+            &lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;display:inline-block;padding:16px 34px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;text-decoration:none;border-radius:999px;&quot;&gt;Set new password&lt;/a&gt;
+          &lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+          &lt;p style=&quot;margin:28px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#6b7a74;&quot;&gt;If you didn&#x27;t ask for this, ignore this email. Your password stays the same.&lt;/p&gt;
+          &lt;p style=&quot;margin:22px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#0F372B;&quot;&gt;See you inside,&lt;br&gt;&lt;span style=&quot;font-family:Georgia,serif;font-style:italic;font-size:20px;color:#E8392B;&quot;&gt;Dalila&lt;/span&gt;&lt;/p&gt;
+          &lt;p style=&quot;margin:26px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;color:#8a968f;&quot;&gt;If the button doesn&#x27;t work, copy this link into your browser:&lt;br&gt;&lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;color:#0F372B;word-break:break-all;&quot;&gt;{{ .ConfirmationURL }}&lt;/a&gt;&lt;/p&gt;
+          {{ else }}
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#E8392B;&quot;&gt;DB FitLife&lt;/p&gt;
+          &lt;h1 style=&quot;margin:0 0 18px;font-family:Georgia,&#x27;Times New Roman&#x27;,serif;font-weight:normal;font-size:32px;line-height:1.15;color:#0F372B;&quot;&gt;Nova lozinka&lt;/h1&gt;
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#0F372B;&quot;&gt;Zdravo{{ if .Data.name }} {{ .Data.name }}{{ end }},&lt;/p&gt;
+          &lt;p style=&quot;margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#3d4f48;&quot;&gt;Primili smo zahtev za promenu lozinke na tvom DB FitLife nalogu. Klikni dugme ispod i izaberi novu lozinku.&lt;/p&gt;
+          &lt;table role=&quot;presentation&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-radius:999px;background:#E8392B;&quot;&gt;
+            &lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;display:inline-block;padding:16px 34px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;text-decoration:none;border-radius:999px;&quot;&gt;Postavi novu lozinku&lt;/a&gt;
+          &lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+          &lt;p style=&quot;margin:28px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#6b7a74;&quot;&gt;Ako nisi tražila novu lozinku, ignoriši ovaj email. Tvoja lozinka ostaje ista.&lt;/p&gt;
+          &lt;p style=&quot;margin:22px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#0F372B;&quot;&gt;Vidimo se unutra,&lt;br&gt;&lt;span style=&quot;font-family:Georgia,serif;font-style:italic;font-size:20px;color:#E8392B;&quot;&gt;Dalila&lt;/span&gt;&lt;/p&gt;
+          &lt;p style=&quot;margin:26px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;color:#8a968f;&quot;&gt;Ako dugme ne radi, kopiraj ovaj link u browser:&lt;br&gt;&lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;color:#0F372B;word-break:break-all;&quot;&gt;{{ .ConfirmationURL }}&lt;/a&gt;&lt;/p&gt;
+          {{ end }}
+      &lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td align=&quot;center&quot; style=&quot;padding:20px 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.6;color:#7d8a84;&quot;&gt;
+        &lt;a href=&quot;https://dbfitlife.com&quot; style=&quot;color:#0F372B;text-decoration:none;font-weight:bold;&quot;&gt;dbfitlife.com&lt;/a&gt; · Instagram &lt;a href=&quot;https://www.instagram.com/dalilafitlife/&quot; style=&quot;color:#0F372B;text-decoration:none;&quot;&gt;@dalilafitlife&lt;/a&gt;&lt;br&gt;
+        Strong body. Strong mind. Better life.
+      &lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;/body&gt;&lt;/html&gt;
+</textarea>
+  <button class="big" onclick="cp('b1',this)">Kopiraj email</button>
+</section>
+<section>
+  <h2>3. Change Email Address</h2>
+  <p class="lab">Subject</p>
+  <div class="row"><input id="s2" readonly value="DB FitLife | Potvrdi novi email · Confirm new email"><button onclick="cp('s2',this)">Kopiraj</button></div>
+  <p class="lab">Message body</p>
+  <textarea id="b2" readonly>&lt;!doctype html&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;DB FitLife&lt;/title&gt;&lt;/head&gt;
+&lt;body style=&quot;margin:0;padding:0;background:#EFE7DA;&quot;&gt;
+&lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; style=&quot;background:#EFE7DA;&quot;&gt;
+  &lt;tr&gt;&lt;td align=&quot;center&quot; style=&quot;padding:28px 14px;&quot;&gt;
+    &lt;table role=&quot;presentation&quot; width=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot; style=&quot;max-width:520px;&quot;&gt;
+      &lt;tr&gt;&lt;td align=&quot;center&quot; style=&quot;background:#0F372B;border-radius:22px 22px 0 0;padding:30px 20px 26px;&quot;&gt;
+        &lt;span style=&quot;font-family:Georgia,&#x27;Times New Roman&#x27;,serif;font-size:40px;color:#E8392B;&quot;&gt;D&lt;/span&gt;&lt;span style=&quot;font-family:Georgia,serif;font-size:40px;color:#7d968c;font-style:italic;&quot;&gt;/&lt;/span&gt;&lt;span style=&quot;font-family:Georgia,serif;font-size:40px;color:#EFE7DA;font-style:italic;&quot;&gt;B&lt;/span&gt;
+        &lt;p style=&quot;margin:8px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#cfc6b8;&quot;&gt;Dalila Bahtijarevic · FitLife Coach&lt;/p&gt;
+      &lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td style=&quot;background:#FBF7F1;border-radius:0 0 22px 22px;padding:34px 30px 32px;&quot;&gt;{{ if eq .Data.lang &quot;de&quot; }}
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#E8392B;&quot;&gt;DB FitLife&lt;/p&gt;
+          &lt;h1 style=&quot;margin:0 0 18px;font-family:Georgia,&#x27;Times New Roman&#x27;,serif;font-weight:normal;font-size:32px;line-height:1.15;color:#0F372B;&quot;&gt;Neue E-Mail bestätigen&lt;/h1&gt;
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#0F372B;&quot;&gt;Hallo{{ if .Data.name }} {{ .Data.name }}{{ end }},&lt;/p&gt;
+          &lt;p style=&quot;margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#3d4f48;&quot;&gt;Für dein DB FitLife Konto wurde eine Änderung der E-Mail auf {{ .NewEmail }} angefordert. Bestätige, dass das deine neue Adresse ist.&lt;/p&gt;
+          &lt;table role=&quot;presentation&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-radius:999px;background:#E8392B;&quot;&gt;
+            &lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;display:inline-block;padding:16px 34px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;text-decoration:none;border-radius:999px;&quot;&gt;Neue E-Mail bestätigen&lt;/a&gt;
+          &lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+          &lt;p style=&quot;margin:28px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#6b7a74;&quot;&gt;Wenn du das nicht angefordert hast, ignoriere diese E-Mail.&lt;/p&gt;
+          &lt;p style=&quot;margin:22px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#0F372B;&quot;&gt;Bis gleich,&lt;br&gt;&lt;span style=&quot;font-family:Georgia,serif;font-style:italic;font-size:20px;color:#E8392B;&quot;&gt;Dalila&lt;/span&gt;&lt;/p&gt;
+          &lt;p style=&quot;margin:26px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;color:#8a968f;&quot;&gt;Falls der Button nicht funktioniert, kopiere diesen Link in den Browser:&lt;br&gt;&lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;color:#0F372B;word-break:break-all;&quot;&gt;{{ .ConfirmationURL }}&lt;/a&gt;&lt;/p&gt;
+          {{ else if eq .Data.lang &quot;en&quot; }}
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#E8392B;&quot;&gt;DB FitLife&lt;/p&gt;
+          &lt;h1 style=&quot;margin:0 0 18px;font-family:Georgia,&#x27;Times New Roman&#x27;,serif;font-weight:normal;font-size:32px;line-height:1.15;color:#0F372B;&quot;&gt;Confirm your new email&lt;/h1&gt;
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#0F372B;&quot;&gt;Hi{{ if .Data.name }} {{ .Data.name }}{{ end }},&lt;/p&gt;
+          &lt;p style=&quot;margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#3d4f48;&quot;&gt;A change of the email on your DB FitLife account to {{ .NewEmail }} was requested. Confirm it&#x27;s your new address.&lt;/p&gt;
+          &lt;table role=&quot;presentation&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-radius:999px;background:#E8392B;&quot;&gt;
+            &lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;display:inline-block;padding:16px 34px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;text-decoration:none;border-radius:999px;&quot;&gt;Confirm new email&lt;/a&gt;
+          &lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+          &lt;p style=&quot;margin:28px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#6b7a74;&quot;&gt;If you didn&#x27;t ask for this, ignore this email.&lt;/p&gt;
+          &lt;p style=&quot;margin:22px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#0F372B;&quot;&gt;See you inside,&lt;br&gt;&lt;span style=&quot;font-family:Georgia,serif;font-style:italic;font-size:20px;color:#E8392B;&quot;&gt;Dalila&lt;/span&gt;&lt;/p&gt;
+          &lt;p style=&quot;margin:26px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;color:#8a968f;&quot;&gt;If the button doesn&#x27;t work, copy this link into your browser:&lt;br&gt;&lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;color:#0F372B;word-break:break-all;&quot;&gt;{{ .ConfirmationURL }}&lt;/a&gt;&lt;/p&gt;
+          {{ else }}
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#E8392B;&quot;&gt;DB FitLife&lt;/p&gt;
+          &lt;h1 style=&quot;margin:0 0 18px;font-family:Georgia,&#x27;Times New Roman&#x27;,serif;font-weight:normal;font-size:32px;line-height:1.15;color:#0F372B;&quot;&gt;Potvrdi novi email&lt;/h1&gt;
+          &lt;p style=&quot;margin:0 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#0F372B;&quot;&gt;Zdravo{{ if .Data.name }} {{ .Data.name }}{{ end }},&lt;/p&gt;
+          &lt;p style=&quot;margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#3d4f48;&quot;&gt;Zatražena je promena email adrese na tvom DB FitLife nalogu na {{ .NewEmail }}. Potvrdi da je to tvoja nova adresa.&lt;/p&gt;
+          &lt;table role=&quot;presentation&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot; border=&quot;0&quot;&gt;&lt;tr&gt;&lt;td style=&quot;border-radius:999px;background:#E8392B;&quot;&gt;
+            &lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;display:inline-block;padding:16px 34px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;text-decoration:none;border-radius:999px;&quot;&gt;Potvrdi novi email&lt;/a&gt;
+          &lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+          &lt;p style=&quot;margin:28px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#6b7a74;&quot;&gt;Ako nisi ti tražila promenu, ignoriši ovaj email.&lt;/p&gt;
+          &lt;p style=&quot;margin:22px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#0F372B;&quot;&gt;Vidimo se unutra,&lt;br&gt;&lt;span style=&quot;font-family:Georgia,serif;font-style:italic;font-size:20px;color:#E8392B;&quot;&gt;Dalila&lt;/span&gt;&lt;/p&gt;
+          &lt;p style=&quot;margin:26px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.5;color:#8a968f;&quot;&gt;Ako dugme ne radi, kopiraj ovaj link u browser:&lt;br&gt;&lt;a href=&quot;{{ .ConfirmationURL }}&quot; style=&quot;color:#0F372B;word-break:break-all;&quot;&gt;{{ .ConfirmationURL }}&lt;/a&gt;&lt;/p&gt;
+          {{ end }}
+      &lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td align=&quot;center&quot; style=&quot;padding:20px 10px 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.6;color:#7d8a84;&quot;&gt;
+        &lt;a href=&quot;https://dbfitlife.com&quot; style=&quot;color:#0F372B;text-decoration:none;font-weight:bold;&quot;&gt;dbfitlife.com&lt;/a&gt; · Instagram &lt;a href=&quot;https://www.instagram.com/dalilafitlife/&quot; style=&quot;color:#0F372B;text-decoration:none;&quot;&gt;@dalilafitlife&lt;/a&gt;&lt;br&gt;
+        Strong body. Strong mind. Better life.
+      &lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;/body&gt;&lt;/html&gt;
+</textarea>
+  <button class="big" onclick="cp('b2',this)">Kopiraj email</button>
+</section>
+<script>
+function cp(id,btn){var el=document.getElementById(id);var t=el.value;
+ function ok(){var o=btn.textContent;btn.textContent="✓ Kopirano";setTimeout(function(){btn.textContent=o},1800)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb()})}else fb();
+ function fb(){el.removeAttribute('readonly');el.focus();el.select();el.setSelectionRange(0,t.length);try{document.execCommand('copy');ok()}catch(e){}el.setAttribute('readonly','')}
+}
+</script></body></html>

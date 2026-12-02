@@ -14,3 +14,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://dbfitlife.com/sitemap.xml
+Disallow: /email-copy.html
