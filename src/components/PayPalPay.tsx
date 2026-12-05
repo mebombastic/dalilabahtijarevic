@@ -6,9 +6,9 @@ import { PLAN_NAMES, type PlanId } from "@/hooks/use-auth";
 
 type Lang = "en" | "de" | "sr";
 const T = {
-  en: { title: "Pay by card or PayPal", per: "per month", test: "Test mode: no real money is charged.", ok: "Payment received! I'll activate your membership shortly.", err: "The payment didn't go through. Please try again or message me on Instagram.", loading: "Loading payment…" },
-  de: { title: "Mit Karte oder PayPal bezahlen", per: "pro Monat", test: "Testmodus: es wird kein echtes Geld abgebucht.", ok: "Zahlung erhalten! Ich schalte deine Mitgliedschaft in Kürze frei.", err: "Die Zahlung hat nicht geklappt. Versuche es noch einmal oder schreib mir auf Instagram.", loading: "Zahlung wird geladen…" },
-  sr: { title: "Plati karticom ili PayPal-om", per: "mesečno", test: "Test način: ne naplaćuje se pravi novac.", ok: "Plaćanje je primljeno! Uskoro ću aktivirati tvoje članstvo.", err: "Plaćanje nije uspelo. Pokušaj ponovo ili mi piši na Instagramu.", loading: "Učitavam plaćanje…" },
+  en: { title: "Pay with PayPal", per: "per month", test: "Test mode: no real money is charged.", ok: "Payment received! I'll activate your membership shortly.", err: "The payment didn't go through. Please try again or message me on Instagram.", loading: "Loading payment…" },
+  de: { title: "Mit PayPal bezahlen", per: "pro Monat", test: "Testmodus: es wird kein echtes Geld abgebucht.", ok: "Zahlung erhalten! Ich schalte deine Mitgliedschaft in Kürze frei.", err: "Die Zahlung hat nicht geklappt. Versuche es noch einmal oder schreib mir auf Instagram.", loading: "Zahlung wird geladen…" },
+  sr: { title: "Plati PayPal-om", per: "mesečno", test: "Test način: ne naplaćuje se pravi novac.", ok: "Plaćanje je primljeno! Uskoro ću aktivirati tvoje članstvo.", err: "Plaćanje nije uspelo. Pokušaj ponovo ili mi piši na Instagramu.", loading: "Učitavam plaćanje…" },
 };
 
 // Minimal types for the PayPal JS SDK
@@ -21,7 +21,7 @@ const loadSdk = () => {
   if (window.paypal) return Promise.resolve();
   if (!sdk) sdk = new Promise((res, rej) => {
     const s = document.createElement("script");
-    s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL.clientId)}&currency=${PAYPAL.currency}&intent=capture&components=buttons`;
+    s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(PAYPAL.clientId)}&currency=${PAYPAL.currency}&intent=capture&components=buttons&disable-funding=card,credit,paylater,sepa`;
     s.onload = () => res(); s.onerror = () => { sdk = null; rej(new Error("PayPal SDK failed to load")); };
     document.head.appendChild(s);
   });
