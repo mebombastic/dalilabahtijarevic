@@ -32,6 +32,7 @@ export const PayPalPay = ({ plan, lang, userId, email, onPaid }: { plan: PlanId;
   const c = T[lang];
   const ref = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<"loading" | "ready" | "done" | "error">("loading");
+  const [detail, setDetail] = useState("");
   const price = PRICES[plan];
 
   useEffect(() => {
@@ -52,7 +53,9 @@ export const PayPalPay = ({ plan, lang, userId, email, onPaid }: { plan: PlanId;
           application_context: { brand_name: "DB FitLife", shipping_preference: "NO_SHIPPING" },
         }),
         onApprove: async (_d: unknown, actions: PayPalActions) => {
-          const r = await actions.order.capture();
+          let r: Awaited<ReturnType<PayPalActions["order"]["capture"]>>;
+          try { r = await actions.order.capture(); }
+          catch (e) { setDetail(String((e as Error)?.message || e).slice(0, 300)); setState("error"); return; }
           await supabase.auth.updateUser({ data: {
             payment_reported: new Date().toISOString(),
             payment: { provider: "paypal", id: r.id, status: r.status, amount: price, currency: PAYPAL.currency, plan, payer: r.payer?.email_address || email || "", test: PAYPAL.sandbox, at: new Date().toISOString() },
@@ -60,7 +63,8 @@ export const PayPalPay = ({ plan, lang, userId, email, onPaid }: { plan: PlanId;
           setState("done");
           await onPaid();
         },
-        onError: () => setState("error"),
+        onError: (e: unknown) => { setDetail(String((e as Error)?.message || e).slice(0, 300)); setState("error"); },
+        onCancel: () => setState("ready"),
       });
       buttons.render(ref.current).then(() => live && setState("ready")).catch(() => live && setState("error"));
     }).catch(() => live && setState("error"));
@@ -80,7 +84,7 @@ export const PayPalPay = ({ plan, lang, userId, email, onPaid }: { plan: PlanId;
       ) : (
         <>
           {state === "loading" && <p className="font-body text-xs text-muted-foreground inline-flex items-center gap-2 mb-2"><Loader2 className="h-4 w-4 animate-spin" /> {c.loading}</p>}
-          {state === "error" && <p role="alert" className="font-body text-sm text-destructive bg-destructive/10 rounded-xl px-4 py-3 mb-2">{c.err}</p>}
+          {state === "error" && <div role="alert" className="font-body text-sm text-destructive bg-destructive/10 rounded-xl px-4 py-3 mb-2">{c.err}{detail && <span className="block mt-1 text-[11px] opacity-80 break-all">PayPal: {detail}</span>}</div>}
           <div ref={ref} className="min-h-[50px]" />
         </>
       )}
