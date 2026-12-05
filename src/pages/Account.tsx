@@ -23,6 +23,7 @@ import pKit from "@/assets/p-kit.webp";
 import { supabase } from "@/integrations/supabase/client";
 import { MEMBER_PLANS } from "@/data/memberPlans";
 import { IG_DM } from "@/data/catalog";
+import { PayPalPay } from "@/components/PayPalPay";
 import f1Vanilla from "@/assets/f1-vanilla.webp";
 import f1Chocolate from "@/assets/f1-chocolate.webp";
 import f1Raspberry from "@/assets/f1-raspberry.webp";
@@ -195,9 +196,10 @@ const Account = () => {
                     );
                   })}
                 </ol>
+                {!reported && <div className="mb-6"><PayPalPay plan={slug} lang={lang} userId={user.id} email={user.email} onPaid={refresh} /></div>}
                 <p className="font-body text-sm text-muted-foreground leading-relaxed max-w-2xl mb-6">{reported ? m.paidThanks : m.payText}</p>
                 <div className="flex flex-wrap gap-3">
-                  <Button asChild className="w-full sm:w-auto rounded-full h-12 px-7 bg-vermilion text-white hover:bg-vermilion/90 font-body text-[11px] tracking-luxe uppercase"><a href={IG_DM} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-4 w-4" /> {m.payDetails}</a></Button>
+                  <Button asChild variant="outline" className="w-full sm:w-auto rounded-full h-12 px-7 bg-transparent font-body text-[11px] tracking-luxe uppercase"><a href={IG_DM} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-4 w-4" /> {m.payDetails}</a></Button>
                   {!reported && <Button onClick={reportPaid} variant="outline" className="flex-1 sm:flex-none rounded-full h-12 px-7 bg-transparent font-body text-[11px] tracking-luxe uppercase"><Check className="mr-2 h-4 w-4" /> {m.paid}</Button>}
                   <Button onClick={() => setUpgradeOpen(true)} variant="ghost" className="rounded-full h-12 px-5 font-body text-[11px] tracking-luxe uppercase">{m.changePlan}</Button>
                 </div>
