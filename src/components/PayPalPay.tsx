@@ -71,7 +71,7 @@ export const PayPalPay = ({ plan, lang, userId, email, onPaid }: { plan: PlanId;
     <div className="rounded-2xl border border-border bg-background p-4 sm:p-5 max-w-md">
       <div className="flex items-baseline justify-between gap-3 mb-1">
         <span className="font-body text-[10px] tracking-luxe uppercase text-gold">{c.title}</span>
-        <span className="font-body text-sm"><b className="font-display text-3xl font-normal">{price} €</b> <span className="text-muted-foreground">{c.per}</span></span>
+        <span className="font-body text-sm"><b className="font-display text-3xl font-normal">{price.toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €</b> <span className="text-muted-foreground">{c.per}</span></span>
       </div>
       <div className="font-body text-xs text-muted-foreground mb-4">{PLAN_NAMES[plan]}</div>
       {PAYPAL.sandbox && <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-gold/15 text-gold px-3 py-1 font-body text-[11px]"><FlaskConical className="h-3.5 w-3.5" /> {c.test}</p>}
