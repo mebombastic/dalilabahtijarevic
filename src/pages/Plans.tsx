@@ -10,13 +10,10 @@ import { useReveal } from "@/hooks/use-reveal";
 import { useLang } from "@/i18n";
 import { useAuth, userPlan, isActive, type PlanId } from "@/hooks/use-auth";
 import { PRICES } from "@/data/payments";
-import strongEn from "@/assets/plan-strong-en.webp";
-import strongDe from "@/assets/plan-strong-de.webp";
-import strongSr from "@/assets/plan-strong-sr.webp";
-import vipEn from "@/assets/plan-vip-en.webp";
-import vipDe from "@/assets/plan-vip-de.webp";
-import vipSr from "@/assets/plan-vip-sr.webp";
-const PLAN_IMG = { "Strong-and-Toned": { en: strongEn, de: strongDe, sr: strongSr }, "VIP-1-1": { en: vipEn, de: vipDe, sr: vipSr } } as const;
+import f1Chocolate from "@/assets/f1-chocolate.webp";
+import f1Latte from "@/assets/f1-latte.webp";
+import pShaker from "@/assets/p-shaker.webp";
+import pKit from "@/assets/p-kit.webp";
 
 const Plans = () => {
   const { lang, setLang, t } = useLang();
@@ -31,8 +28,8 @@ const Plans = () => {
   const money = (n: number) => n.toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 
   const cards: { id: PlanId; name: string; em: string; tag: string; feats: readonly string[]; icon: typeof Crown; imgs: string[]; dark: boolean }[] = [
-    { id: "Strong-and-Toned", name: "Strong &", em: "Toned", tag: t.plans.strongTag, feats: t.plans.strong, icon: Dumbbell, imgs: [PLAN_IMG["Strong-and-Toned"][lang]], dark: false },
-    { id: "VIP-1-1", name: "VIP", em: "1:1", tag: t.plans.vipTag, feats: t.plans.vip, icon: Crown, imgs: [PLAN_IMG["VIP-1-1"][lang]], dark: true },
+    { id: "Strong-and-Toned", name: "Strong &", em: "Toned", tag: t.plans.strongTag, feats: t.plans.strong, icon: Dumbbell, imgs: [pShaker, f1Chocolate, f1Latte], dark: false },
+    { id: "VIP-1-1", name: "VIP", em: "1:1", tag: t.plans.vipTag, feats: t.plans.vip, icon: Crown, imgs: [pKit], dark: true },
   ];
 
   return (
@@ -58,9 +55,10 @@ const Plans = () => {
               <article key={c.id} data-reveal data-reveal-delay={String(i + 1)}
                 className={`relative rounded-[2rem] overflow-hidden flex flex-col border ${c.dark ? "bg-stage text-[hsl(37_40%_90%)] border-transparent shadow-gold" : "bg-card border-border"}`}>
                 {c.dark && <span className="absolute top-5 right-5 z-10 rounded-full bg-vermilion text-white px-3 py-1 font-body text-[9px] tracking-luxe uppercase">{t.plans.vipTag}</span>}
-                <div className={`relative h-56 flex items-end justify-center overflow-hidden ${c.dark ? "bg-[radial-gradient(60%_80%_at_50%_100%,hsl(var(--vermilion)/0.22),transparent)]" : "bg-[radial-gradient(60%_80%_at_50%_100%,hsl(var(--gold)/0.18),transparent)]"}`}>
+                <div className="relative h-56 flex items-end justify-center gap-2 pt-8">
+                  <div className={`absolute inset-x-10 bottom-4 h-8 rounded-[50%] blur-xl ${c.dark ? "bg-black/40" : "bg-black/15"}`} />
                   {c.imgs.map((src, k) => (
-                    <img key={k} src={src} alt="" loading="lazy" className="relative h-full w-auto max-w-none object-contain" />
+                    <img key={k} src={src} alt="" className="relative h-[85%] w-auto object-contain drop-shadow-[0_18px_18px_rgba(0,0,0,0.3)] animate-bob-soft" style={{ animationDelay: `${-k * 1.4}s`, height: c.imgs.length > 1 ? (k === 1 ? "88%" : "70%") : "86%" }} />
                   ))}
                 </div>
                 <div className="p-7 md:p-9 flex-1 flex flex-col">
