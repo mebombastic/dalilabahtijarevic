@@ -17,7 +17,7 @@ type Entry = { d: string; w?: string; wa?: string; sq?: string; pu?: string; su?
 type Member = {
   id: string; email: string; created_at: string; last_sign_in_at: string | null;
   user_meta: { name?: string; plan?: PlanId; payment_reported?: string; payment?: { provider: string; id: string; status: string; amount: number; currency: string; plan: string; payer?: string; test?: boolean }; progress?: Entry[]; lang?: string; done?: { k: string; d: string; r?: string }[]; profile?: { weight?: number; height?: number; target?: number; goals?: string[] } };
-  app_meta: { membership?: string; activated_at?: string; role?: string };
+  app_meta: { membership?: string; activated_at?: string; role?: string; paid_until?: string; paid_plan?: string };
 };
 type Filter = "all" | "waiting" | "paid" | "active" | "free";
 
@@ -177,6 +177,7 @@ const Admin = () => {
                                 <option value="VIP-1-1">VIP 1:1</option>
                               </select></div>
                             <div><div className="text-[9px] tracking-luxe uppercase text-gold">{a.lastLogin}</div><div className="mt-3">{fmt(mb.last_sign_in_at) || a.never}</div></div>
+                            {mb.app_meta.paid_until && <div className="col-span-2"><div className="text-[9px] tracking-luxe uppercase text-gold">{{ en: "Paid until", de: "Bezahlt bis", sr: "Plaćeno do" }[lang]}</div><div className="mt-1">{String(mb.app_meta.paid_until)}</div></div>}
                             {mb.user_meta.payment_reported && <div className="col-span-2"><div className="text-[9px] tracking-luxe uppercase text-gold">{a.paidOn}</div><div className="mt-1">{fmt(mb.user_meta.payment_reported)}</div></div>}
                             {mb.user_meta.payment && <div className="col-span-2"><div className="text-[9px] tracking-luxe uppercase text-gold">PayPal</div><div className="mt-1">{mb.user_meta.payment.amount} {mb.user_meta.payment.currency} · {mb.user_meta.payment.status}{mb.user_meta.payment.test ? " · TEST" : ""}<br /><span className="text-xs text-muted-foreground break-all">{mb.user_meta.payment.id}{mb.user_meta.payment.payer ? ` · ${mb.user_meta.payment.payer}` : ""}</span></div></div>}
                             {mb.app_meta.membership === "active" && mb.app_meta.activated_at && <div className="col-span-2"><div className="text-[9px] tracking-luxe uppercase text-gold">{a.start}</div><div className="mt-1">{fmt(mb.app_meta.activated_at)}</div></div>}

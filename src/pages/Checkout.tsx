@@ -15,13 +15,13 @@ import pShaker from "@/assets/p-shaker.webp";
 const T = {
   en: { pay: "Pay DB FitLife", month: "Monthly membership", qty: "1 month", subtotal: "Subtotal", total: "Total due", contact: "Your details", email: "Email", name: "Full name", method: "Payment", fill: "Enter your email and name to pay.", secure: "Secure payment by PayPal. Card or PayPal account.", terms: "Terms", privacy: "Privacy", powered: "Powered by", back: "Back to plans",
     feats: { "Strong-and-Toned": ["Personal training plan for 4 weeks", "Calories, protein and meal ideas", "Workout log and progress"], "VIP-1-1": ["Everything in Strong & Toned", "Smart Plate calculator", "Weekly check-in with Dalila"] },
-    okTitle: "Payment received!", okText: "Thank you! Your membership will be activated within 24 hours.", okAccount: "Create your account with {email} to get your plan.", create: "Create my account", open: "Open my account", err: "The payment didn't go through. Please try again or message me on Instagram.", loading: "Loading payment…", test: "Test mode: no real money is charged." },
+    okActive: "Your plan is active now. Enjoy!", okPending: "As soon as you create your account with the same email and confirm it, your plan unlocks automatically.", okTitle: "Payment received!", okText: "Thank you! Your membership will be activated within 24 hours.", okAccount: "Create your account with {email} to get your plan.", create: "Create my account", open: "Open my account", err: "The payment didn't go through. Please try again or message me on Instagram.", loading: "Loading payment…", test: "Test mode: no real money is charged." },
   de: { pay: "DB FitLife bezahlen", month: "Monatliche Mitgliedschaft", qty: "1 Monat", subtotal: "Zwischensumme", total: "Gesamtbetrag", contact: "Deine Daten", email: "E-Mail", name: "Vollständiger Name", method: "Zahlung", fill: "Gib E-Mail und Name ein, um zu bezahlen.", secure: "Sichere Zahlung über PayPal. Karte oder PayPal-Konto.", terms: "AGB", privacy: "Datenschutz", powered: "Powered by", back: "Zurück zu den Plänen",
     feats: { "Strong-and-Toned": ["Persönlicher Trainingsplan für 4 Wochen", "Kalorien, Eiweiß und Mahlzeiten", "Trainingslog und Fortschritt"], "VIP-1-1": ["Alles aus Strong & Toned", "Smart-Plate-Rechner", "Wöchentlicher Check-in mit Dalila"] },
-    okTitle: "Zahlung erhalten!", okText: "Danke! Deine Mitgliedschaft wird innerhalb von 24 Stunden freigeschaltet.", okAccount: "Erstelle dein Konto mit {email}, um deinen Plan zu bekommen.", create: "Konto erstellen", open: "Mein Konto öffnen", err: "Die Zahlung hat nicht geklappt. Versuche es noch einmal oder schreib mir auf Instagram.", loading: "Zahlung wird geladen…", test: "Testmodus: es wird kein echtes Geld abgebucht." },
+    okActive: "Dein Plan ist jetzt aktiv. Viel Spaß!", okPending: "Sobald du dein Konto mit derselben E-Mail erstellst und bestätigst, wird dein Plan automatisch freigeschaltet.", okTitle: "Zahlung erhalten!", okText: "Danke! Deine Mitgliedschaft wird innerhalb von 24 Stunden freigeschaltet.", okAccount: "Erstelle dein Konto mit {email}, um deinen Plan zu bekommen.", create: "Konto erstellen", open: "Mein Konto öffnen", err: "Die Zahlung hat nicht geklappt. Versuche es noch einmal oder schreib mir auf Instagram.", loading: "Zahlung wird geladen…", test: "Testmodus: es wird kein echtes Geld abgebucht." },
   sr: { pay: "Plati DB FitLife", month: "Mesečno članstvo", qty: "1 mesec", subtotal: "Međuzbir", total: "Ukupno za plaćanje", contact: "Tvoji podaci", email: "Email", name: "Ime i prezime", method: "Plaćanje", fill: "Upiši email i ime da bi platila.", secure: "Sigurno plaćanje preko PayPal-a. Kartica ili PayPal nalog.", terms: "Uslovi", privacy: "Privatnost", powered: "Powered by", back: "Nazad na planove",
     feats: { "Strong-and-Toned": ["Lični plan treninga za 4 nedelje", "Kalorije, proteini i ideje za obroke", "Evidencija treninga i napredak"], "VIP-1-1": ["Sve iz Strong & Toned", "Smart Plate kalkulator", "Nedeljni check-in sa Dalilom"] },
-    okTitle: "Plaćanje je primljeno!", okText: "Hvala! Tvoje članstvo će biti aktivirano u roku od 24 sata.", okAccount: "Napravi nalog sa {email} da dobiješ svoj plan.", create: "Napravi nalog", open: "Otvori moj nalog", err: "Plaćanje nije uspelo. Pokušaj ponovo ili mi piši na Instagramu.", loading: "Učitavam plaćanje…", test: "Test način: ne naplaćuje se pravi novac." },
+    okActive: "Tvoj plan je sada aktivan. Uživaj!", okPending: "Čim napraviš nalog sa istim emailom i potvrdiš ga, tvoj plan se automatski otključava.", okTitle: "Plaćanje je primljeno!", okText: "Hvala! Tvoje članstvo će biti aktivirano u roku od 24 sata.", okAccount: "Napravi nalog sa {email} da dobiješ svoj plan.", create: "Napravi nalog", open: "Otvori moj nalog", err: "Plaćanje nije uspelo. Pokušaj ponovo ili mi piši na Instagramu.", loading: "Učitavam plaćanje…", test: "Test način: ne naplaćuje se pravi novac." },
 };
 
 const money = (n: number, lang: string) => n.toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
@@ -40,6 +40,7 @@ const Checkout = () => {
   const [state, setState] = useState<"loading" | "ready" | "done" | "error">("loading");
   const [detail, setDetail] = useState("");
   const [authOpen, setAuthOpen] = useState(false);
+  const [auto, setAuto] = useState<"" | "active" | "pending">("");
   const ref = useRef<HTMLDivElement>(null);
   const live = useRef({ email, name });
   live.current = { email, name };
@@ -86,6 +87,11 @@ const Checkout = () => {
             await supabase.auth.updateUser({ data: { plan, payment_reported: new Date().toISOString(), payment: { provider: "paypal", id: r.id, status: r.status, amount: price, currency: PAYPAL.currency, plan, payer: r.payer?.email_address || em, test: PAYPAL.sandbox, at: new Date().toISOString() } } });
             await refresh();
           }
+          try {
+            const { data } = await supabase.functions.invoke("paypal-activate", { body: { orderId: r.id } });
+            if (data?.activated) { setAuto("active"); try { localStorage.removeItem("paid-plan"); } catch { /* ignore */ } await refresh(); }
+            else if (data?.pending) setAuto("pending");
+          } catch { /* manual activation still works */ }
           setState("done");
           window.scrollTo(0, 0);
         },
@@ -137,7 +143,7 @@ const Checkout = () => {
             <div className="text-center py-10">
               <CheckCircle2 className="h-14 w-14 mx-auto text-[hsl(var(--vermilion))] mb-4" />
               <h1 className="font-display text-4xl mb-3">{c.okTitle}</h1>
-              <p className="font-body text-sm text-muted-foreground mb-2">{c.okText}</p>
+              <p className="font-body text-sm text-muted-foreground mb-2">{auto === "active" ? c.okActive : auto === "pending" ? c.okPending : c.okText}</p>
               {user ? (
                 <Button onClick={() => navigate("/account")} className="mt-6 w-full h-12 rounded-lg bg-primary text-primary-foreground font-body text-sm">{c.open}</Button>
               ) : (

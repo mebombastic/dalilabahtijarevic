@@ -248,6 +248,148 @@ grant execute on function public.record_payment(text, text, text, text, numeric,
 </textarea>
   <button class="big" onclick="cp('sql1',this)">Kopiraj SQL</button>
 </section>
+<section>
+  <h2>SQL: Auto activation (setup-auto-activation.sql)</h2>
+  <p class="lab">Supabase → SQL Editor → New query → paste → Run</p>
+  <textarea id="sql2" readonly>-- Automatic activation after PayPal payment. Run once in Supabase -&gt; SQL Editor (after setup-payments.sql).
+alter table public.payments add column if not exists verified boolean not null default false;
+alter table public.payments add column if not exists claimed_by uuid references auth.users(id) on delete set null;
+-- record_payment() from the website must never mark a payment as verified; only the server function does.
+create index if not exists payments_email_idx on public.payments (email);
+
+-- Manual activation in Admin removes any old automatic end date (so it never blocks a manual activation).
+create or replace function public.admin_set_membership(target uuid, status text, start_date date default current_date)
+returns void
+language plpgsql
+security definer
+set search_path = public, auth
+as $$
+begin
+  if not public.is_admin() then
+    raise exception &#x27;not allowed&#x27;;
+  end if;
+  if status not in (&#x27;active&#x27;, &#x27;inactive&#x27;) then
+    raise exception &#x27;invalid status&#x27;;
+  end if;
+  update auth.users
+     set raw_app_meta_data = (coalesce(raw_app_meta_data, &#x27;{}&#x27;::jsonb) - &#x27;paid_until&#x27;)
+         || jsonb_build_object(&#x27;membership&#x27;, status, &#x27;activated_at&#x27;, start_date::text)
+         || jsonb_build_object(&#x27;paid_plan&#x27;, coalesce(raw_user_meta_data -&gt;&gt; &#x27;plan&#x27;, &#x27;Strong-and-Toned&#x27;))
+   where id = target;
+end;
+$$;
+revoke all on function public.admin_set_membership(uuid, text, date) from public, anon;
+grant execute on function public.admin_set_membership(uuid, text, date) to authenticated;
+</textarea>
+  <button class="big" onclick="cp('sql2',this)">Kopiraj SQL</button>
+</section>
+<section>
+  <h2>Edge Function: paypal-activate</h2>
+  <p class="lab">Supabase → Edge Functions → Deploy a new function → Via Editor → name: paypal-activate → paste → Deploy. Then turn OFF "Verify JWT".</p>
+  <textarea id="fn1" readonly>// DB FitLife: check a PayPal payment with PayPal and activate the membership.
+// Supabase -&gt; Edge Functions -&gt; paypal-activate. Secrets needed: PAYPAL_CLIENT_ID, PAYPAL_SECRET.
+// Turn OFF &quot;Verify JWT&quot; for this function (people without an account can pay too).
+import { createClient } from &quot;npm:@supabase/supabase-js@2&quot;;
+
+const PRICES: Record&lt;string, number&gt; = { &quot;Strong-and-Toned&quot;: 11.7, &quot;VIP-1-1&quot;: 15.6 };
+const DAYS = 30;
+const PAYPAL_API = &quot;https://api-m.paypal.com&quot;; // live
+const cors = {
+  &quot;Access-Control-Allow-Origin&quot;: &quot;*&quot;,
+  &quot;Access-Control-Allow-Headers&quot;: &quot;authorization, x-client-info, apikey, content-type&quot;,
+  &quot;Access-Control-Allow-Methods&quot;: &quot;POST, OPTIONS&quot;,
+};
+const json = (b: unknown, status = 200) =&gt; new Response(JSON.stringify(b), { status, headers: { ...cors, &quot;Content-Type&quot;: &quot;application/json&quot; } });
+const day = (d: Date) =&gt; d.toISOString().slice(0, 10);
+
+const admin = createClient(Deno.env.get(&quot;SUPABASE_URL&quot;)!, Deno.env.get(&quot;SUPABASE_SERVICE_ROLE_KEY&quot;)!, { auth: { persistSession: false } });
+
+async function paypalOrder(id: string) {
+  const auth = btoa(`${Deno.env.get(&quot;PAYPAL_CLIENT_ID&quot;)}:${Deno.env.get(&quot;PAYPAL_SECRET&quot;)}`);
+  const t = await fetch(`${PAYPAL_API}/v1/oauth2/token`, { method: &quot;POST&quot;, headers: { Authorization: `Basic ${auth}`, &quot;Content-Type&quot;: &quot;application/x-www-form-urlencoded&quot; }, body: &quot;grant_type=client_credentials&quot; });
+  if (!t.ok) throw new Error(&quot;paypal auth failed&quot;);
+  const { access_token } = await t.json();
+  const r = await fetch(`${PAYPAL_API}/v2/checkout/orders/${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${access_token}` } });
+  if (!r.ok) throw new Error(&quot;order not found&quot;);
+  return await r.json();
+}
+
+// Activate (or extend) a member for 30 days.
+async function activate(userId: string, plan: string) {
+  const { data } = await admin.auth.admin.getUserById(userId);
+  const u = data.user!;
+  const app = u.app_metadata || {};
+  const today = new Date();
+  const from = app.paid_until &amp;&amp; new Date(app.paid_until) &gt; today ? new Date(app.paid_until) : today;
+  const until = new Date(from.getTime() + DAYS * 864e5);
+  await admin.auth.admin.updateUserById(userId, {
+    app_metadata: { ...app, membership: &quot;active&quot;, paid_plan: plan, activated_at: app.membership === &quot;active&quot; &amp;&amp; app.activated_at ? app.activated_at : day(today), paid_until: day(until) },
+    user_metadata: { ...(u.user_metadata || {}), plan },
+  });
+  return day(until);
+}
+
+// Activate any verified payments for this user&#x27;s (confirmed) email that are not linked yet.
+async function claimFor(userId: string, email: string) {
+  const { data: rows } = await admin.from(&quot;payments&quot;).select(&quot;id, plan&quot;).eq(&quot;email&quot;, email.toLowerCase()).eq(&quot;verified&quot;, true).is(&quot;claimed_by&quot;, null).order(&quot;created_at&quot;);
+  let until: string | null = null, plan: string | null = null;
+  for (const p of rows || []) {
+    until = await activate(userId, p.plan); plan = p.plan;
+    await admin.from(&quot;payments&quot;).update({ claimed_by: userId, user_id: userId }).eq(&quot;id&quot;, p.id);
+  }
+  return { until, plan };
+}
+
+Deno.serve(async (req) =&gt; {
+  if (req.method === &quot;OPTIONS&quot;) return new Response(&quot;ok&quot;, { headers: cors });
+  try {
+    const body = await req.json().catch(() =&gt; ({}));
+    // logged-in user (optional)
+    const jwt = (req.headers.get(&quot;Authorization&quot;) || &quot;&quot;).replace(/^Bearer\s+/i, &quot;&quot;);
+    let user: { id: string; email?: string; email_confirmed_at?: string | null } | null = null;
+    if (jwt &amp;&amp; jwt.split(&quot;.&quot;).length === 3) {
+      const { data } = await admin.auth.getUser(jwt);
+      user = data.user ?? null;
+    }
+
+    // 1) &quot;claim&quot;: a member opens her account; activate payments made before she had an account
+    if (body.claim) {
+      if (!user?.email || !user.email_confirmed_at) return json({ activated: false });
+      const r = await claimFor(user.id, user.email);
+      return json({ activated: !!r.until, plan: r.plan, paid_until: r.until });
+    }
+
+    // 2) a new payment: check it with PayPal
+    const orderId = String(body.orderId || &quot;&quot;);
+    if (!/^[A-Z0-9]{8,30}$/i.test(orderId)) return json({ error: &quot;bad order&quot; }, 400);
+    const o = await paypalOrder(orderId);
+    const pu = o.purchase_units?.[0];
+    const cap = pu?.payments?.captures?.[0];
+    const [plan, payEmail] = String(pu?.custom_id || &quot;&quot;).split(&quot;|&quot;);
+    const value = Number(pu?.amount?.value);
+    if (o.status !== &quot;COMPLETED&quot; || cap?.status !== &quot;COMPLETED&quot;) return json({ error: &quot;not completed&quot; }, 400);
+    if (!(plan in PRICES) || pu?.amount?.currency_code !== &quot;EUR&quot; || Math.abs(value - PRICES[plan]) &gt; 0.001) return json({ error: &quot;amount mismatch&quot; }, 400);
+    const email = (payEmail || o.payer?.email_address || &quot;&quot;).toLowerCase();
+
+    // one payment = one activation
+    const { data: existing } = await admin.from(&quot;payments&quot;).select(&quot;id, claimed_by&quot;).eq(&quot;order_id&quot;, orderId).maybeSingle();
+    if (existing?.claimed_by) return json({ activated: false, already: true });
+    if (existing) await admin.from(&quot;payments&quot;).update({ verified: true, status: &quot;COMPLETED&quot; }).eq(&quot;id&quot;, existing.id);
+    else await admin.from(&quot;payments&quot;).insert({ order_id: orderId, email, name: o.payer?.name ? `${o.payer.name.given_name ?? &quot;&quot;} ${o.payer.name.surname ?? &quot;&quot;}`.trim() : null, plan, amount: value, currency: &quot;EUR&quot;, status: &quot;COMPLETED&quot;, verified: true });
+
+    if (user) {
+      const until = await activate(user.id, plan);
+      await admin.from(&quot;payments&quot;).update({ claimed_by: user.id, user_id: user.id }).eq(&quot;order_id&quot;, orderId);
+      return json({ activated: true, plan, paid_until: until });
+    }
+    return json({ activated: false, pending: true, plan });
+  } catch (e) {
+    return json({ error: String((e as Error).message || e) }, 500);
+  }
+});
+</textarea>
+  <button class="big" onclick="cp('fn1',this)">Kopiraj kod funkcije</button>
+</section>
 <script>
 function cp(id,btn){var el=document.getElementById(id);var t=el.value;
  function ok(){var o=btn.textContent;btn.textContent="✓ Kopirano";setTimeout(function(){btn.textContent=o},1800)}

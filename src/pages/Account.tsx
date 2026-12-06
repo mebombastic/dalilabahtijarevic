@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { AuthDialog } from "@/components/AuthDialog";
 import { SectionLabel, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { useLang } from "@/i18n";
-import { useAuth, isActive, isAdmin, hasPlan, hasVip, userPlan, PLAN_NAMES, type PlanId } from "@/hooks/use-auth";
+import { useAuth, isActive, paidUntil, isAdmin, hasPlan, hasVip, userPlan, PLAN_NAMES, type PlanId } from "@/hooks/use-auth";
 import { FoodCalculator } from "@/components/FoodCalculator";
 import { openInstagramApp } from "@/lib/instagram";
 import { PersonalPlan } from "@/components/PersonalPlan";
@@ -82,6 +82,13 @@ const Account = () => {
     if (user.user_metadata?.payment) return;
     supabase.auth.updateUser({ data: { plan: paid.plan, payment_reported: paid.at, payment: { provider: "paypal", id: paid.id, status: paid.status, amount: paid.amount, currency: "EUR", plan: paid.plan, payer: paid.email, test: false, at: paid.at } } }).then(() => refresh());
   }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!user || active) return;
+    let done = false; try { done = sessionStorage.getItem("claim-tried") === user.id; } catch { /* ignore */ }
+    if (done) return;
+    try { sessionStorage.setItem("claim-tried", user.id); } catch { /* ignore */ }
+    supabase.functions.invoke("paypal-activate", { body: { claim: true } }).then(({ data }) => { if (data?.activated) refresh(); }).catch(() => {});
+  }, [user?.id, active]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (window.location.hash === "#plan") setTimeout(() => document.getElementById("plan")?.scrollIntoView({ behavior: "smooth" }), 400); }, []);
   const planChosen = hasPlan(user);
   const [upgradeOpen, setUpgradeOpen] = useState(false);
@@ -161,6 +168,12 @@ const Account = () => {
           </section>
 
           <main className="container mx-auto py-8 md:py-14 space-y-5 md:space-y-6">
+            {active && paidUntil(user) && (new Date(paidUntil(user)! + "T23:59:59").getTime() - Date.now()) < 5 * 864e5 && (
+              <section className={`${card} border-vermilion/40 flex flex-wrap items-center justify-between gap-4`}>
+                <p className="font-body text-sm">{lang === "de" ? "Deine Mitgliedschaft endet am" : lang === "sr" ? "Tvoje članstvo ističe" : "Your membership ends on"} <b className="font-medium">{new Date(paidUntil(user)! + "T12:00:00").toLocaleDateString(lang === "sr" ? "sr-Latn" : lang)}</b>.</p>
+                <Button asChild className="rounded-full h-11 px-6 bg-vermilion text-white hover:bg-vermilion/90 font-body text-[10px] tracking-luxe uppercase"><Link to={`/checkout?plan=${slug}`}>{lang === "de" ? "Verlängern" : lang === "sr" ? "Produži članstvo" : "Renew"}</Link></Button>
+              </section>
+            )}
             {/* personal plan from the quiz */}
             <section id="plan" className={`${card} scroll-mt-24`}>
               <SectionLabel>{QUIZ[lang].plan.title}</SectionLabel>
