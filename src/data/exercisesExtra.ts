@@ -1,4 +1,5 @@
 import { EXERCISES, type ExLang } from "@/data/exercises";
+import { PHOTO_FRAMES } from "@/data/exercisePhotos";
 
 type Ex = (typeof EXERCISES)[string];
 const L = (en: ExLang, de: ExLang, sr: ExLang) => ({ en, de, sr });
@@ -83,5 +84,7 @@ export const EXTRA: Record<string, Ex> = {
     e("Sprint", ["Strecke markieren, zum Beispiel 40 m.", "So schnell du kannst bis zur Markierung und zurück laufen.", "Bei Bedarf zurückgehen, dann mit dem Workout weitermachen."], "Zügiges Laufen statt Vollsprint.", "Leichter"),
     e("Sprint", ["Obeleži razdaljinu, na primer 40 m.", "Trči najbrže što možeš do oznake i nazad.", "Ako treba vrati se hodajući, pa nastavi trening."], "Brzo trčanje umesto punog sprinta.", "Lakše")) },
 };
+
+for (const k of Object.keys(EXTRA)) if (PHOTO_FRAMES[k]) EXTRA[k] = { ...EXTRA[k], frames: PHOTO_FRAMES[k] };
 
 export const ALL_EXERCISES: Record<string, Ex> = { ...EXERCISES, ...EXTRA };

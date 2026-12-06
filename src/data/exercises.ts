@@ -1,3 +1,4 @@
+import { PHOTO_FRAMES } from "@/data/exercisePhotos";
 // Generated from the coaching-plan PDFs - exercise guide (pictures + steps).
 export type ExLang = { title: string; steps: string[]; easy: string; easyLabel: string };
 export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"en" | "de" | "sr", string> }[]; en: ExLang; de: ExLang; sr: ExLang }> = {
@@ -835,3 +836,5 @@ export const EXERCISE_BY_NAME: Record<string, string> = {
  "sumo-kniebeugen": "sumo",
  "sumo čučnjevi": "sumo"
 };
+
+for (const k of Object.keys(EXERCISES)) if (PHOTO_FRAMES[k]) EXERCISES[k].frames = PHOTO_FRAMES[k];
