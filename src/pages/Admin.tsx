@@ -9,6 +9,7 @@ import { useLang } from "@/i18n";
 import { useAuth, isAdmin, PLAN_NAMES, type PlanId } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminFoodSummary } from "@/components/FoodCalculator";
+import { AdminPayments } from "@/components/AdminPayments";
 import { AdminCoach, useUnanswered } from "@/components/CoachTools";
 import { COACH } from "@/data/coachText";
 
@@ -131,6 +132,7 @@ const Admin = () => {
                 <span className="h-2.5 w-2.5 rounded-full bg-[hsl(var(--vermilion))] animate-pulse" /> <b className="font-medium">{unanswered.ids.size}</b> {COACH[lang].ad.checkins} {COACH[lang].ad.unanswered}
               </p>
             )}
+            <AdminPayments lang={lang} memberEmails={new Set(members.map((x) => x.email.toLowerCase()))} />
             {/* stats + filters */}
             <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
               {([["all", a.total, Users], ["paid", a.paid, Check], ["waiting", a.waiting, Clock], ["active", a.active, Crown], ["free", a.free, Users]] as const).map(([k, label, Icon]) => (

@@ -23,7 +23,7 @@ import pKit from "@/assets/p-kit.webp";
 import { supabase } from "@/integrations/supabase/client";
 import { MEMBER_PLANS } from "@/data/memberPlans";
 import { IG_DM } from "@/data/catalog";
-import { PayPalPay } from "@/components/PayPalPay";
+import { PRICES } from "@/data/payments";
 import f1Vanilla from "@/assets/f1-vanilla.webp";
 import f1Chocolate from "@/assets/f1-chocolate.webp";
 import f1Raspberry from "@/assets/f1-raspberry.webp";
@@ -73,6 +73,15 @@ const Account = () => {
     let skipped = false; try { skipped = sessionStorage.getItem("quiz-skip") === "1"; } catch { /* ignore */ }
     if (!skipped) navigate("/start", { replace: true });
   }, [loading, user?.id, !!profile]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!user) return;
+    let paid: { plan: PlanId; id: string; amount: number; status: string; email: string; at: string } | null = null;
+    try { paid = JSON.parse(localStorage.getItem("paid-plan") || "null"); } catch { /* ignore */ }
+    if (!paid) return;
+    try { localStorage.removeItem("paid-plan"); } catch { /* ignore */ }
+    if (user.user_metadata?.payment) return;
+    supabase.auth.updateUser({ data: { plan: paid.plan, payment_reported: paid.at, payment: { provider: "paypal", id: paid.id, status: paid.status, amount: paid.amount, currency: "EUR", plan: paid.plan, payer: paid.email, test: false, at: paid.at } } }).then(() => refresh());
+  }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (window.location.hash === "#plan") setTimeout(() => document.getElementById("plan")?.scrollIntoView({ behavior: "smooth" }), 400); }, []);
   const planChosen = hasPlan(user);
   const [upgradeOpen, setUpgradeOpen] = useState(false);
@@ -196,7 +205,7 @@ const Account = () => {
                     );
                   })}
                 </ol>
-                {!reported && <div className="mb-6"><PayPalPay plan={slug} lang={lang} userId={user.id} email={user.email} onPaid={refresh} /></div>}
+                {!reported && <div className="mb-6"><Button asChild className="w-full sm:w-auto rounded-full h-12 px-8 bg-vermilion text-white hover:bg-vermilion/90 font-body text-[11px] tracking-luxe uppercase"><Link to={`/checkout?plan=${slug}`}><Lock className="mr-2 h-4 w-4" /> {lang === "de" ? "Jetzt bezahlen" : lang === "sr" ? "Plati sada" : "Pay now"} · {PRICES[slug].toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2 })} €</Link></Button></div>}
                 <p className="font-body text-sm text-muted-foreground leading-relaxed max-w-2xl mb-6">{reported ? m.paidThanks : m.payText}</p>
                 <div className="flex flex-wrap gap-3">
                   <Button asChild variant="outline" className="w-full sm:w-auto rounded-full h-12 px-7 bg-transparent font-body text-[11px] tracking-luxe uppercase"><a href={IG_DM} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-4 w-4" /> {m.payDetails}</a></Button>

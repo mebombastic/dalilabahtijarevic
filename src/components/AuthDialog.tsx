@@ -136,12 +136,14 @@ interface AuthDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   defaultMode?: Mode;
+  defaultEmail?: string;
+  defaultName?: string;
   defaultPlan?: PlanId;
   lang: Lang;
   onLangChange: (l: Lang) => void;
 }
 
-export const AuthDialog = ({ open, onOpenChange, defaultMode = "register", lang, onLangChange }: AuthDialogProps) => {
+export const AuthDialog = ({ open, onOpenChange, defaultMode = "register", lang, onLangChange, defaultEmail, defaultName }: AuthDialogProps) => {
   const [mode, setMode] = useState<Mode>(defaultMode);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -150,7 +152,7 @@ export const AuthDialog = ({ open, onOpenChange, defaultMode = "register", lang,
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const navigate = useNavigate();
-  useEffect(() => { if (open) { setMode(defaultMode); setError(""); setInfo(""); } }, [open, defaultMode]);
+  useEffect(() => { if (open) { setMode(defaultMode); setError(""); setInfo(""); if (defaultEmail) setEmail(defaultEmail); if (defaultName) setName(defaultName); } }, [open, defaultMode]); // eslint-disable-line react-hooks/exhaustive-deps
   const [showPw, setShowPw] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const c = t[lang];

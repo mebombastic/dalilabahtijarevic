@@ -12,12 +12,12 @@ const T = {
 };
 
 // Minimal types for the PayPal JS SDK
-type PayPalActions = { order: { create: (o: unknown) => Promise<string>; capture: () => Promise<{ id: string; status: string; payer?: { email_address?: string } }> } };
-type PayPalButtons = { render: (el: HTMLElement) => Promise<void>; close: () => Promise<void>; isEligible: () => boolean };
+export type PayPalActions = { order: { create: (o: unknown) => Promise<string>; capture: () => Promise<{ id: string; status: string; payer?: { email_address?: string } }> } };
+export type PayPalButtons = { render: (el: HTMLElement) => Promise<void>; close: () => Promise<void>; isEligible: () => boolean };
 declare global { interface Window { paypal?: { Buttons: (o: unknown) => PayPalButtons } } }
 
 let sdk: Promise<void> | null = null;
-const loadSdk = () => {
+export const loadSdk = () => {
   if (window.paypal) return Promise.resolve();
   if (!sdk) sdk = new Promise((res, rej) => {
     const s = document.createElement("script");

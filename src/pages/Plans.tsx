@@ -8,7 +8,8 @@ import { SectionLabel, SiteFooter, SiteHeader, useHashScroll } from "@/component
 import { Words } from "@/components/Words";
 import { useReveal } from "@/hooks/use-reveal";
 import { useLang } from "@/i18n";
-import { useAuth, userPlan, type PlanId } from "@/hooks/use-auth";
+import { useAuth, userPlan, isActive, type PlanId } from "@/hooks/use-auth";
+import { PRICES } from "@/data/payments";
 import f1Chocolate from "@/assets/f1-chocolate.webp";
 import f1Latte from "@/assets/f1-latte.webp";
 import pShaker from "@/assets/p-shaker.webp";
@@ -23,7 +24,8 @@ const Plans = () => {
   const openAuth = (mode: "register" | "login", p?: PlanId) => { if (p) setPlan(p); setAuthMode(mode); setAuthOpen(true); };
   useReveal();
   useHashScroll();
-  const mine = user ? userPlan(user) : null;
+  const mine = user && isActive(user) ? userPlan(user) : null;
+  const money = (n: number) => n.toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 
   const cards: { id: PlanId; name: string; em: string; tag: string; feats: readonly string[]; icon: typeof Crown; imgs: string[]; dark: boolean }[] = [
     { id: "Strong-and-Toned", name: "Strong &", em: "Toned", tag: t.plans.strongTag, feats: t.plans.strong, icon: Dumbbell, imgs: [pShaker, f1Chocolate, f1Latte], dark: false },
@@ -61,7 +63,8 @@ const Plans = () => {
                 </div>
                 <div className="p-7 md:p-9 flex-1 flex flex-col">
                   <div className={`font-body text-[10px] tracking-luxe uppercase mb-2 inline-flex items-center gap-2 ${c.dark ? "text-[hsl(var(--vermilion))]" : "text-gold"}`}><Icon className="h-3.5 w-3.5" /> {c.tag}</div>
-                  <h2 className="font-display text-5xl leading-none mb-6">{c.name} <em className={c.dark ? "text-[hsl(var(--vermilion))]" : "gold-text"}>{c.em}</em></h2>
+                  <h2 className="font-display text-5xl leading-none mb-4">{c.name} <em className={c.dark ? "text-[hsl(var(--vermilion))]" : "gold-text"}>{c.em}</em></h2>
+                  <p className="mb-6 font-body"><span className="font-display text-4xl">{money(PRICES[c.id])}</span> <span className={`text-sm ${c.dark ? "text-[hsl(37_40%_90%/0.7)]" : "text-muted-foreground"}`}>{{ en: "per month", de: "pro Monat", sr: "mesečno" }[lang]}</span></p>
                   <ul className="space-y-3 mb-8">
                     {c.feats.map((f) => (
                       <li key={f} className="flex gap-3 font-body text-sm leading-snug"><Check className="h-4 w-4 shrink-0 mt-0.5 text-[hsl(var(--vermilion))]" /> {f}</li>
@@ -88,13 +91,9 @@ const Plans = () => {
                       <Button asChild className="w-full h-12 rounded-full bg-vermilion text-white hover:bg-vermilion/90 font-body text-[11px] tracking-luxe uppercase">
                         <Link to="/account">{t.plans.goAccount} <ArrowRight className="ml-2 h-3.5 w-3.5" /></Link>
                       </Button>
-                    ) : user ? (
-                      <Button asChild className={`w-full h-12 rounded-full font-body text-[11px] tracking-luxe uppercase ${c.dark ? "bg-[hsl(37_40%_90%)] text-primary hover:bg-[hsl(37_40%_95%)]" : "bg-primary text-primary-foreground"}`}>
-                        <Link to={`/account?plan=${c.id}`}>{t.plans.join} <ArrowRight className="ml-2 h-3.5 w-3.5" /></Link>
-                      </Button>
                     ) : (
-                      <Button onClick={() => openAuth("register", c.id)} className={`w-full h-12 rounded-full font-body text-[11px] tracking-luxe uppercase ${c.dark ? "bg-[hsl(37_40%_90%)] text-primary hover:bg-[hsl(37_40%_95%)]" : "bg-primary text-primary-foreground"}`}>
-                        {t.plans.join} <ArrowRight className="ml-2 h-3.5 w-3.5" />
+                      <Button asChild className={`w-full h-12 rounded-full font-body text-[11px] tracking-luxe uppercase ${c.dark ? "bg-vermilion text-white hover:bg-vermilion/90" : "bg-primary text-primary-foreground"}`}>
+                        <Link to={`/checkout?plan=${c.id}`}>{t.plans.join} · {money(PRICES[c.id])} <ArrowRight className="ml-2 h-3.5 w-3.5" /></Link>
                       </Button>
                     )}
                   </div>
