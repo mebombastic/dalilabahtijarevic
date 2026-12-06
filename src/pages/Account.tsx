@@ -14,6 +14,7 @@ import { DeleteAccount } from "@/components/DeleteAccount";
 import { QUIZ } from "@/data/quizText";
 import { clearLocal, isAnswers, loadLocal, nutrition as calcNutrition, type Answers, type Done } from "@/lib/plan";
 import { ProgressChart } from "@/components/ProgressChart";
+import { MemberHome } from "@/components/MemberHome";
 import { Habits, WeeklyCheckin } from "@/components/CoachTools";
 import { COACH } from "@/data/coachText";
 import { useNavigate } from "react-router-dom";
@@ -147,7 +148,15 @@ const Account = () => {
         </section>
       ) : (
         <>
-          {/* welcome band */}
+          {active && profile ? (
+            <section id="top" className="pt-20 md:pt-28">
+              <div className="container mx-auto max-w-3xl">
+                <MemberHome lang={lang} name={name} userId={user.id} profile={profile} startFallback={user.created_at} done={(user.user_metadata?.done as Done[]) || []}
+                  vip={hasVip(user)} lastWeight={entries.find((e) => e.w)?.w} progress={((user.user_metadata?.progress as Entry[]) || [])} onRedo={() => navigate("/start")} onLogout={() => signOut()}
+                  onMarkDone={async (k) => { const prev = (user.user_metadata?.done as Done[]) || []; await supabase.auth.updateUser({ data: { done: [...prev.filter((x) => x.k !== k), { k, d: new Date().toISOString().slice(0, 10) }] } }); await refresh(); }} />
+              </div>
+            </section>
+          ) : (
           <section className="bg-stage text-[hsl(37_40%_90%)] pt-24 md:pt-28 pb-10 md:pb-12">
             <div className="container mx-auto flex flex-wrap items-end justify-between gap-6">
               <div>
@@ -166,8 +175,9 @@ const Account = () => {
               </div>
             </div>
           </section>
+          )}
 
-          <main className="container mx-auto py-8 md:py-14 space-y-5 md:space-y-6">
+          <main className={`container mx-auto py-8 md:py-14 space-y-5 md:space-y-6 ${active && profile ? "pb-28 md:pb-14" : ""}`}>
             {active && paidUntil(user) && (new Date(paidUntil(user)! + "T23:59:59").getTime() - Date.now()) < 5 * 864e5 && (
               <section className={`${card} border-vermilion/40 flex flex-wrap items-center justify-between gap-4`}>
                 <p className="font-body text-sm">{lang === "de" ? "Deine Mitgliedschaft endet am" : lang === "sr" ? "Tvoje članstvo ističe" : "Your membership ends on"} <b className="font-medium">{new Date(paidUntil(user)! + "T12:00:00").toLocaleDateString(lang === "sr" ? "sr-Latn" : lang)}</b>.</p>
@@ -236,7 +246,7 @@ const Account = () => {
               )}
               <div className={`grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-6 ${active ? "" : "pointer-events-none"}`} aria-hidden={!active}>
                 {/* weekly check-in */}
-                <section className={`${card} lg:col-span-2`}>
+                <section id="checkin" className={`${card} lg:col-span-2 scroll-mt-24`}>
                   <SectionLabel>{COACH[lang].ci.label}</SectionLabel>
                   <p className="font-body text-xs text-muted-foreground -mt-2 mb-5">{COACH[lang].ci.sub}</p>
                   {active || isAdmin(user) ? <WeeklyCheckin lang={lang} userId={user.id} onSaved={async (w, wa) => {
@@ -247,7 +257,7 @@ const Account = () => {
                 </section>
 
                 {/* daily habits */}
-                <section className={card}>
+                <section id="habits" className={`${card} scroll-mt-24`}>
                   <SectionLabel>{COACH[lang].hb.label}</SectionLabel>
                   <p className="font-body text-xs text-muted-foreground -mt-2 mb-5">{COACH[lang].hb.sub}</p>
                   {active || isAdmin(user) ? <Habits lang={lang} userId={user.id} /> : null}
@@ -275,7 +285,7 @@ const Account = () => {
                 </section>
 
                 {/* progress */}
-                <section className={`${card} lg:col-span-2`}>
+                <section id="progress" className={`${card} lg:col-span-2 scroll-mt-24`}>
                   <SectionLabel>{m.progress}</SectionLabel>
                   <p className="font-body text-xs text-muted-foreground -mt-2 mb-5">{m.progressSub}</p>
                   <ProgressChart entries={entries} lang={lang} />
@@ -313,7 +323,7 @@ const Account = () => {
                 </section>
 
                 {/* food calculator (VIP) */}
-                <section className={`${card} lg:col-span-3`}>
+                <section id="food" className={`${card} lg:col-span-3 scroll-mt-24`}>
                   <div className="flex flex-wrap items-center gap-x-3">
                     <SectionLabel>{lang === "de" ? "Smart-Plate-Rechner" : lang === "sr" ? "Smart Plate kalkulator" : "Smart Plate Calculator"}</SectionLabel>
                     <span className="mb-4 inline-flex items-center gap-1 rounded-full bg-primary text-primary-foreground px-2.5 py-1 font-body text-[9px] tracking-luxe uppercase"><Crown className="h-3 w-3" /> VIP</span>

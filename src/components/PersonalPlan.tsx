@@ -41,7 +41,7 @@ export const NutritionTiles = ({ n, lang, dark = false }: { n: Nutrition; lang: 
   );
 };
 
-const itemText = (s: Session, it: Session["items"][number], lang: Lang) => {
+export const itemText = (s: Session, it: Session["items"][number], lang: Lang) => {
   const p = QUIZ[lang].plan;
   if (it.ladder) return it.dist ? `${it.dist} m` : it.ladder.join(" · ");
   if (s.kind === "max") return it.secs ? `${p.maxReps} · ${it.secs >= 60 && it.secs % 60 === 0 ? `${it.secs / 60} min` : `${it.secs} ${p.secs}`}` : p.hold;

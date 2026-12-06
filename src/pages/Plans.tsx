@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Check, Crown, Dumbbell, ArrowRight, Calculator } from "lucide-react";
+import { Check, X, Crown, Dumbbell, ArrowRight, Calculator, Clock, MapPin, Target, MessageCircle, ChevronDown, ShieldCheck, Zap, RefreshCcw, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AuthDialog } from "@/components/AuthDialog";
 import { CookieBanner } from "@/components/CookieBanner";
@@ -10,64 +10,114 @@ import { useReveal } from "@/hooks/use-reveal";
 import { useLang } from "@/i18n";
 import { useAuth, userPlan, isActive, type PlanId } from "@/hooks/use-auth";
 import { PRICES } from "@/data/payments";
-import f1Chocolate from "@/assets/f1-chocolate.webp";
-import f1Latte from "@/assets/f1-latte.webp";
-import pShaker from "@/assets/p-shaker.webp";
-import pKit from "@/assets/p-kit.webp";
+import { PLANS_TEXT } from "@/data/plansText";
+import workoutEn from "@/assets/plans/workout-en.webp";
+import workoutDe from "@/assets/plans/workout-de.webp";
+import workoutSr from "@/assets/plans/workout-sr.webp";
+import calcEn from "@/assets/plans/calc-en.webp";
+import calcDe from "@/assets/plans/calc-de.webp";
+import calcSr from "@/assets/plans/calc-sr.webp";
+import nutritionEn from "@/assets/plans/nutrition-en.webp";
+import nutritionDe from "@/assets/plans/nutrition-de.webp";
+import nutritionSr from "@/assets/plans/nutrition-sr.webp";
+import checkinEn from "@/assets/plans/checkin-en.webp";
+import checkinDe from "@/assets/plans/checkin-de.webp";
+import checkinSr from "@/assets/plans/checkin-sr.webp";
+import guideEn from "@/assets/plans/guide-en.webp";
+import guideDe from "@/assets/plans/guide-de.webp";
+import guideSr from "@/assets/plans/guide-sr.webp";
+import habitsEn from "@/assets/plans/habits-en.webp";
+import habitsDe from "@/assets/plans/habits-de.webp";
+import habitsSr from "@/assets/plans/habits-sr.webp";
+
+const SCREENS: Record<string, Record<"en" | "de" | "sr", string>> = { workout: { en: workoutEn, de: workoutDe, sr: workoutSr }, calc: { en: calcEn, de: calcDe, sr: calcSr }, nutrition: { en: nutritionEn, de: nutritionDe, sr: nutritionSr }, checkin: { en: checkinEn, de: checkinDe, sr: checkinSr }, guide: { en: guideEn, de: guideDe, sr: guideSr }, habits: { en: habitsEn, de: habitsDe, sr: habitsSr } };
+
+/** A tilted phone showing a real screen of the member area, on a coloured tile. */
+const PhoneTile = ({ screens, tone }: { screens: string[]; tone: "red" | "green" }) => (
+  <div className={`relative h-56 md:h-60 overflow-hidden rounded-[1.4rem] ${tone === "red"
+    ? "bg-[radial-gradient(80%_90%_at_70%_20%,hsl(5_80%_52%),hsl(355_70%_30%)_55%,hsl(350_60%_12%))]"
+    : "bg-[radial-gradient(80%_90%_at_70%_20%,hsl(155_55%_32%),hsl(162_57%_14%)_55%,hsl(165_50%_6%))]"}`}>
+    <div className="absolute inset-0 bg-[radial-gradient(40%_50%_at_30%_100%,rgba(255,255,255,0.12),transparent)]" />
+    {screens.map((src, i) => (
+      <div key={i} className="absolute w-[8.6rem] md:w-[9.2rem] rounded-[1.6rem] bg-[#0b0b0b] p-[5px] shadow-[0_24px_40px_rgba(0,0,0,0.45)]"
+        style={screens.length === 1 ? { left: "50%", top: 22, transform: "translateX(-46%) rotate(-9deg)" } : { left: i === 0 ? "14%" : "50%", top: i === 0 ? 34 : 16, transform: `rotate(${i === 0 ? -10 : 6}deg)`, zIndex: i }}>
+        <div className="relative h-[17rem] overflow-hidden rounded-[1.3rem] bg-[#f7f0e8]">
+          <div className="absolute top-1.5 left-1/2 -translate-x-1/2 h-3 w-11 rounded-full bg-[#0b0b0b] z-10" />
+          <img src={src} alt="" loading="lazy" className="w-full" />
+        </div>
+      </div>
+    ))}
+  </div>
+);
 
 const Plans = () => {
   const { lang, setLang, t } = useLang();
+  const p = PLANS_TEXT[lang];
   const { user } = useAuth();
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"register" | "login">("register");
   const [plan, setPlan] = useState<PlanId>("Strong-and-Toned");
-  const openAuth = (mode: "register" | "login", p?: PlanId) => { if (p) setPlan(p); setAuthMode(mode); setAuthOpen(true); };
+  const [allQ, setAllQ] = useState(false);
+  const openAuth = (mode: "register" | "login", pl?: PlanId) => { if (pl) setPlan(pl); setAuthMode(mode); setAuthOpen(true); };
   useReveal();
   useHashScroll();
   const mine = user && isActive(user) ? userPlan(user) : null;
   const money = (n: number) => n.toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+  const weekly = (n: number) => p.perWeek.replace("{x}", money(Math.round((n * 12 / 52) * 100) / 100));
 
-  const cards: { id: PlanId; name: string; em: string; tag: string; feats: readonly string[]; icon: typeof Crown; imgs: string[]; dark: boolean }[] = [
-    { id: "Strong-and-Toned", name: "Strong &", em: "Toned", tag: t.plans.strongTag, feats: t.plans.strong, icon: Dumbbell, imgs: [pShaker, f1Chocolate, f1Latte], dark: false },
-    { id: "VIP-1-1", name: "VIP", em: "1:1", tag: t.plans.vipTag, feats: t.plans.vip, icon: Crown, imgs: [pKit], dark: true },
+  const cards = [
+    { id: "Strong-and-Toned" as PlanId, name: "Strong &", em: "Toned", tag: t.plans.strongTag, badge: p.popular, forYou: p.strongFor, feats: p.strong, no: p.strongNo, icon: Dumbbell, dark: false, screens: [SCREENS.workout[lang]], tone: "red" as const },
+    { id: "VIP-1-1" as PlanId, name: "VIP", em: "1:1", tag: t.plans.vipTag, badge: p.best, forYou: p.vipFor, feats: p.vip, no: [] as string[], icon: Crown, dark: true, screens: [SCREENS.workout[lang], SCREENS.calc[lang]], tone: "green" as const },
   ];
+  const trustIcons = [ShieldCheck, Zap, RefreshCcw, Globe];
+  const lifeIcons = [Clock, MapPin, Target, MessageCircle];
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <SiteHeader onAuth={openAuth} />
 
+      {/* Hero */}
       <section className="pt-28 md:pt-40 pb-10 text-center">
         <div className="container mx-auto" key={lang}>
           <div className="animate-blur-up"><SectionLabel>{t.plans.label}</SectionLabel></div>
           <h1 className="words-in font-display text-5xl sm:text-6xl md:text-7xl leading-[0.95]">
-            <Words text={t.plans.h1a} start={0.1} /> <em className="font-normal"><Words text={t.plans.h1b} className="gold-text" start={0.25} /></em>
+            <Words text={p.h1a} start={0.1} /> <em className="font-normal"><Words text={p.h1b} className="gold-text" start={0.25} /></em>
           </h1>
-          <p className="animate-blur-up font-body text-muted-foreground max-w-xl mx-auto mt-6 leading-relaxed" style={{ animationDelay: "0.5s" }}>{t.plans.intro}</p>
+          <p className="animate-blur-up font-body text-muted-foreground max-w-xl mx-auto mt-6 leading-relaxed" style={{ animationDelay: "0.5s" }}>{p.intro}</p>
+          <div className="animate-blur-up mt-7 flex flex-wrap justify-center gap-2" style={{ animationDelay: "0.65s" }}>
+            {p.trust.map((x, i) => { const I = trustIcons[i]; return (
+              <span key={x} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3.5 py-1.5 font-body text-[11px]"><I className="h-3.5 w-3.5 text-[hsl(var(--vermilion))]" /> {x}</span>
+            ); })}
+          </div>
         </div>
       </section>
 
-      <section className="pb-20">
+      {/* Plan cards */}
+      <section id="choose" className="pb-16 scroll-mt-24">
         <div className="container mx-auto grid md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl">
           {cards.map((c, i) => {
             const Icon = c.icon;
             const isMine = mine === c.id;
             return (
               <article key={c.id} data-reveal data-reveal-delay={String(i + 1)}
-                className={`relative rounded-[2rem] overflow-hidden flex flex-col border ${c.dark ? "bg-stage text-[hsl(37_40%_90%)] border-transparent shadow-gold" : "bg-card border-border"}`}>
-                {c.dark && <span className="absolute top-5 right-5 z-10 rounded-full bg-vermilion text-white px-3 py-1 font-body text-[9px] tracking-luxe uppercase">{t.plans.vipTag}</span>}
-                <div className="relative h-56 flex items-end justify-center gap-2 pt-8">
-                  <div className={`absolute inset-x-10 bottom-4 h-8 rounded-[50%] blur-xl ${c.dark ? "bg-black/40" : "bg-black/15"}`} />
-                  {c.imgs.map((src, k) => (
-                    <img key={k} src={src} alt="" className="relative h-[85%] w-auto object-contain drop-shadow-[0_18px_18px_rgba(0,0,0,0.3)] animate-bob-soft" style={{ animationDelay: `${-k * 1.4}s`, height: c.imgs.length > 1 ? (k === 1 ? "88%" : "70%") : "86%" }} />
-                  ))}
-                </div>
-                <div className="p-7 md:p-9 flex-1 flex flex-col">
+                className={`relative rounded-[2rem] overflow-hidden flex flex-col border p-3 ${c.dark ? "bg-stage text-[hsl(37_40%_90%)] border-transparent shadow-gold" : "bg-card border-border"}`}>
+                <span className={`absolute top-6 right-6 z-10 rounded-full px-3 py-1 font-body text-[9px] tracking-luxe uppercase ${c.dark ? "bg-vermilion text-white" : "bg-white/90 text-[hsl(var(--vermilion))]"}`}>{c.badge}</span>
+                <PhoneTile screens={c.screens} tone={c.tone} />
+                <div className="px-4 pt-6 pb-4 md:px-6 md:pb-6 flex-1 flex flex-col">
                   <div className={`font-body text-[10px] tracking-luxe uppercase mb-2 inline-flex items-center gap-2 ${c.dark ? "text-[hsl(var(--vermilion))]" : "text-gold"}`}><Icon className="h-3.5 w-3.5" /> {c.tag}</div>
                   <h2 className="font-display text-5xl leading-none mb-4">{c.name} <em className={c.dark ? "text-[hsl(var(--vermilion))]" : "gold-text"}>{c.em}</em></h2>
-                  <p className="mb-6 font-body"><span className="font-display text-4xl">{money(PRICES[c.id])}</span> <span className={`text-sm ${c.dark ? "text-[hsl(37_40%_90%/0.7)]" : "text-muted-foreground"}`}>{{ en: "per month", de: "pro Monat", sr: "mesečno" }[lang]}</span></p>
+                  <p className="font-body"><span className="font-display text-4xl">{money(PRICES[c.id])}</span> <span className={`text-sm ${c.dark ? "text-[hsl(37_40%_90%/0.7)]" : "text-muted-foreground"}`}>{p.perMonth}</span></p>
+                  <p className={`font-body text-xs mt-1 mb-6 ${c.dark ? "text-[hsl(37_40%_90%/0.6)]" : "text-muted-foreground"}`}>{weekly(PRICES[c.id])}</p>
+                  <div className={`mb-6 rounded-2xl p-4 ${c.dark ? "bg-[hsl(37_40%_90%/0.06)]" : "bg-secondary/60"}`}>
+                    <div className="font-body text-[9px] tracking-luxe uppercase text-[hsl(var(--vermilion))] mb-2">{p.forYou}</div>
+                    <ul className="space-y-1.5">{c.forYou.map((f) => <li key={f} className="flex gap-2 font-body text-[13px] leading-snug"><span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[hsl(var(--vermilion))]" />{f}</li>)}</ul>
+                  </div>
                   <ul className="space-y-3 mb-8">
                     {c.feats.map((f) => (
                       <li key={f} className="flex gap-3 font-body text-sm leading-snug"><Check className="h-4 w-4 shrink-0 mt-0.5 text-[hsl(var(--vermilion))]" /> {f}</li>
+                    ))}
+                    {c.no.map((f) => (
+                      <li key={f} className="flex gap-3 font-body text-sm leading-snug text-muted-foreground/70"><X className="h-4 w-4 shrink-0 mt-0.5" /> <span className="line-through decoration-1">{f}</span></li>
                     ))}
                   </ul>
                   {c.dark && (
@@ -96,28 +146,142 @@ const Plans = () => {
                         <Link to={`/checkout?plan=${c.id}`}>{t.plans.join} · {money(PRICES[c.id])} <ArrowRight className="ml-2 h-3.5 w-3.5" /></Link>
                       </Button>
                     )}
+                    {!isMine && <p className={`text-center font-body text-[11px] mt-3 ${c.dark ? "text-[hsl(37_40%_90%/0.6)]" : "text-muted-foreground"}`}>{p.note}</p>}
                   </div>
                 </div>
               </article>
             );
           })}
         </div>
+      </section>
 
-        <div className="container mx-auto max-w-5xl mt-14" data-reveal>
-          <div className="rounded-3xl border border-border bg-card p-7 md:p-9">
-            <div className="font-body text-[10px] tracking-luxe uppercase text-gold mb-5">{t.plans.stepsTitle}</div>
+
+      {/* Look inside: real screens, swipe */}
+      <section className="pb-16">
+        <div className="container mx-auto max-w-5xl">
+          <h2 className="font-display text-4xl md:text-5xl leading-tight mb-3" data-reveal>{p.insideTitle} <em className="gold-text">{p.insideEm}</em></h2>
+          <p className="font-body text-sm text-muted-foreground mb-7 max-w-xl" data-reveal>{p.insideSub}</p>
+        </div>
+        <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ paddingInline: "max(1rem, calc((100vw - 64rem) / 2 + 1rem))", scrollPaddingInline: "max(1rem, calc((100vw - 64rem) / 2 + 1rem))" }}>
+          {p.inside.map(([k, h, x, tag], i) => (
+            <div key={k} className="snap-start shrink-0 w-[78%] sm:w-[19rem]">
+              <PhoneTile screens={[SCREENS[k][lang]]} tone={i % 2 === 0 ? "green" : "red"} />
+              <div className="pt-4 px-1">
+                <h3 className="font-display text-2xl leading-tight flex items-center gap-2">{h}{tag && <span className="rounded-full bg-vermilion text-white px-2 py-0.5 font-body text-[9px] tracking-luxe">{tag}</span>}</h3>
+                <p className="font-body text-sm text-muted-foreground leading-relaxed mt-1">{x}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Numbers */}
+      <section className="bg-stage text-[hsl(37_40%_90%)] py-14">
+        <div className="container mx-auto max-w-5xl grid grid-cols-2 md:grid-cols-4 gap-y-8" data-reveal>
+          {p.stats.map(([n, l], i) => (
+            <div key={l} className={`text-center px-3 ${i % 2 === 1 ? "border-l border-[hsl(37_40%_90%/0.15)]" : ""} ${i === 2 ? "md:border-l" : ""}`}>
+              <div className="font-display text-5xl md:text-6xl leading-none">{n}</div>
+              <div className="font-body text-[10px] tracking-luxe uppercase text-[hsl(var(--vermilion))] mt-3 leading-relaxed">{l}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Compare */}
+      <section className="pt-16 md:pt-20">
+        <div className="container mx-auto max-w-3xl">
+          <h2 className="font-display text-4xl md:text-5xl text-center mb-8" data-reveal>{p.compareTitle}</h2>
+          <div className="rounded-3xl border border-border bg-card overflow-hidden" data-reveal>
+            <div className="grid grid-cols-[1fr_5.5rem_5.5rem] sm:grid-cols-[1fr_8rem_8rem] items-end">
+              <div />
+              <div className="text-center py-4 font-display text-lg sm:text-xl leading-tight">Strong &amp; <em className="gold-text">Toned</em></div>
+              <div className="text-center py-4 font-display text-lg sm:text-xl bg-primary text-[hsl(37_40%_90%)] rounded-t-2xl">VIP <em className="text-[hsl(var(--vermilion))]">1:1</em></div>
+            </div>
+            {p.compare.map(([l, a, b]) => (
+              <div key={l} className="grid grid-cols-[1fr_5.5rem_5.5rem] sm:grid-cols-[1fr_8rem_8rem] border-t border-border">
+                <div className="py-3.5 pl-5 pr-2 font-body text-[13px] sm:text-sm">{l}</div>
+                <div className="flex items-center justify-center">{a ? <Check className="h-4 w-4 text-[hsl(var(--vermilion))]" /> : <X className="h-4 w-4 text-muted-foreground/50" />}</div>
+                <div className="flex items-center justify-center bg-primary"><Check className="h-4 w-4 text-[hsl(var(--vermilion))]" /></div>
+              </div>
+            ))}
+            <div className="grid grid-cols-[1fr_5.5rem_5.5rem] sm:grid-cols-[1fr_8rem_8rem] border-t border-border">
+              <div className="py-4 pl-5 pr-2 font-body text-[13px] sm:text-sm font-medium">{p.priceRow}</div>
+              <div className="flex items-center justify-center font-display text-lg sm:text-xl">{money(PRICES["Strong-and-Toned"])}</div>
+              <div className="flex items-center justify-center font-display text-lg sm:text-xl bg-primary text-[hsl(37_40%_90%)] rounded-b-2xl">{money(PRICES["VIP-1-1"])}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Made for real life */}
+      <section className="py-16 md:py-20">
+        <div className="container mx-auto max-w-5xl">
+          <h2 className="font-display text-4xl md:text-5xl text-center mb-10" data-reveal>{p.lifeTitle}</h2>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {p.life.map(([h, x], i) => { const I = lifeIcons[i]; return (
+              <div key={h} data-reveal className="rounded-3xl border border-border bg-card p-6 md:p-7">
+                <span className="h-11 w-11 rounded-2xl bg-primary text-primary-foreground inline-flex items-center justify-center mb-4"><I className="h-5 w-5" /></span>
+                <h3 className="font-display text-2xl leading-tight mb-2">{h}</h3>
+                <p className="font-body text-sm text-muted-foreground leading-relaxed">{x}</p>
+              </div>
+            ); })}
+          </div>
+
+          {/* How joining works */}
+          <div className="mt-10 rounded-3xl border border-border bg-card p-7 md:p-9" data-reveal>
+            <div className="font-body text-[10px] tracking-luxe uppercase text-gold mb-5">{p.stepsTitle}</div>
             <ol className="grid md:grid-cols-3 gap-5">
-              {t.plans.steps.map((s, i) => (
+              {p.steps.map((s, i) => (
                 <li key={s} className="flex gap-4 items-start">
                   <span className="h-10 w-10 shrink-0 rounded-full bg-primary text-primary-foreground font-display text-xl inline-flex items-center justify-center">{i + 1}</span>
                   <span className="font-body text-sm leading-relaxed pt-2">{s}</span>
                 </li>
               ))}
             </ol>
-            <p className="font-body text-xs text-muted-foreground mt-6">{t.plans.note}</p>
           </div>
         </div>
       </section>
+
+      {/* FAQ */}
+      <section className="pb-16 md:pb-20">
+        <div className="container mx-auto max-w-3xl">
+          <h2 className="font-display text-4xl md:text-5xl text-center mb-8" data-reveal>{p.faqTitle}</h2>
+          <div className="divide-y divide-border border-y border-border">
+            {(allQ ? p.faq : p.faq.slice(0, 5)).map(([q, a]) => (
+              <details key={q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-body text-[15px] font-medium [&::-webkit-details-marker]:hidden">
+                  {q}<ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="font-body text-sm text-muted-foreground leading-relaxed mt-3 pr-8">{a}</p>
+              </details>
+            ))}
+          </div>
+          {!allQ && p.faq.length > 5 && (
+            <button onClick={() => setAllQ(true)} className="mx-auto mt-6 flex items-center gap-1.5 font-body text-sm underline underline-offset-4">{p.moreQ} <ChevronDown className="h-4 w-4" /></button>
+          )}
+        </div>
+      </section>
+
+      {/* Start today */}
+      <section className="bg-stage text-[hsl(37_40%_90%)] py-16 md:py-20 text-center">
+        <div className="container mx-auto max-w-2xl" data-reveal>
+          <h2 className="font-display text-5xl md:text-6xl leading-[1]"><em className="text-[hsl(var(--vermilion))]">{p.finalA}</em><br />{p.finalB}</h2>
+          <p className="font-body text-sm text-[hsl(37_40%_90%/0.75)] mt-5 mb-8">{p.finalSub}</p>
+          <div className="flex flex-col sm:flex-row justify-center gap-3">
+            <Link to="/checkout?plan=Strong-and-Toned" className="rounded-full border border-[hsl(37_40%_90%/0.35)] px-6 py-3.5 font-body text-[11px] tracking-luxe uppercase hover:bg-[hsl(37_40%_90%/0.08)]">Strong &amp; Toned · {money(PRICES["Strong-and-Toned"])}</Link>
+            <Link to="/checkout?plan=VIP-1-1" className="rounded-full bg-vermilion text-white px-6 py-3.5 font-body text-[11px] tracking-luxe uppercase">VIP 1:1 · {money(PRICES["VIP-1-1"])}</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Sticky button on phones */}
+      {!mine && (
+        <div className="md:hidden fixed bottom-4 inset-x-4 z-40">
+          <a href="#choose" className="flex h-13 py-4 items-center justify-center gap-2 rounded-full bg-vermilion text-white shadow-[0_12px_30px_rgba(232,57,43,0.4)] font-body text-[11px] tracking-luxe uppercase">
+            {p.sticky} <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      )}
 
       <SiteFooter onAuth={openAuth} />
       <AuthDialog open={authOpen} onOpenChange={setAuthOpen} defaultMode={authMode} defaultPlan={plan} lang={lang} onLangChange={setLang} />
