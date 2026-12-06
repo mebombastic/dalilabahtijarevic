@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Check, Crown, Sparkles, Lock, LogOut, MessageCircle, Clock, TrendingUp, Loader2, Utensils } from "lucide-react";
+import { Check, Crown, Sparkles, Lock, LogOut, MessageCircle, Clock, TrendingUp, Loader2, Utensils, Home, Dumbbell, BarChart3, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AuthDialog } from "@/components/AuthDialog";
@@ -15,6 +15,7 @@ import { QUIZ } from "@/data/quizText";
 import { clearLocal, isAnswers, loadLocal, nutrition as calcNutrition, type Answers, type Done } from "@/lib/plan";
 import { ProgressChart } from "@/components/ProgressChart";
 import { MemberHome } from "@/components/MemberHome";
+import { ProgressTab, ProfileTab } from "@/components/MemberTabs";
 import { Habits, WeeklyCheckin } from "@/components/CoachTools";
 import { COACH } from "@/data/coachText";
 import { useNavigate } from "react-router-dom";
@@ -38,6 +39,9 @@ import coachBubble from "@/assets/coach-bubble.webp";
 const IMG: Record<string, string> = { "f1-vanilla": f1Vanilla, "f1-chocolate": f1Chocolate, "f1-raspberry": f1Raspberry, "p-tea": pTea, "p-fibreconc": pFibre, "p-shaker": pShaker, "p-bioniq": pBioniq, "p-skin": pSkin };
 const DAYS = { en: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], de: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], sr: ["Pon", "Uto", "Sre", "Čet", "Pet", "Sub", "Ned"] };
 type Entry = { d: string; w?: string; wa?: string; sq?: string; pu?: string; su?: string; pl?: string };
+type Tab = "home" | "train" | "food" | "stats" | "me";
+const TABS: [Tab, typeof Home][] = [["home", Home], ["train", Dumbbell], ["food", Utensils], ["stats", BarChart3], ["me", UserRound]];
+const TAB_NAMES = { en: ["Home", "Training", "Food", "Progress", "Profile"], de: ["Start", "Training", "Essen", "Fortschritt", "Profil"], sr: ["Početna", "Trening", "Ishrana", "Napredak", "Profil"] };
 const card = "min-w-0 rounded-3xl border border-border bg-card p-5 md:p-8";
 
 const Account = () => {
@@ -90,7 +94,7 @@ const Account = () => {
     try { sessionStorage.setItem("claim-tried", user.id); } catch { /* ignore */ }
     supabase.functions.invoke("paypal-activate", { body: { claim: true } }).then(({ data }) => { if (data?.activated) refresh(); }).catch(() => {});
   }, [user?.id, active]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (window.location.hash === "#plan") setTimeout(() => document.getElementById("plan")?.scrollIntoView({ behavior: "smooth" }), 400); }, []);
+  useEffect(() => { if (window.location.hash === "#plan" && !(isActive(user) && profile)) setTimeout(() => document.getElementById("plan")?.scrollIntoView({ behavior: "smooth" }), 400); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const planChosen = hasPlan(user);
   const [upgradeOpen, setUpgradeOpen] = useState(false);
   const [choosing, setChoosing] = useState<PlanId | null>(null);
@@ -112,15 +116,21 @@ const Account = () => {
   const reported = Boolean(user?.user_metadata?.payment_reported);
 
   const [exKey, setExKey] = useState<string | null>(null);
+  const [tab, setTab] = useState<Tab>(() => (window.location.hash === "#plan" ? "train" : "home"));
+  const goTab = (next: Tab, anchor?: string) => {
+    setTab(next);
+    setTimeout(() => { const el = anchor ? document.getElementById(anchor) : null; if (el && next === "stats") el.scrollIntoView({ behavior: "smooth", block: "start" }); else window.scrollTo({ top: 0 }); }, 60);
+  };
 
   const entries: Entry[] = useMemo(() => ((user?.user_metadata?.progress as Entry[]) || []).slice().reverse(), [user]);
   const [form, setForm] = useState<Entry>({ d: new Date().toISOString().slice(0, 10) });
   const [saving, setSaving] = useState(false);
   const [savedMsg, setSavedMsg] = useState(false);
-  const saveEntry = async () => {
+  const saveEntry = async (entry: Entry = form) => {
     setSaving(true);
+    const clean = Object.fromEntries(Object.entries(entry).filter(([, v]) => v !== undefined && v !== "")) as Entry;
     const prev = ((user?.user_metadata?.progress as Entry[]) || []).slice(-40);
-    await supabase.auth.updateUser({ data: { progress: [...prev, form] } });
+    await supabase.auth.updateUser({ data: { progress: [...prev, clean] } });
     await refresh();
     setSaving(false); setSavedMsg(true); setTimeout(() => setSavedMsg(false), 2000);
     setForm({ d: new Date().toISOString().slice(0, 10) });
@@ -149,14 +159,106 @@ const Account = () => {
       ) : (
         <>
           {active && profile ? (
-            <section id="top" className="pt-20 md:pt-28">
-              <div className="container mx-auto max-w-3xl">
+            <main className="container mx-auto max-w-3xl pt-20 md:pt-28 pb-32 md:pb-16">
+              <nav className="hidden md:flex mb-6 rounded-full border border-border bg-card p-1.5 gap-1">
+                {TABS.map(([id, I], i) => (
+                  <button key={id} onClick={() => goTab(id)} className={`flex-1 inline-flex items-center justify-center gap-2 rounded-full py-2.5 font-body text-sm transition-colors ${tab === id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}><I className="h-4 w-4" /> {TAB_NAMES[lang][i]}</button>
+                ))}
+              </nav>
+              {paidUntil(user) && (new Date(paidUntil(user)! + "T23:59:59").getTime() - Date.now()) < 5 * 864e5 && (
+                <section className="mb-5 rounded-[1.6rem] border border-vermilion/40 bg-card p-4 flex flex-wrap items-center justify-between gap-3">
+                  <p className="font-body text-sm">{lang === "de" ? "Deine Mitgliedschaft endet am" : lang === "sr" ? "Tvoje članstvo ističe" : "Your membership ends on"} <b className="font-medium">{new Date(paidUntil(user)! + "T12:00:00").toLocaleDateString(lang === "sr" ? "sr-Latn" : lang)}</b>.</p>
+                  <Link to={`/checkout?plan=${slug}`} className="rounded-full bg-vermilion text-white px-5 py-2.5 font-body text-xs font-medium">{lang === "de" ? "Verlängern" : lang === "sr" ? "Produži članstvo" : "Renew"}</Link>
+                </section>
+              )}
+
+              {tab === "home" && (
                 <MemberHome lang={lang} name={name} userId={user.id} profile={profile} startFallback={user.created_at} done={(user.user_metadata?.done as Done[]) || []}
                   vip={hasVip(user)} lastWeight={entries.find((e) => e.w)?.w} progress={((user.user_metadata?.progress as Entry[]) || [])} onRedo={() => navigate("/start")} onLogout={() => signOut()}
+                  onGo={(id) => goTab(id === "plan" ? "train" : id === "food" ? "food" : "stats", id)}
                   onMarkDone={async (k) => { const prev = (user.user_metadata?.done as Done[]) || []; await supabase.auth.updateUser({ data: { done: [...prev.filter((x) => x.k !== k), { k, d: new Date().toISOString().slice(0, 10) }] } }); await refresh(); }} />
-              </div>
-            </section>
+              )}
+
+              {tab === "train" && (
+                <div className="space-y-5">
+                  <header><h1 className="font-display text-5xl leading-none">{TAB_NAMES[lang][1]}</h1><p className="font-body text-sm text-muted-foreground mt-2">{QUIZ[lang].plan.sub}</p></header>
+                  <section id="plan" className="rounded-[1.8rem] border border-border bg-card p-4 sm:p-6">
+                    <PersonalPlan answers={profile} lang={lang} unlocked onExercise={setExKey} onRedo={() => navigate("/start")}
+                      startFallback={user.created_at} done={(user.user_metadata?.done as Done[]) || []}
+                      onDone={async (next) => { await supabase.auth.updateUser({ data: { done: next } }); await refresh(); }} />
+                  </section>
+                </div>
+              )}
+
+              {tab === "food" && (
+                <div className="space-y-5">
+                  <header><h1 className="font-display text-5xl leading-none">{TAB_NAMES[lang][2]}</h1><p className="font-body text-sm text-muted-foreground mt-2">{lang === "de" ? "Stell jeden Teller grammgenau zusammen, Kalorien, Eiweiß, Kohlenhydrate und Fett werden sofort berechnet." : lang === "sr" ? "Složi svaki tanjir na gram, kalorije, proteini, ugljeni hidrati i masti se računaju odmah." : "Build every plate to the gram, calories, protein, carbs and fat are calculated instantly."}</p></header>
+                  <section id="food" className="rounded-[1.8rem] border border-border bg-card p-4 sm:p-6">
+                    <FoodCalculator lang={lang} userId={user.id} unlocked={hasVip(user)}
+                      defaultGoal={(() => { const nn = calcNutrition(profile); return { k: nn.kcal, p: nn.protein }; })()}
+                      pending={false} onUpgrade={() => (openInstagramApp() || window.open(IG_DM, "_blank", "noopener"))} />
+                  </section>
+                  <section className="rounded-[1.8rem] border border-border bg-card p-5">
+                    <h2 className="font-display text-2xl">{m.products}</h2>
+                    <p className="font-body text-xs text-muted-foreground mt-1 mb-4">{m.productsSub}</p>
+                    <ul className="space-y-3">
+                      {data.routine.map((r) => (
+                        <li key={r.time + r.title} className="flex items-center gap-4 rounded-2xl bg-secondary/50 p-3">
+                          <span className="h-16 w-14 shrink-0 rounded-xl bg-card flex items-end justify-center overflow-hidden"><img src={IMG[r.img]} alt="" className={r.photo ? "h-full w-full object-cover" : "h-[88%] w-auto object-contain"} /></span>
+                          <span className="flex-1 min-w-0">
+                            <span className="block font-body text-[11px] text-[hsl(var(--vermilion))]">{r.time} · {r.when}</span>
+                            <span className="block font-display text-lg leading-tight">{r.title}</span>
+                            <span className="block font-body text-xs text-muted-foreground">{r.how}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                </div>
+              )}
+
+              {tab === "stats" && (
+                <ProgressTab lang={lang} profile={profile} done={(user.user_metadata?.done as Done[]) || []} progress={((user.user_metadata?.progress as Entry[]) || [])} onSave={saveEntry}>
+                  <section id="checkin" className="rounded-[1.8rem] border border-border bg-card p-5 scroll-mt-24">
+                    <h2 className="font-display text-2xl">{COACH[lang].ci.label}</h2>
+                    <p className="font-body text-xs text-muted-foreground mt-1 mb-4">{COACH[lang].ci.sub}</p>
+                    <WeeklyCheckin lang={lang} userId={user.id} onSaved={async (w, wa) => {
+                      const prev = ((user.user_metadata?.progress as Entry[]) || []).slice(-40);
+                      await supabase.auth.updateUser({ data: { progress: [...prev, { d: new Date().toISOString().slice(0, 10), ...(w ? { w: String(w) } : {}), ...(wa ? { wa: String(wa) } : {}) }] } });
+                      await refresh();
+                    }} />
+                  </section>
+                  <section id="habits" className="rounded-[1.8rem] border border-border bg-card p-5 scroll-mt-24">
+                    <h2 className="font-display text-2xl">{COACH[lang].hb.label}</h2>
+                    <p className="font-body text-xs text-muted-foreground mt-1 mb-4">{COACH[lang].hb.sub}</p>
+                    <Habits lang={lang} userId={user.id} />
+                  </section>
+                </ProgressTab>
+              )}
+
+              {tab === "me" && (
+                <ProfileTab lang={lang} name={name} email={user.email} since={user.created_at} profile={profile} startFallback={user.created_at} done={(user.user_metadata?.done as Done[]) || []}
+                  planName={PLAN_NAMES[slug]} until={paidUntil(user)} onRenew={() => navigate(`/checkout?plan=${slug}`)} onPlan={() => goTab("train")} onRedo={() => navigate("/start")} onLogout={() => signOut()} igHref={IG_DM}>
+                  {!isAdmin(user) && <DeleteAccount lang={lang} />}
+                </ProfileTab>
+              )}
+
+              {/* bottom navigation on phones */}
+              <nav className="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-[1.6rem] border border-border bg-card/95 backdrop-blur px-2 py-2 grid grid-cols-5 shadow-[0_12px_30px_rgba(0,0,0,0.15)]">
+                {TABS.map(([id, I], i) => id === "food" ? (
+                  <button key={id} onClick={() => goTab(id)} className="flex flex-col items-center -mt-6">
+                    <span className={`h-12 w-12 rounded-full text-white inline-flex items-center justify-center shadow-lg ring-4 ring-background bg-[radial-gradient(circle_at_30%_30%,hsl(6_85%_58%),hsl(355_72%_36%))] ${tab === id ? "scale-110" : ""}`}><I className="h-5 w-5" /></span>
+                    <span className={`font-body text-[9px] mt-1 ${tab === id ? "font-semibold text-foreground" : "text-muted-foreground"}`}>{TAB_NAMES[lang][i]}</span>
+                  </button>
+                ) : (
+                  <button key={id} onClick={() => goTab(id)} className={`flex flex-col items-center gap-1 py-1 ${tab === id ? "text-[hsl(var(--vermilion))]" : "text-muted-foreground"}`}>
+                    <I className="h-5 w-5" /><span className={`font-body text-[9px] ${tab === id ? "font-semibold" : ""}`}>{TAB_NAMES[lang][i]}</span>
+                  </button>
+                ))}
+              </nav>
+            </main>
           ) : (
+          <>
           <section className="bg-stage text-[hsl(37_40%_90%)] pt-24 md:pt-28 pb-10 md:pb-12">
             <div className="container mx-auto flex flex-wrap items-end justify-between gap-6">
               <div>
@@ -175,7 +277,6 @@ const Account = () => {
               </div>
             </div>
           </section>
-          )}
 
           <main className={`container mx-auto py-8 md:py-14 space-y-5 md:space-y-6 ${active && profile ? "pb-28 md:pb-14" : ""}`}>
             {active && paidUntil(user) && (new Date(paidUntil(user)! + "T23:59:59").getTime() - Date.now()) < 5 * 864e5 && (
@@ -296,7 +397,7 @@ const Account = () => {
                         <Input type={type} inputMode={type === "number" ? "decimal" : undefined} value={form[k] ?? ""} onChange={(e) => setForm({ ...form, [k]: e.target.value })} className="h-11 rounded-xl bg-secondary/40" />
                       </label>
                     ))}
-                    <Button onClick={saveEntry} disabled={saving || !active} className="self-end h-11 rounded-xl bg-primary text-primary-foreground font-body text-[10px] tracking-luxe uppercase">
+                    <Button onClick={() => saveEntry()} disabled={saving || !active} className="self-end h-11 rounded-xl bg-primary text-primary-foreground font-body text-[10px] tracking-luxe uppercase">
                       {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : savedMsg ? <><Check className="mr-1 h-4 w-4" /> {m.saved}</> : <><TrendingUp className="mr-1 h-4 w-4" /> {m.save}</>}
                     </Button>
                   </div>
@@ -338,6 +439,8 @@ const Account = () => {
             </div>
             {!isAdmin(user) && <DeleteAccount lang={lang} />}
           </main>
+          </>
+          )}
         </>
       )}
 

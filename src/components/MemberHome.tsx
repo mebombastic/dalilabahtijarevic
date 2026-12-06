@@ -43,11 +43,11 @@ const T = {
     nav: ["Početna", "Trening", "Ishrana", "Napredak", "Check-in"], logout: "Odjava", vip: "VIP" },
 };
 
-const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
-export const MemberHome = ({ lang, name, userId, profile, startFallback, done, vip, lastWeight, progress = [], onRedo, onLogout, onMarkDone }: {
-  lang: Lang; name: string; userId: string; profile: Answers; startFallback?: string; done: Done[]; vip: boolean; lastWeight?: string; progress?: Prog[]; onRedo: () => void; onLogout: () => void; onMarkDone?: (key: string) => Promise<void>;
+export const MemberHome = ({ lang, name, userId, profile, startFallback, done, vip, lastWeight, progress = [], onRedo, onLogout, onMarkDone, onGo }: {
+  lang: Lang; name: string; userId: string; profile: Answers; startFallback?: string; done: Done[]; vip: boolean; lastWeight?: string; progress?: Prog[]; onRedo: () => void; onLogout: () => void; onMarkDone?: (key: string) => Promise<void>; onGo: (id: string) => void;
 }) => {
+  const go = onGo;
   const t = T[lang]; const q = QUIZ[lang]; const g = G[lang];
   const [detail, setDetail] = useState<{ s: Session; title: string; today: boolean } | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -223,22 +223,6 @@ export const MemberHome = ({ lang, name, userId, profile, startFallback, done, v
         onFinish={detail?.today && onMarkDone && !isDone(pos.day) ? () => onMarkDone(doneKey(pos.cycle, pos.week, pos.day)) : undefined} />
       <CustomBuilder open={builder} onOpenChange={setBuilder} lang={lang} answers={profile} onCreate={(cs) => { setBuilder(false); setDetail({ s: cs, title: WT[lang].custom.name, today: false }); }} />
 
-      {/* bottom navigation on phones */}
-      <nav className="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-[1.6rem] border border-border bg-card/95 backdrop-blur px-2 py-2 grid grid-cols-5 shadow-[0_12px_30px_rgba(0,0,0,0.15)]">
-        {[["top", Home], ["plan", Dumbbell], ["food", Utensils], ["progress", TrendingUp], ["checkin", ClipboardList]].map(([id, I], i) => {
-          const Icon = I as typeof Home;
-          return i === 2 ? (
-            <button key={id as string} onClick={() => go(id as string)} className="flex flex-col items-center -mt-6">
-              <span className="h-12 w-12 rounded-full bg-[radial-gradient(circle_at_30%_30%,hsl(6_85%_58%),hsl(355_72%_36%))] text-white inline-flex items-center justify-center shadow-lg ring-4 ring-background"><Icon className="h-5 w-5" /></span>
-              <span className="font-body text-[9px] mt-1">{t.nav[i]}</span>
-            </button>
-          ) : (
-            <button key={id as string} onClick={() => (id === "top" ? window.scrollTo({ top: 0, behavior: "smooth" }) : go(id as string))} className="flex flex-col items-center gap-1 py-1 text-muted-foreground">
-              <Icon className="h-5 w-5" /><span className="font-body text-[9px]">{t.nav[i]}</span>
-            </button>
-          );
-        })}
-      </nav>
     </div>
   );
 };
