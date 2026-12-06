@@ -29,8 +29,14 @@ import guideSr from "@/assets/plans/guide-sr.webp";
 import habitsEn from "@/assets/plans/habits-en.webp";
 import habitsDe from "@/assets/plans/habits-de.webp";
 import habitsSr from "@/assets/plans/habits-sr.webp";
+import homeEn from "@/assets/plans/home-en.webp";
+import homeDe from "@/assets/plans/home-de.webp";
+import homeSr from "@/assets/plans/home-sr.webp";
+import homevipEn from "@/assets/plans/homevip-en.webp";
+import homevipDe from "@/assets/plans/homevip-de.webp";
+import homevipSr from "@/assets/plans/homevip-sr.webp";
 
-const SCREENS: Record<string, Record<"en" | "de" | "sr", string>> = { workout: { en: workoutEn, de: workoutDe, sr: workoutSr }, calc: { en: calcEn, de: calcDe, sr: calcSr }, nutrition: { en: nutritionEn, de: nutritionDe, sr: nutritionSr }, checkin: { en: checkinEn, de: checkinDe, sr: checkinSr }, guide: { en: guideEn, de: guideDe, sr: guideSr }, habits: { en: habitsEn, de: habitsDe, sr: habitsSr } };
+const SCREENS: Record<string, Record<"en" | "de" | "sr", string>> = { home: { en: homeEn, de: homeDe, sr: homeSr }, homevip: { en: homevipEn, de: homevipDe, sr: homevipSr }, workout: { en: workoutEn, de: workoutDe, sr: workoutSr }, calc: { en: calcEn, de: calcDe, sr: calcSr }, nutrition: { en: nutritionEn, de: nutritionDe, sr: nutritionSr }, checkin: { en: checkinEn, de: checkinDe, sr: checkinSr }, guide: { en: guideEn, de: guideDe, sr: guideSr }, habits: { en: habitsEn, de: habitsDe, sr: habitsSr } };
 
 /** A tilted phone showing a real screen of the member area, on a coloured tile. */
 const PhoneTile = ({ screens, tone }: { screens: string[]; tone: "red" | "green" }) => (
@@ -66,8 +72,8 @@ const Plans = () => {
   const weekly = (n: number) => p.perWeek.replace("{x}", money(Math.round((n * 12 / 52) * 100) / 100));
 
   const cards = [
-    { id: "Strong-and-Toned" as PlanId, name: "Strong &", em: "Toned", tag: t.plans.strongTag, badge: p.popular, forYou: p.strongFor, feats: p.strong, no: p.strongNo, icon: Dumbbell, dark: false, screens: [SCREENS.workout[lang]], tone: "red" as const },
-    { id: "VIP-1-1" as PlanId, name: "VIP", em: "1:1", tag: t.plans.vipTag, badge: p.best, forYou: p.vipFor, feats: p.vip, no: [] as string[], icon: Crown, dark: true, screens: [SCREENS.workout[lang], SCREENS.calc[lang]], tone: "green" as const },
+    { id: "Strong-and-Toned" as PlanId, name: "Strong &", em: "Toned", tag: t.plans.strongTag, badge: p.popular, forYou: p.strongFor, feats: p.strong, no: p.strongNo, icon: Dumbbell, dark: false, screens: [SCREENS.home[lang]], tone: "red" as const },
+    { id: "VIP-1-1" as PlanId, name: "VIP", em: "1:1", tag: t.plans.vipTag, badge: p.best, forYou: p.vipFor, feats: p.vip, no: [] as string[], icon: Crown, dark: true, screens: [SCREENS.calc[lang], SCREENS.homevip[lang]], tone: "green" as const },
   ];
   const trustIcons = [ShieldCheck, Zap, RefreshCcw, Globe];
   const lifeIcons = [Clock, MapPin, Target, MessageCircle];
