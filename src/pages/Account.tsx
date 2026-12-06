@@ -218,21 +218,17 @@ const Account = () => {
               )}
 
               {tab === "stats" && (
-                <ProgressTab lang={lang} profile={profile} done={(user.user_metadata?.done as Done[]) || []} progress={((user.user_metadata?.progress as Entry[]) || [])} onSave={saveEntry}>
-                  <section id="checkin" className="rounded-[1.8rem] border border-border bg-card p-5 scroll-mt-24">
-                    <h2 className="font-display text-2xl">{COACH[lang].ci.label}</h2>
-                    <p className="font-body text-xs text-muted-foreground mt-1 mb-4">{COACH[lang].ci.sub}</p>
+                <ProgressTab lang={lang} profile={profile} done={(user.user_metadata?.done as Done[]) || []} progress={((user.user_metadata?.progress as Entry[]) || [])} onSave={saveEntry}
+                  goalWeight={typeof user.user_metadata?.goalWeight === "number" ? (user.user_metadata.goalWeight as number) : undefined}
+                  onSaveGoal={async (n) => { await supabase.auth.updateUser({ data: { goalWeight: n } }); await refresh(); }}>
+                  <div id="checkin" className="scroll-mt-24">
                     <WeeklyCheckin lang={lang} userId={user.id} onSaved={async (w, wa) => {
                       const prev = ((user.user_metadata?.progress as Entry[]) || []).slice(-40);
                       await supabase.auth.updateUser({ data: { progress: [...prev, { d: new Date().toISOString().slice(0, 10), ...(w ? { w: String(w) } : {}), ...(wa ? { wa: String(wa) } : {}) }] } });
                       await refresh();
                     }} />
-                  </section>
-                  <section id="habits" className="rounded-[1.8rem] border border-border bg-card p-5 scroll-mt-24">
-                    <h2 className="font-display text-2xl">{COACH[lang].hb.label}</h2>
-                    <p className="font-body text-xs text-muted-foreground mt-1 mb-4">{COACH[lang].hb.sub}</p>
-                    <Habits lang={lang} userId={user.id} />
-                  </section>
+                  </div>
+                  <div id="habits" className="scroll-mt-24"><Habits lang={lang} userId={user.id} weight={profile.weight} minutes={profile.minutes} /></div>
                 </ProgressTab>
               )}
 
@@ -346,23 +342,30 @@ const Account = () => {
                 </div>
               )}
               <div className={`grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-6 ${active ? "" : "pointer-events-none"}`} aria-hidden={!active}>
-                {/* weekly check-in */}
-                <section id="checkin" className={`${card} lg:col-span-2 scroll-mt-24`}>
-                  <SectionLabel>{COACH[lang].ci.label}</SectionLabel>
-                  <p className="font-body text-xs text-muted-foreground -mt-2 mb-5">{COACH[lang].ci.sub}</p>
-                  {active || isAdmin(user) ? <WeeklyCheckin lang={lang} userId={user.id} onSaved={async (w, wa) => {
-                    const prev = ((user.user_metadata?.progress as Entry[]) || []).slice(-40);
-                    await supabase.auth.updateUser({ data: { progress: [...prev, { d: new Date().toISOString().slice(0, 10), ...(w ? { w: String(w) } : {}), ...(wa ? { wa: String(wa) } : {}) }] } });
-                    await refresh();
-                  }} /> : null}
-                </section>
-
-                {/* daily habits */}
-                <section id="habits" className={`${card} scroll-mt-24`}>
-                  <SectionLabel>{COACH[lang].hb.label}</SectionLabel>
-                  <p className="font-body text-xs text-muted-foreground -mt-2 mb-5">{COACH[lang].hb.sub}</p>
-                  {active || isAdmin(user) ? <Habits lang={lang} userId={user.id} /> : null}
-                </section>
+                {/* weekly check-in + daily habits */}
+                {active || isAdmin(user) ? (
+                  <>
+                    <div id="checkin" className="lg:col-span-2 scroll-mt-24">
+                      <WeeklyCheckin lang={lang} userId={user.id} onSaved={async (w, wa) => {
+                        const prev = ((user.user_metadata?.progress as Entry[]) || []).slice(-40);
+                        await supabase.auth.updateUser({ data: { progress: [...prev, { d: new Date().toISOString().slice(0, 10), ...(w ? { w: String(w) } : {}), ...(wa ? { wa: String(wa) } : {}) }] } });
+                        await refresh();
+                      }} />
+                    </div>
+                    <div id="habits" className="scroll-mt-24"><Habits lang={lang} userId={user.id} /></div>
+                  </>
+                ) : (
+                  <>
+                    <section id="checkin" className={`${card} lg:col-span-2 scroll-mt-24`}>
+                      <SectionLabel>{COACH[lang].ci.label}</SectionLabel>
+                      <p className="font-body text-xs text-muted-foreground -mt-2 mb-5">{COACH[lang].ci.sub}</p>
+                    </section>
+                    <section id="habits" className={`${card} scroll-mt-24`}>
+                      <SectionLabel>{COACH[lang].hb.label}</SectionLabel>
+                      <p className="font-body text-xs text-muted-foreground -mt-2 mb-5">{COACH[lang].hb.sub}</p>
+                    </section>
+                  </>
+                )}
 
                 {/* products */}
                 <section className={`${card} lg:col-span-1`}>

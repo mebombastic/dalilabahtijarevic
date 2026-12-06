@@ -5,7 +5,7 @@ import { doneKey, planPosition, training, type Answers, type Done } from "@/lib/
 import { QUIZ } from "@/data/quizText";
 import { HABITS } from "@/data/coachText";
 import { ALL_EXERCISES } from "@/data/exercisesExtra";
-import { mondayOf } from "@/components/CoachTools";
+import { habitKeys, mondayOf } from "@/components/CoachTools";
 import coachBubble from "@/assets/coach-bubble.webp";
 import { WorkoutDetail, WorkoutPlayer, CustomBuilder, WT, MovingFigure } from "@/components/WorkoutScreens";
 import { SlidersHorizontal, ChevronRight, BarChart3, MapPin, Clock3, CalendarDays, ArrowUp } from "lucide-react";
@@ -65,7 +65,7 @@ export const MemberHome = ({ lang, name, userId, profile, startFallback, done, v
   const [checkinSent, setCheckinSent] = useState<boolean | null>(null);
   useEffect(() => {
     const d = new Date(); const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    db.from("habits").select("done").eq("user_id", userId).eq("day", day).then(({ data }: { data: { done: string[] }[] | null }) => setHabitsToday(data?.[0]?.done?.length ?? 0));
+    db.from("habits").select("done").eq("user_id", userId).eq("day", day).then(({ data }: { data: { done: string[] }[] | null }) => setHabitsToday(habitKeys(data?.[0]?.done as never).length));
     db.from("checkins").select("id").eq("user_id", userId).eq("week_start", mondayOf()).limit(1).then(({ data }: { data: unknown[] | null }) => setCheckinSent(!!data?.length));
   }, [userId]);
 

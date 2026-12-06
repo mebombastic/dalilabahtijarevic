@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowDown, ArrowUp, Check, ChevronLeft, ChevronRight, Crown, Flame, Instagram, Loader2, LogOut, Plus, RefreshCw, Scale, Timer, Trophy, Dumbbell, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, ChevronLeft, ChevronRight, Crown, Flame, Instagram, Loader2, LogOut, Plus, RefreshCw, Scale, Timer, Trophy, Dumbbell, Sparkles, Target, Lock } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { planPosition, training, type Answers, type Done } from "@/lib/plan";
@@ -18,6 +18,7 @@ const TX = {
     tests: { pu: "Push-ups", sq: "Squats", su: "Sit-ups", pl: "Plank (s)" },
     pers: "Personalisation", persLevel: "Your plan level", persText: "Finish workouts and send check-ins so your plan fits you better.",
     history: "All entries", date: "Date", waist: "Waist", none: "No entries yet.",
+    fc: { title: "Forecast", sub: "Calculated from your weigh-ins and your plan.", goal: "Goal weight", setGoal: "Set your goal weight", setGoalSub: "Pick the weight you want to reach. You can change it any time.", left: "to go", reach: "You'll reach it around", weeks: "weeks", pace: "Your pace", perWeek: "kg / week", planned: "Planned pace", noTrend: "Add your weight at least twice, one week apart, to see your real pace. Until then this uses the planned pace.", wrongWay: "Your weight is moving away from your goal right now. Stick to the plan this week and it will turn.", reached: "You reached your goal! 🎉 Talk to Dalila about your next goal.", tip: "Every finished workout and logged habit makes this date come closer.", edit: "Change", save: "Save goal", from: "Start" },
     fields: { d: "Date", w: "Weight (kg)", wa: "Waist (cm)", sq: "Squats", pu: "Push-ups", su: "Sit-ups", pl: "Plank (s)" } },
   de: { title: "Fortschritt", sub: "Alles über deinen Fortschritt an einem Ort.", weight: "Gewicht", start: "Start", change: "Veränderung", add: "Eintragen", addTitle: "Werte eintragen", addSub: "Füll nur aus, was du heute gemessen hast.", save: "Speichern", saved: "Gespeichert",
     journal: "Trainingstagebuch", thisWeek: "Diese Woche", min: "Min", workouts: "Trainings", days: ["M", "D", "M", "D", "F", "S", "S"],
@@ -27,6 +28,7 @@ const TX = {
     tests: { pu: "Liegestütze", sq: "Kniebeugen", su: "Sit-ups", pl: "Plank (s)" },
     pers: "Personalisierung", persLevel: "Dein Plan-Level", persText: "Schließ Trainings ab und sende Check-ins, damit dein Plan noch besser passt.",
     history: "Alle Einträge", date: "Datum", waist: "Taille", none: "Noch keine Einträge.",
+    fc: { title: "Prognose", sub: "Berechnet aus deinen Wiegungen und deinem Plan.", goal: "Zielgewicht", setGoal: "Setz dein Zielgewicht", setGoalSub: "Wähl das Gewicht, das du erreichen willst. Du kannst es jederzeit ändern.", left: "noch", reach: "Du erreichst es etwa am", weeks: "Wochen", pace: "Dein Tempo", perWeek: "kg / Woche", planned: "Geplantes Tempo", noTrend: "Trag dein Gewicht mindestens zweimal im Abstand von einer Woche ein, um dein echtes Tempo zu sehen. Bis dahin gilt das geplante Tempo.", wrongWay: "Dein Gewicht bewegt sich gerade weg von deinem Ziel. Halte dich diese Woche an den Plan, dann dreht es sich.", reached: "Du hast dein Ziel erreicht! 🎉 Sprich mit Dalila über dein nächstes Ziel.", tip: "Jedes Training und jede Gewohnheit bringt dieses Datum näher.", edit: "Ändern", save: "Ziel speichern", from: "Start" },
     fields: { d: "Datum", w: "Gewicht (kg)", wa: "Taille (cm)", sq: "Kniebeugen", pu: "Liegestütze", su: "Sit-ups", pl: "Plank (s)" } },
   sr: { title: "Napredak", sub: "Sve o tvom napretku na jednom mestu.", weight: "Težina", start: "Početak", change: "Promena", add: "Upiši", addTitle: "Upiši svoje brojeve", addSub: "Popuni samo ono što si danas izmerila.", save: "Sačuvaj", saved: "Sačuvano",
     journal: "Dnevnik treninga", thisWeek: "Ove nedelje", min: "min", workouts: "treninga", days: ["P", "U", "S", "Č", "P", "S", "N"],
@@ -36,6 +38,7 @@ const TX = {
     tests: { pu: "Sklekovi", sq: "Čučnjevi", su: "Trbušnjaci", pl: "Plank (s)" },
     pers: "Personalizacija", persLevel: "Nivo tvog plana", persText: "Završavaj treninge i šalji check-in da ti plan još bolje odgovara.",
     history: "Svi unosi", date: "Datum", waist: "Struk", none: "Još nema unosa.",
+    fc: { title: "Prognoza", sub: "Izračunato iz tvojih merenja i tvog plana.", goal: "Ciljna težina", setGoal: "Postavi ciljnu težinu", setGoalSub: "Izaberi težinu do koje želiš da stigneš. Možeš je promeniti kad god hoćeš.", left: "još", reach: "Stižeš do cilja oko", weeks: "nedelja", pace: "Tvoj tempo", perWeek: "kg / nedeljno", planned: "Planirani tempo", noTrend: "Upiši težinu bar dva puta, u razmaku od nedelju dana, da vidiš svoj pravi tempo. Do tada se koristi planirani tempo.", wrongWay: "Tvoja težina se trenutno udaljava od cilja. Drži se plana ove nedelje i okrenuće se.", reached: "Stigla si do cilja! 🎉 Dogovori sa Dalilom sledeći cilj.", tip: "Svaki završen trening i upisana navika približava ovaj datum.", edit: "Promeni", save: "Sačuvaj cilj", from: "Početak" },
     fields: { d: "Datum", w: "Težina (kg)", wa: "Struk (cm)", sq: "Čučnjevi", pu: "Sklekovi", su: "Trbušnjaci", pl: "Plank (s)" } },
 };
 
@@ -122,9 +125,84 @@ export const EntryDialog = ({ open, onOpenChange, lang, onSave }: { open: boolea
   );
 };
 
+
+
+/** Goal weight + when she gets there, from her weigh-ins (or the planned pace). */
+const Forecast = ({ lang, profile, progress, goalWeight, onSaveGoal }: { lang: Lang; profile: Answers; progress: Entry[]; goalWeight?: number; onSaveGoal: (n: number) => Promise<void> }) => {
+  const t = TX[lang].fc;
+  const [edit, setEdit] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const pts = progress.map((e) => ({ t: new Date(e.d + "T12:00").getTime(), w: num(e.w) })).filter((p): p is { t: number; w: number } => p.w !== null).sort((a, b) => a.t - b.t);
+  const cur = pts.length ? pts[pts.length - 1].w : profile.weight;
+  const start = pts.length ? pts[0].w : profile.weight;
+  const suggest = useMemo(() => { const h = profile.height / 100; const bmi22 = Math.round(22 * h * h); const lose = profile.goals.includes("lose") || profile.goals.includes("tone"); return lose ? Math.max(bmi22, Math.round(profile.weight - 8)) : profile.goals.includes("muscle") ? Math.round(profile.weight + 2) : Math.round(profile.weight); }, [profile]);
+  const [draft, setDraft] = useState(String(goalWeight ?? suggest));
+  // real pace: least-squares slope over the last 10 weigh-ins, needs >= 7 days of data
+  const recent = pts.slice(-10);
+  let realPace: number | null = null;
+  if (recent.length >= 2 && recent[recent.length - 1].t - recent[0].t >= 6 * 864e5) {
+    const mx = recent.reduce((a, p) => a + p.t, 0) / recent.length, my = recent.reduce((a, p) => a + p.w, 0) / recent.length;
+    const sl = recent.reduce((a, p) => a + (p.t - mx) * (p.w - my), 0) / (recent.reduce((a, p) => a + (p.t - mx) ** 2, 0) || 1);
+    realPace = Math.round(sl * 7 * 864e5 * 100) / 100;
+  }
+  const goal = goalWeight;
+  const plannedPace = goal === undefined ? 0 : goal < cur ? -Math.round(cur * 0.006 * 100) / 100 : Math.round(cur * 0.0025 * 100) / 100;
+  const left = goal === undefined ? 0 : Math.round((goal - cur) * 10) / 10;
+  const towards = realPace !== null && left !== 0 && Math.sign(realPace) === Math.sign(left) && Math.abs(realPace) >= 0.05;
+  const pace = towards ? realPace! : plannedPace;
+  const weeks = goal === undefined || left === 0 || !pace ? 0 : Math.max(1, Math.ceil(left / pace));
+  const eta = new Date(Date.now() + weeks * 7 * 864e5);
+  const reached = goal !== undefined && (start >= goal ? cur <= goal : cur >= goal) && pts.length > 0 && Math.abs(start - goal) > 0.2;
+  const pct = goal === undefined || start === goal ? 0 : Math.max(0, Math.min(100, Math.round(((start - cur) / (start - goal)) * 100)));
+  const f = (n: number) => String(n).replace(".", lang === "en" ? "." : ",");
+
+  if (goal === undefined || edit) return (
+    <section className={`${card} p-5`}>
+      <h2 className="font-display text-2xl">{t.setGoal}</h2>
+      <p className="font-body text-xs text-muted-foreground mt-1">{t.setGoalSub}</p>
+      <div className="mt-4 flex items-center justify-between gap-2 rounded-[1.6rem] bg-secondary/60 p-4">
+        <button onClick={() => setDraft(String(Math.round(((parseFloat(draft.replace(",", ".")) || suggest) - 0.5) * 10) / 10))} className="h-12 w-12 rounded-full bg-card border border-border text-2xl leading-none">−</button>
+        <div className="flex items-baseline"><input inputMode="decimal" value={draft} onChange={(e) => setDraft(e.target.value.replace(/[^\d.,]/g, "").slice(0, 5))} className="w-28 bg-transparent text-center font-display text-5xl outline-none" /><span className="font-body text-sm text-muted-foreground">kg</span></div>
+        <button onClick={() => setDraft(String(Math.round(((parseFloat(draft.replace(",", ".")) || suggest) + 0.5) * 10) / 10))} className="h-12 w-12 rounded-full bg-card border border-border text-2xl leading-none">+</button>
+      </div>
+      <button disabled={busy} onClick={async () => { const n = parseFloat(draft.replace(",", ".")); if (!isFinite(n) || n < 30 || n > 250) return; setBusy(true); await onSaveGoal(n); setBusy(false); setEdit(false); }}
+        className="mt-3 w-full py-3.5 rounded-2xl bg-primary text-primary-foreground font-body text-sm font-medium inline-flex items-center justify-center gap-2">{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Target className="h-4 w-4" />} {t.save}</button>
+    </section>
+  );
+
+  return (
+    <section className="overflow-hidden rounded-[1.8rem] text-white bg-[radial-gradient(90%_100%_at_85%_0%,hsl(6_85%_55%),hsl(355_72%_34%)_55%,hsl(345_60%_16%))]">
+      <div className="p-5">
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 font-body text-xs opacity-85"><Target className="h-4 w-4" /> {t.title}</span>
+          <button onClick={() => { setDraft(String(goal)); setEdit(true); }} className="rounded-full bg-white/15 px-3 py-1.5 font-body text-xs">{t.edit}</button>
+        </div>
+        {reached ? <p className="font-display text-3xl leading-tight mt-4">{t.reached}</p> : <>
+          <div className="mt-4 flex items-end justify-between gap-3">
+            <div><div className="font-display text-6xl leading-none">{f(Math.abs(left))}<span className="font-body text-base opacity-80 ml-1">kg</span></div><div className="font-body text-sm opacity-85 mt-1">{t.left} · {t.goal} {f(goal)} kg</div></div>
+            <div className="text-right"><div className="font-display text-4xl leading-none">~{weeks}</div><div className="font-body text-xs opacity-85">{t.weeks}</div></div>
+          </div>
+          <div className="mt-5">
+            <div className="h-2.5 rounded-full bg-white/20 overflow-hidden"><div className="h-full rounded-full bg-white transition-all" style={{ width: `${Math.max(4, pct)}%` }} /></div>
+            <div className="mt-1.5 flex justify-between font-body text-[11px] opacity-80"><span>{t.from} {f(start)} kg</span><span>{pct}%</span><span>{f(goal)} kg</span></div>
+          </div>
+        </>}
+      </div>
+      {!reached && <div className="bg-black/15 p-5 space-y-3">
+        <div className="grid grid-cols-2 gap-2.5">
+          <div className="rounded-2xl bg-white/10 p-3"><div className="font-body text-[11px] opacity-75">{t.reach}</div><div className="font-body text-sm font-semibold mt-0.5">{eta.toLocaleDateString(lang === "sr" ? "sr-Latn" : lang, { day: "numeric", month: "long", year: "numeric" })}</div></div>
+          <div className="rounded-2xl bg-white/10 p-3"><div className="font-body text-[11px] opacity-75">{towards ? t.pace : t.planned}</div><div className="font-body text-sm font-semibold mt-0.5">{pace > 0 ? "+" : ""}{f(pace)} {t.perWeek}</div></div>
+        </div>
+        <p className="font-body text-xs opacity-85 leading-relaxed">{realPace === null ? t.noTrend : !towards && left !== 0 && Math.abs(realPace) >= 0.05 ? t.wrongWay : t.tip}</p>
+      </div>}
+    </section>
+  );
+};
+
 /** "Napredak" tab: weight, training journal, muscle recovery, strength test, personalisation. */
-export const ProgressTab = ({ lang, profile, done, progress, checkins, onSave, children }: {
+export const ProgressTab = ({ lang, profile, done, progress, checkins, onSave, goalWeight, onSaveGoal, children }: {
   lang: Lang; profile: Answers; done: Done[]; progress: Entry[]; checkins?: number; onSave: (e: Entry) => Promise<void>; children?: React.ReactNode;
+  goalWeight?: number; onSaveGoal: (n: number) => Promise<void>;
 }) => {
   const t = TX[lang];
   const [add, setAdd] = useState(false);
@@ -159,6 +237,8 @@ export const ProgressTab = ({ lang, profile, done, progress, checkins, onSave, c
         <h1 className="font-display text-5xl leading-none">{t.title}</h1>
         <p className="font-body text-sm text-muted-foreground mt-2">{t.sub}</p>
       </header>
+
+      <Forecast lang={lang} profile={profile} progress={progress} goalWeight={goalWeight} onSaveGoal={onSaveGoal} />
 
       {/* weight */}
       <section className={`${card} p-5`}>
