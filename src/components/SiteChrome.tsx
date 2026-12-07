@@ -107,6 +107,11 @@ export const SiteHeader = ({ onAuth }: { onAuth: (mode: "register" | "login") =>
 
   return (
     <header className="animate-nav-in fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-background/70 border-b border-border/50">
+      {pathname === "/" && new URLSearchParams(window.location.search).get("v") === "C" && (
+        <Link to="/plans" className="block bg-vermilion text-white text-center py-2 px-4 font-body text-[11px] font-medium">
+          ✦ {{ en: "New: personal plans from 2.70 € a week", de: "Neu: persönliche Pläne ab 2,70 € pro Woche", sr: "Novo: lični planovi od 2,70 € nedeljno" }[lang]} <span className="underline underline-offset-2 ml-1">{{ en: "See", de: "Ansehen", sr: "Pogledaj" }[lang]} →</span>
+        </Link>
+      )}
       <div className="container mx-auto flex items-center justify-between py-4">
         <Link to="/" className="flex items-center gap-3" onClick={() => setMenuOpen(false)}>
           <Monogram className="text-2xl" />
@@ -118,7 +123,7 @@ export const SiteHeader = ({ onAuth }: { onAuth: (mode: "register" | "login") =>
           ))}
         </nav>
         <div className="flex items-center gap-2 sm:gap-3">
-          {pathname !== "/plans" && <Link to="/plans" className="xl:hidden inline-flex items-center h-8 rounded-full bg-vermilion text-white px-3.5 font-body text-[10px] tracking-wide-2 uppercase">{t.plans.nav}</Link>}
+          {pathname !== "/plans" && !new URLSearchParams(window.location.search).get("v") && <Link to="/plans" className="xl:hidden inline-flex items-center h-8 rounded-full bg-vermilion text-white px-3.5 font-body text-[10px] tracking-wide-2 uppercase">{t.plans.nav}</Link>}
           <LangSwitch />
           <button type="button" onClick={toggle} aria-label={t.nav.theme} className="inline-flex items-center justify-center h-8 w-8 border border-border hover:border-gold/60 transition-colors">
             {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
