@@ -30,27 +30,13 @@ const PV = {
   sr: { btn: "Pogledaj planove", label: "Planovi", h2a: "Izaberi", h2b: "svoj plan", sub: "Lični plan treninga i ishrane, napravljen od tvojih odgovora. Otključava se odmah posle uplate.", month: "mesečno", week: "oko {x} nedeljno", strong: "Tvoj plan, vežbe sa slikama, kalorije i navike.", vip: "Sve iz Strong & Toned, plus ja lično, svake nedelje.", all: "Pogledaj sve planove", bar: "Planovi od 2,70 € nedeljno" },
 };
 
-/** Slim bar at the bottom of the home page once she scrolls past the first screen. */
-const PlansBar = ({ text }: { text: string }) => {
-  const [show, setShow] = useState(false);
-  useEffect(() => { const on = () => setShow(window.scrollY > window.innerHeight * 0.9); on(); window.addEventListener("scroll", on, { passive: true }); return () => window.removeEventListener("scroll", on); }, []);
-  return (
-    <Link to="/plans" style={{ bottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
-      className={`fixed left-1/2 -translate-x-1/2 z-40 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-vermilion text-white px-5 py-3 font-body text-xs font-medium shadow-[0_12px_30px_rgba(0,0,0,0.25)] transition-all duration-300 ${show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6 pointer-events-none"}`}>
-      {text} <ArrowRight className="h-3.5 w-3.5" />
-    </Link>
-  );
-};
-
 const PV2 = {
   en: { strip: "New: personal plans from 2.70 € a week", see: "See", fab: "Plans", card: "Your personal plan", month: "/ month", pocket: ["Your coach", "in your pocket"], feats: ["Training plan made from your answers", "Calories, protein and Smart Plate", "Weekly check-in with me"], from: "from 11.70 € a month" },
   de: { strip: "Neu: persönliche Pläne ab 2,70 € pro Woche", see: "Ansehen", fab: "Pläne", card: "Dein persönlicher Plan", month: "/ Monat", pocket: ["Deine Trainerin", "in der Tasche"], feats: ["Trainingsplan aus deinen Antworten", "Kalorien, Protein und Smart Plate", "Wöchentlicher Check-in mit mir"], from: "ab 11,70 € pro Monat" },
   sr: { strip: "Novo: lični planovi od 2,70 € nedeljno", see: "Pogledaj", fab: "Planovi", card: "Tvoj lični plan", month: "/ mesečno", pocket: ["Tvoj trener", "u džepu"], feats: ["Plan treninga napravljen od tvojih odgovora", "Kalorije, proteini i Smart Plate", "Nedeljni check-in sa mnom"], from: "od 11,70 € mesečno" },
 };
-export const planVariant = () => (typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("v"));
 
 const Index = () => {
-  const v = planVariant();
   const { lang, setLang, t } = useLang();
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"register" | "login">("register");
@@ -69,16 +55,6 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <SiteHeader onAuth={openAuth} />
-      {!v && <PlansBar text={PV[lang].bar} />}
-      {v === "B" && (
-        <Link to="/plans" style={{ bottom: "max(1.25rem, env(safe-area-inset-bottom))" }} className="fixed right-4 z-40 flex flex-col items-center gap-1">
-          <span className="relative h-16 w-16 rounded-full text-white inline-flex items-center justify-center shadow-[0_14px_30px_rgba(0,0,0,0.3)] bg-[radial-gradient(circle_at_30%_30%,hsl(6_85%_58%),hsl(355_72%_36%))]">
-            <span className="absolute inset-0 rounded-full animate-ping bg-vermilion/30" /><Crown className="h-6 w-6 relative" />
-          </span>
-          <span className="rounded-full bg-card/95 border border-border px-2.5 py-0.5 font-body text-[10px] font-semibold shadow">{PV2[lang].fab}</span>
-        </Link>
-      )}
-
       {/* HERO - product carousel, giant headline, chips + coach bubble */}
       <section id="top" data-progress="through" className="bg-stage relative min-h-screen pt-24 pb-12 overflow-hidden text-[hsl(37_40%_90%)]">
         <div className="container mx-auto relative flex flex-col items-center text-center">
@@ -130,20 +106,9 @@ const Index = () => {
               {t.hero.start}
             </Button>
             <Button asChild size="lg" variant="outline" className="border-[hsl(37_40%_90%/0.35)] text-[hsl(37_40%_90%)] hover:border-gold hover:text-gold rounded-full font-body text-xs tracking-luxe uppercase h-14 px-8 bg-transparent">
-              {v ? <Link to="/products">{t.hero.explore} <ArrowRight className="ml-2 h-3 w-3" /></Link> : <Link to="/plans">{PV[lang].btn} <ArrowRight className="ml-2 h-3 w-3" /></Link>}
+              <Link to="/products">{t.hero.explore} <ArrowRight className="ml-2 h-3 w-3" /></Link>
             </Button>
           </div>
-          {v === "A" && (
-            <Link to="/plans" className="animate-blur-up mt-8 w-full max-w-sm rounded-[1.6rem] bg-[hsl(37_40%_90%/0.08)] backdrop-blur-md border border-[hsl(var(--gold)/0.35)] p-4 text-left" style={{ animationDelay: "2.3s" }}>
-              <div className="flex items-center justify-between font-body text-[10px] tracking-luxe uppercase text-gold"><span>{PV2[lang].card}</span><span className="inline-flex items-center gap-1">{PV2[lang].see} <ArrowRight className="h-3 w-3" /></span></div>
-              {([["Strong & Toned", "11,70 €", false], ["VIP 1:1", "15,60 €", true]] as const).map(([n, pr, vip]) => (
-                <div key={n} className="mt-3 flex items-center justify-between rounded-2xl bg-[hsl(37_40%_90%/0.08)] px-4 py-3">
-                  <span className="font-display text-2xl inline-flex items-center gap-2">{vip && <Crown className="h-4 w-4 text-gold" />}{n}</span>
-                  <span className="font-body text-sm"><b className="font-semibold">{lang === "en" ? pr.replace(",", ".") : pr}</b> <span className="opacity-60 text-xs">{PV2[lang].month}</span></span>
-                </div>
-              ))}
-            </Link>
-          )}
           <div className="animate-fade-up mt-10 inline-flex items-center gap-2 font-body text-[10px] tracking-luxe uppercase text-[hsl(37_40%_90%/0.55)]" style={{ animationDelay: "2.5s" }}>
             <ShieldCheck className="h-3 w-3 text-gold" /> {t.hero.certified}
           </div>
@@ -159,7 +124,7 @@ const Index = () => {
         </div>
       </section>
 
-      {v === "D" && (
+      {(
         <section id="plansD" className="bg-stage text-[hsl(37_40%_90%)] overflow-hidden">
           <div className="container mx-auto py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
             <div>
@@ -206,38 +171,6 @@ const Index = () => {
           </div>
         </div>
       </section>
-
-      {!v && <>{/* PLANS */}
-      <section id="plans" className="py-20 md:py-28 bg-secondary/30 scroll-mt-20">
-        <div className="container mx-auto">
-          <div className="text-center mb-10 md:mb-14" data-reveal>
-            <SectionLabel>{PV[lang].label}</SectionLabel>
-            <h2 className="font-display text-[2.6rem] leading-[1.05] sm:text-5xl md:text-6xl">{PV[lang].h2a} <em className="font-normal gold-text">{PV[lang].h2b}</em></h2>
-            <p className="font-body text-sm text-muted-foreground max-w-md mx-auto mt-4 leading-relaxed">{PV[lang].sub}</p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-5 md:gap-6 max-w-4xl mx-auto">
-            {([["Strong &", "Toned", 11.7, PV[lang].strong, [SCREENS.home[lang]], "red", false], ["VIP", "1:1", 15.6, PV[lang].vip, [SCREENS.calc[lang], SCREENS.homevip[lang]], "green", true]] as const).map(([a, b, price, d, screens, tone, dark], i) => (
-              <Link key={a} to="/plans" data-reveal data-reveal-delay={String(i + 1)} className={`group block rounded-[1.8rem] p-3 border ${dark ? "bg-stage text-[hsl(37_40%_90%)] border-transparent" : "bg-card border-border"}`}>
-                <PhoneTile screens={[...screens]} tone={tone} />
-                <div className="px-3 pt-5 pb-3">
-                  <h3 className="font-display text-4xl leading-none">{a} <em className="text-[hsl(var(--vermilion))]">{b}</em></h3>
-                  <p className={`font-body text-sm mt-3 leading-relaxed ${dark ? "opacity-75" : "text-muted-foreground"}`}>{d}</p>
-                  <div className="mt-5 flex items-end justify-between gap-3">
-                    <div><span className="font-display text-3xl">{price.toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2 })} €</span> <span className="font-body text-xs opacity-70">{PV[lang].month}</span>
-                      <div className="font-body text-[11px] opacity-60">{PV[lang].week.replace("{x}", (Math.round(price * 12 / 52 * 100) / 100).toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2 }) + " €")}</div></div>
-                    <span className="h-11 w-11 shrink-0 rounded-full bg-vermilion text-white inline-flex items-center justify-center transition-transform group-hover:translate-x-1"><ArrowRight className="h-4 w-4" /></span>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-          <div className="text-center mt-8">
-            <Button asChild size="lg" className="btn-shine bg-gold text-primary-foreground hover:bg-gold/90 rounded-full font-body text-xs tracking-luxe uppercase h-14 px-8">
-              <Link to="/plans">{PV[lang].all} <ArrowRight className="ml-2 h-3.5 w-3.5" /></Link>
-            </Button>
-          </div>
-        </div>
-      </section></>}
 
       {/* MEET YOUR COACH */}
       <section id="coach" className="py-20 md:py-36 bg-background overflow-hidden scroll-mt-20">
