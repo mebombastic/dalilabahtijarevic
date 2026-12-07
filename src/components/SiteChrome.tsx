@@ -250,7 +250,7 @@ export const SiteFooter = ({ onAuth }: { onAuth: (mode: "register" | "login") =>
         <div className="border-t border-border pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="font-body text-[10px] tracking-luxe uppercase text-muted-foreground">{t.footer.rights}</p>
           {av === "A" ? (
-            <p className="inline-flex items-center gap-2 font-body text-[10px] tracking-luxe uppercase text-muted-foreground">Designed &amp; built by <AfterLogo className="h-[15px]" /></p>
+            <div className="flex flex-col items-center md:items-end gap-1"><p className="inline-flex items-center gap-2 font-body text-[10px] tracking-luxe uppercase text-muted-foreground">Website by <AfterLogo className="h-[15px]" /></p><p className="font-body text-[11px] text-muted-foreground">There's before. And then there's after.</p></div>
           ) : <p className="font-body text-[10px] tracking-luxe uppercase text-muted-foreground">{t.footer.care}</p>}
         </div>
         {av === "B" && (
@@ -259,13 +259,13 @@ export const SiteFooter = ({ onAuth }: { onAuth: (mode: "register" | "login") =>
               <div className="font-body text-[10px] tracking-luxe uppercase opacity-60">Website by</div>
               <img src={afterLight} alt="after." className="h-9 w-auto mt-2" />
             </div>
-            <p className="font-body text-sm opacity-80 sm:text-right">We build what comes next.</p>
+            <p className="font-display text-2xl leading-tight sm:text-right">There's before.<br /><em className="text-[#e85d0e]">And then there's after.</em></p>
           </div>
         )}
         {av === "C" && (
           <div className="mt-10 flex flex-col items-center gap-2 text-center">
             <AfterLogo className="h-6" />
-            <p className="font-body text-[11px] text-muted-foreground">Crafted by after. · Built for what comes next.</p>
+            <p className="font-body text-xs text-muted-foreground">There's before. And then there's after.</p>
           </div>
         )}
       </div>
