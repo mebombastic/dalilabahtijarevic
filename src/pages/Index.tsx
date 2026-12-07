@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -17,11 +17,30 @@ import { useParallax } from "@/hooks/use-parallax";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
 import { Words } from "@/components/Words";
 import { useLang } from "@/i18n";
+import { PhoneTile, SCREENS } from "@/pages/Plans";
 import { IG_DM, IG_PROFILE, getProducts, getRitual, heroLineup } from "@/data/catalog";
 
 const featureIcons = [Trophy, Heart, Sparkles];
 const methodIcons = [Dumbbell, Heart, Sparkles];
 const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
+
+const PV = {
+  en: { btn: "See the plans", label: "Plans", h2a: "Choose", h2b: "your plan", sub: "A personal plan for training and food, made from your answers. Unlocks right after payment.", month: "per month", week: "about {x} a week", strong: "Your plan, workouts with pictures, calories and habits.", vip: "Everything in Strong & Toned, plus me personally, every week.", all: "See all plans", bar: "Plans from 2.70 € a week" },
+  de: { btn: "Pläne ansehen", label: "Pläne", h2a: "Wähl", h2b: "deinen Plan", sub: "Ein persönlicher Trainings- und Ernährungsplan aus deinen Antworten. Sofort nach der Zahlung freigeschaltet.", month: "monatlich", week: "etwa {x} pro Woche", strong: "Dein Plan, Übungen mit Bildern, Kalorien und Gewohnheiten.", vip: "Alles aus Strong & Toned, plus ich persönlich, jede Woche.", all: "Alle Pläne ansehen", bar: "Pläne ab 2,70 € pro Woche" },
+  sr: { btn: "Pogledaj planove", label: "Planovi", h2a: "Izaberi", h2b: "svoj plan", sub: "Lični plan treninga i ishrane, napravljen od tvojih odgovora. Otključava se odmah posle uplate.", month: "mesečno", week: "oko {x} nedeljno", strong: "Tvoj plan, vežbe sa slikama, kalorije i navike.", vip: "Sve iz Strong & Toned, plus ja lično, svake nedelje.", all: "Pogledaj sve planove", bar: "Planovi od 2,70 € nedeljno" },
+};
+
+/** Slim bar at the bottom of the home page once she scrolls past the first screen. */
+const PlansBar = ({ text }: { text: string }) => {
+  const [show, setShow] = useState(false);
+  useEffect(() => { const on = () => setShow(window.scrollY > window.innerHeight * 0.9); on(); window.addEventListener("scroll", on, { passive: true }); return () => window.removeEventListener("scroll", on); }, []);
+  return (
+    <Link to="/plans" style={{ bottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+      className={`fixed left-1/2 -translate-x-1/2 z-40 inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-vermilion text-white px-5 py-3 font-body text-xs font-medium shadow-[0_12px_30px_rgba(0,0,0,0.25)] transition-all duration-300 ${show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6 pointer-events-none"}`}>
+      {text} <ArrowRight className="h-3.5 w-3.5" />
+    </Link>
+  );
+};
 
 const Index = () => {
   const { lang, setLang, t } = useLang();
@@ -42,6 +61,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <SiteHeader onAuth={openAuth} />
+      <PlansBar text={PV[lang].bar} />
 
       {/* HERO - product carousel, giant headline, chips + coach bubble */}
       <section id="top" data-progress="through" className="bg-stage relative min-h-screen pt-24 pb-12 overflow-hidden text-[hsl(37_40%_90%)]">
@@ -94,7 +114,7 @@ const Index = () => {
               {t.hero.start}
             </Button>
             <Button asChild size="lg" variant="outline" className="border-[hsl(37_40%_90%/0.35)] text-[hsl(37_40%_90%)] hover:border-gold hover:text-gold rounded-full font-body text-xs tracking-luxe uppercase h-14 px-8 bg-transparent">
-              <Link to="/products">{t.hero.explore} <ArrowRight className="ml-2 h-3 w-3" /></Link>
+              <Link to="/plans">{PV[lang].btn} <ArrowRight className="ml-2 h-3 w-3" /></Link>
             </Button>
           </div>
           <div className="animate-fade-up mt-10 inline-flex items-center gap-2 font-body text-[10px] tracking-luxe uppercase text-[hsl(37_40%_90%/0.55)]" style={{ animationDelay: "2.5s" }}>
@@ -139,6 +159,38 @@ const Index = () => {
               {t.hero.start} <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
             <p className="font-body text-xs text-muted-foreground mt-4">{t.how.free}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* PLANS */}
+      <section id="plans" className="py-20 md:py-28 bg-secondary/30 scroll-mt-20">
+        <div className="container mx-auto">
+          <div className="text-center mb-10 md:mb-14" data-reveal>
+            <SectionLabel>{PV[lang].label}</SectionLabel>
+            <h2 className="font-display text-[2.6rem] leading-[1.05] sm:text-5xl md:text-6xl">{PV[lang].h2a} <em className="font-normal gold-text">{PV[lang].h2b}</em></h2>
+            <p className="font-body text-sm text-muted-foreground max-w-md mx-auto mt-4 leading-relaxed">{PV[lang].sub}</p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-5 md:gap-6 max-w-4xl mx-auto">
+            {([["Strong &", "Toned", 11.7, PV[lang].strong, [SCREENS.home[lang]], "red", false], ["VIP", "1:1", 15.6, PV[lang].vip, [SCREENS.calc[lang], SCREENS.homevip[lang]], "green", true]] as const).map(([a, b, price, d, screens, tone, dark], i) => (
+              <Link key={a} to="/plans" data-reveal data-reveal-delay={String(i + 1)} className={`group block rounded-[1.8rem] p-3 border ${dark ? "bg-stage text-[hsl(37_40%_90%)] border-transparent" : "bg-card border-border"}`}>
+                <PhoneTile screens={[...screens]} tone={tone} />
+                <div className="px-3 pt-5 pb-3">
+                  <h3 className="font-display text-4xl leading-none">{a} <em className="text-[hsl(var(--vermilion))]">{b}</em></h3>
+                  <p className={`font-body text-sm mt-3 leading-relaxed ${dark ? "opacity-75" : "text-muted-foreground"}`}>{d}</p>
+                  <div className="mt-5 flex items-end justify-between gap-3">
+                    <div><span className="font-display text-3xl">{price.toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2 })} €</span> <span className="font-body text-xs opacity-70">{PV[lang].month}</span>
+                      <div className="font-body text-[11px] opacity-60">{PV[lang].week.replace("{x}", (Math.round(price * 12 / 52 * 100) / 100).toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2 }) + " €")}</div></div>
+                    <span className="h-11 w-11 shrink-0 rounded-full bg-vermilion text-white inline-flex items-center justify-center transition-transform group-hover:translate-x-1"><ArrowRight className="h-4 w-4" /></span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <div className="text-center mt-8">
+            <Button asChild size="lg" className="btn-shine bg-gold text-primary-foreground hover:bg-gold/90 rounded-full font-body text-xs tracking-luxe uppercase h-14 px-8">
+              <Link to="/plans">{PV[lang].all} <ArrowRight className="ml-2 h-3.5 w-3.5" /></Link>
+            </Button>
           </div>
         </div>
       </section>

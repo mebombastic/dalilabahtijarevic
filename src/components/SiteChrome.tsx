@@ -118,6 +118,7 @@ export const SiteHeader = ({ onAuth }: { onAuth: (mode: "register" | "login") =>
           ))}
         </nav>
         <div className="flex items-center gap-2 sm:gap-3">
+          {pathname !== "/plans" && <Link to="/plans" className="xl:hidden inline-flex items-center h-8 rounded-full bg-vermilion text-white px-3.5 font-body text-[10px] tracking-wide-2 uppercase">{t.plans.nav}</Link>}
           <LangSwitch />
           <button type="button" onClick={toggle} aria-label={t.nav.theme} className="inline-flex items-center justify-center h-8 w-8 border border-border hover:border-gold/60 transition-colors">
             {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}

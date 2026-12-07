@@ -36,10 +36,10 @@ import homevipEn from "@/assets/plans/homevip-en.webp";
 import homevipDe from "@/assets/plans/homevip-de.webp";
 import homevipSr from "@/assets/plans/homevip-sr.webp";
 
-const SCREENS: Record<string, Record<"en" | "de" | "sr", string>> = { home: { en: homeEn, de: homeDe, sr: homeSr }, homevip: { en: homevipEn, de: homevipDe, sr: homevipSr }, workout: { en: workoutEn, de: workoutDe, sr: workoutSr }, calc: { en: calcEn, de: calcDe, sr: calcSr }, nutrition: { en: nutritionEn, de: nutritionDe, sr: nutritionSr }, checkin: { en: checkinEn, de: checkinDe, sr: checkinSr }, guide: { en: guideEn, de: guideDe, sr: guideSr }, habits: { en: habitsEn, de: habitsDe, sr: habitsSr } };
+export const SCREENS: Record<string, Record<"en" | "de" | "sr", string>> = { home: { en: homeEn, de: homeDe, sr: homeSr }, homevip: { en: homevipEn, de: homevipDe, sr: homevipSr }, workout: { en: workoutEn, de: workoutDe, sr: workoutSr }, calc: { en: calcEn, de: calcDe, sr: calcSr }, nutrition: { en: nutritionEn, de: nutritionDe, sr: nutritionSr }, checkin: { en: checkinEn, de: checkinDe, sr: checkinSr }, guide: { en: guideEn, de: guideDe, sr: guideSr }, habits: { en: habitsEn, de: habitsDe, sr: habitsSr } };
 
 /** A tilted phone showing a real screen of the member area, on a coloured tile. */
-const PhoneTile = ({ screens, tone }: { screens: string[]; tone: "red" | "green" }) => (
+export const PhoneTile = ({ screens, tone }: { screens: string[]; tone: "red" | "green" }) => (
   <div className={`relative h-56 md:h-60 overflow-hidden rounded-[1.4rem] ${tone === "red"
     ? "bg-[radial-gradient(80%_90%_at_70%_20%,hsl(5_80%_52%),hsl(355_70%_30%)_55%,hsl(350_60%_12%))]"
     : "bg-[radial-gradient(80%_90%_at_70%_20%,hsl(155_55%_32%),hsl(162_57%_14%)_55%,hsl(165_50%_6%))]"}`}>
