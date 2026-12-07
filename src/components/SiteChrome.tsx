@@ -213,7 +213,6 @@ const AfterLogo = ({ className = "h-4" }: { className?: string }) => (<>
 export const SiteFooter = ({ onAuth }: { onAuth: (mode: "register" | "login") => void }) => {
   const { t } = useLang();
   const linkCls = "text-foreground/80 hover:text-gold transition-colors";
-  const av = new URLSearchParams(window.location.search).get("after");
   return (
     <footer className="border-t border-border pt-16 pb-10 bg-background">
       <div className="container mx-auto">
@@ -249,25 +248,12 @@ export const SiteFooter = ({ onAuth }: { onAuth: (mode: "register" | "login") =>
         </div>
         <div className="border-t border-border pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="font-body text-[10px] tracking-luxe uppercase text-muted-foreground">{t.footer.rights}</p>
-          {av === "A" ? (
-            <div className="flex flex-col items-center md:items-end gap-1"><p className="inline-flex items-center gap-2 font-body text-[10px] tracking-luxe uppercase text-muted-foreground">Website by <AfterLogo className="h-[15px]" /></p><p className="font-body text-[11px] text-muted-foreground">There's before. And then there's after.</p></div>
-          ) : <p className="font-body text-[10px] tracking-luxe uppercase text-muted-foreground">{t.footer.care}</p>}
+          <p className="font-body text-[10px] tracking-luxe uppercase text-muted-foreground">{t.footer.care}</p>
         </div>
-        {av === "B" && (
-          <div className="mt-8 rounded-[1.6rem] bg-[#161616] text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div className="font-body text-[10px] tracking-luxe uppercase opacity-60">Website by</div>
-              <img src={afterLight} alt="after." className="h-9 w-auto mt-2" />
-            </div>
-            <p className="font-display text-2xl leading-tight sm:text-right">There's before.<br /><em className="text-[#e85d0e]">And then there's after.</em></p>
-          </div>
-        )}
-        {av === "C" && (
-          <div className="mt-10 flex flex-col items-center gap-2 text-center">
-            <AfterLogo className="h-6" />
-            <p className="font-body text-xs text-muted-foreground">There's before. And then there's after.</p>
-          </div>
-        )}
+        <div className="mt-10 flex flex-col items-center gap-2 text-center">
+          <AfterLogo className="h-6" />
+          <p className="font-body text-xs text-muted-foreground">There's before. And then there's after.</p>
+        </div>
       </div>
     </footer>
   );
