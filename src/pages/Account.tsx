@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { createPortal } from "react-dom";
 import { Check, Crown, Sparkles, Lock, LogOut, MessageCircle, Clock, TrendingUp, Loader2, Utensils, Home, Dumbbell, BarChart3, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -240,7 +241,7 @@ const Account = () => {
               )}
 
               {/* bottom navigation on phones */}
-              <nav className="md:hidden fixed bottom-3 inset-x-3 z-40 rounded-[1.6rem] border border-border bg-card/95 backdrop-blur px-2 py-2 grid grid-cols-5 shadow-[0_12px_30px_rgba(0,0,0,0.15)]">
+              {createPortal(<nav style={{ bottom: "max(0.75rem, env(safe-area-inset-bottom))" }} className="md:hidden fixed inset-x-3 z-40 rounded-[1.6rem] border border-border bg-card/95 backdrop-blur px-2 py-2 grid grid-cols-5 shadow-[0_12px_30px_rgba(0,0,0,0.15)]">
                 {TABS.map(([id, I], i) => id === "food" ? (
                   <button key={id} onClick={() => goTab(id)} className="flex flex-col items-center -mt-6">
                     <span className={`h-12 w-12 rounded-full text-white inline-flex items-center justify-center shadow-lg ring-4 ring-background bg-[radial-gradient(circle_at_30%_30%,hsl(6_85%_58%),hsl(355_72%_36%))] ${tab === id ? "scale-110" : ""}`}><I className="h-5 w-5" /></span>
@@ -251,7 +252,7 @@ const Account = () => {
                     <I className="h-5 w-5" /><span className={`font-body text-[9px] ${tab === id ? "font-semibold" : ""}`}>{TAB_NAMES[lang][i]}</span>
                   </button>
                 ))}
-              </nav>
+              </nav>, document.body)}
             </main>
           ) : (
           <>
