@@ -201,9 +201,19 @@ export const SiteHeader = ({ onAuth }: { onAuth: (mode: "register" | "login") =>
   );
 };
 
+import afterDark from "@/assets/after-dark.png";
+import afterLight from "@/assets/after-light.png";
+
+/** "after." logo, dark ink in light mode, light ink in dark mode. */
+const AfterLogo = ({ className = "h-4" }: { className?: string }) => (<>
+  <img src={afterDark} alt="after." className={`${className} w-auto dark:hidden`} />
+  <img src={afterLight} alt="after." className={`${className} w-auto hidden dark:block`} />
+</>);
+
 export const SiteFooter = ({ onAuth }: { onAuth: (mode: "register" | "login") => void }) => {
   const { t } = useLang();
   const linkCls = "text-foreground/80 hover:text-gold transition-colors";
+  const av = new URLSearchParams(window.location.search).get("after");
   return (
     <footer className="border-t border-border pt-16 pb-10 bg-background">
       <div className="container mx-auto">
@@ -239,8 +249,25 @@ export const SiteFooter = ({ onAuth }: { onAuth: (mode: "register" | "login") =>
         </div>
         <div className="border-t border-border pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="font-body text-[10px] tracking-luxe uppercase text-muted-foreground">{t.footer.rights}</p>
-          <p className="font-body text-[10px] tracking-luxe uppercase text-muted-foreground">{t.footer.care}</p>
+          {av === "A" ? (
+            <p className="inline-flex items-center gap-2 font-body text-[10px] tracking-luxe uppercase text-muted-foreground">Designed &amp; built by <AfterLogo className="h-[15px]" /></p>
+          ) : <p className="font-body text-[10px] tracking-luxe uppercase text-muted-foreground">{t.footer.care}</p>}
         </div>
+        {av === "B" && (
+          <div className="mt-8 rounded-[1.6rem] bg-[#161616] text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="font-body text-[10px] tracking-luxe uppercase opacity-60">Website by</div>
+              <img src={afterLight} alt="after." className="h-9 w-auto mt-2" />
+            </div>
+            <p className="font-body text-sm opacity-80 sm:text-right">We build what comes next.</p>
+          </div>
+        )}
+        {av === "C" && (
+          <div className="mt-10 flex flex-col items-center gap-2 text-center">
+            <AfterLogo className="h-6" />
+            <p className="font-body text-[11px] text-muted-foreground">Crafted by after. · Built for what comes next.</p>
+          </div>
+        )}
       </div>
     </footer>
   );
