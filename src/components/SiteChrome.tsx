@@ -109,7 +109,7 @@ export const SiteHeader = ({ onAuth }: { onAuth: (mode: "register" | "login") =>
     <header className="animate-nav-in fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-background/70 border-b border-border/50">
       {pathname === "/" && (
         <Link to="/plans" className="block bg-vermilion text-white text-center py-2 px-4 font-body text-[11px] font-medium">
-          ✦ {{ en: "New: personal plans from 2.70 € a week", de: "Neu: persönliche Pläne ab 2,70 € pro Woche", sr: "Novo: lični planovi od 2,70 € nedeljno" }[lang]} <span className="underline underline-offset-2 ml-1">{{ en: "See", de: "Ansehen", sr: "Pogledaj" }[lang]} →</span>
+          ✦ {{ en: "Personal plans from 2.70 € a week", de: "Persönliche Pläne ab 2,70 € pro Woche", sr: "Lični planovi od 2,70 € nedeljno" }[lang]} <span className="underline underline-offset-2 ml-1">{{ en: "See", de: "Ansehen", sr: "Pogledaj" }[lang]} →</span>
         </Link>
       )}
       <div className="container mx-auto flex items-center justify-between py-4">

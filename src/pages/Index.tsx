@@ -31,9 +31,9 @@ const PV = {
 };
 
 const PV2 = {
-  en: { strip: "New: personal plans from 2.70 € a week", see: "See", fab: "Plans", card: "Your personal plan", month: "/ month", pocket: ["Your coach", "in your pocket"], feats: ["Training plan made from your answers", "Calories, protein and Smart Plate", "Weekly check-in with me"], from: "from 11.70 € a month" },
-  de: { strip: "Neu: persönliche Pläne ab 2,70 € pro Woche", see: "Ansehen", fab: "Pläne", card: "Dein persönlicher Plan", month: "/ Monat", pocket: ["Deine Trainerin", "in der Tasche"], feats: ["Trainingsplan aus deinen Antworten", "Kalorien, Protein und Smart Plate", "Wöchentlicher Check-in mit mir"], from: "ab 11,70 € pro Monat" },
-  sr: { strip: "Novo: lični planovi od 2,70 € nedeljno", see: "Pogledaj", fab: "Planovi", card: "Tvoj lični plan", month: "/ mesečno", pocket: ["Tvoj trener", "u džepu"], feats: ["Plan treninga napravljen od tvojih odgovora", "Kalorije, proteini i Smart Plate", "Nedeljni check-in sa mnom"], from: "od 11,70 € mesečno" },
+  en: { strip: "Personal plans from 2.70 € a week", see: "See", fab: "Plans", card: "Your personal plan", month: "/ month", pocket: ["Your coach", "in your pocket"], feats: ["Training plan made from your answers", "Calories, protein and Smart Plate", "Weekly check-in with me"], from: "from 11.70 € a month" },
+  de: { strip: "Persönliche Pläne ab 2,70 € pro Woche", see: "Ansehen", fab: "Pläne", card: "Dein persönlicher Plan", month: "/ Monat", pocket: ["Deine Trainerin", "in der Tasche"], feats: ["Trainingsplan aus deinen Antworten", "Kalorien, Protein und Smart Plate", "Wöchentlicher Check-in mit mir"], from: "ab 11,70 € pro Monat" },
+  sr: { strip: "Lični planovi od 2,70 € nedeljno", see: "Pogledaj", fab: "Planovi", card: "Tvoj lični plan", month: "/ mesečno", pocket: ["Tvoj trener", "u džepu"], feats: ["Plan treninga napravljen od tvojih odgovora", "Kalorije, proteini i Smart Plate", "Nedeljni check-in sa mnom"], from: "od 11,70 € mesečno" },
 };
 
 const Index = () => {
