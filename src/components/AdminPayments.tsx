@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { CreditCard, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
-type Lang = "en" | "de" | "sr";
+type Lang = "en" | "de" | "sr" | "sq";
 type Payment = { id: number; created_at: string; order_id: string; email: string; name: string | null; plan: string; amount: number; currency: string; status: string | null; test: boolean };
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const db = supabase as unknown as { from: (t: string) => any };
@@ -10,6 +10,7 @@ const T = {
   en: { title: "Payments", none: "No payments yet.", account: "has account", noAccount: "no account yet", setup: "Payments list is not set up yet (run setup-payments.sql)." },
   de: { title: "Zahlungen", none: "Noch keine Zahlungen.", account: "hat Konto", noAccount: "noch kein Konto", setup: "Zahlungsliste ist noch nicht eingerichtet (setup-payments.sql ausführen)." },
   sr: { title: "Uplate", none: "Još nema uplata.", account: "ima nalog", noAccount: "još nema nalog", setup: "Lista uplata još nije podešena (pusti setup-payments.sql)." },
+  sq: { title: "Pagesat", none: "Ende nuk ka pagesa.", account: "ka llogari", noAccount: "ende nuk ka llogari", setup: "Lista e pagesave ende nuk është rregulluar (ekzekuto setup-payments.sql)." },
 };
 
 /** Admin: latest payments from the checkout, matched to member emails. */

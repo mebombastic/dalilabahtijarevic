@@ -132,5 +132,49 @@ const sr: T = {
   kinds: { circuit: "Krug: uradi svaku vežbu, pa ponovi", strength: "Serije: svaka vežba sve serije, pauza 60-90 s", hiit: "Intervali: rad, pauza, sledeća vežba", cardio: "Ravnomeran kardio", mobility: "Lagano kretanje za oporavak" , fortime: "Na vreme: krugove redom, što brže možeš uz dobru formu. Odmaraj samo kad baš moraš. Zapiši vreme.", max: "MAX test: što više dobrih ponavljanja u zadatom vremenu. Pauza 3 min između vežbi. Upiši brojeve u napredak." },
 };
 
-export const QUIZ = { en, de, sr };
+const sq: T = {
+  log: { mark: "Shëno si të kryer", done: "Kryer", undo: "Anulo", result: "Koha ose përsëritjet e tua (jo e detyrueshme)", resultPh: "p.sh. 14:30 ose 42", save: "Ruaj", thisWeek: "Këtë javë", total: "Stërvitje të kryera", streak: "javë radhazi", restLbl: "Pauzë", rest: { strength: "60-90 s mes serive", circuit: "60 s pas çdo raundi", hiit: "1 min mes raundeve", fortime: "vetëm kur duhet, sa më shkurt", max: "3 min mes ushtrimeve" } },
+  welcome: "Mirë se erdhe! Hajde ta krijojmë planin tënd.", welcomeSub: "Disa pyetje të shkurtra që kaloritë, vaktet dhe stërvitjet të jenë pikërisht për ty.", skip: "Më vonë", needAccount: "Krijo llogari ose hyr për të marrë planin tënd personal.",
+  nav: "Plan falas",
+  heroCta: "Merr planin falas",
+  step: "Hapi",
+  next: "Tjetër", back: "Mbrapa", finish: "Shiko planin tim",
+  sex: { q: "Për kë po e krijojmë planin?", hint: "Trupi e djeg energjinë ndryshe, kështu që kjo ndryshon kaloritë e tua.", f: "Femër", m: "Mashkull" },
+  goals: { q: "Çfarë dëshiron më shumë?", hint: "Zgjidh deri në tre, më e rëndësishmja e para.",
+    lose: "Të dobësohem", muscle: "Muskuj dhe forcë", tone: "Shtrëngim dhe formë", fit: "Kondicion më të mirë", eat: "Ushqim më të shëndetshëm", energy: "Më shumë energji, më pak stres" },
+  equip: { q: "Si të pëlqen të stërvitesh?", hint: "Zgjidh gjithçka që mund të përdorësh.",
+    body: "Në shtëpi, pa pajisje", bodySub: "Vetëm trupi dhe dysheku", db: "Pesha dore", dbSub: "Në shtëpi ose në palestër", run: "Vrapim ose ecje", runSub: "Jashtë ose në shirit" , bar: "Shufër për tërheqje", barSub: "Në shtëpi, në park ose në palestër" },
+  height: { q: "Sa e gjatë je?", unit: "cm", err: "Shkruaj gjatësinë mes 130 dhe 220 cm." },
+  weight: { q: "Sa kilogramë ke tani?", unit: "kg", target: "Pesha e dëshiruar (jo e detyrueshme)", err: "Shkruaj peshën mes 35 dhe 250 kg." },
+  year: { q: "Në cilin vit ke lindur?", hint: "Nevoja për kalori ndryshon me moshën.", err: "Duhet të jesh të paktën 16 vjeç." },
+  level: { q: "Çfarë të përshkruan më mirë?", l0: "Sapo po filloj të stërvitem", l1: "Dua të kthehem në rutinë", l2: "Stërvitem rregullisht", l3: "Stërvitem shumë dhe dua sfidë" },
+  job: { q: "Sa aktive je gjatë ditës?", j0: "Kryesisht ulur", j0s: "Zyrë, makinë, shkollë", j1: "Jam shumë në këmbë", j1s: "Dyqan, sallon, ecje, fëmijë", j2: "Punë fizike", j2s: "Kantier, magazinë, pastrim" },
+  days: { q: "Sa stërvitje në javë?", hint: "Zgjidh sa mund të përballosh vërtet.", min: "Minuta për stërvitje" },
+  food: { q: "Si ushqehesh?", all: "Ha gjithçka", veg: "Vegjetariane", fish: "Pa mish, por ha peshk", meals: "Vakte në ditë" },
+  building: "Po krijoj planin tënd…",
+  result: {
+    label: "Plani yt", title: "Ja plani yt,", sub: "Krijuar nga përgjigjet e tua. E gjen gjithmonë në llogarinë tënde.",
+    kcal: "Kalori në ditë", protein: "Proteina", carbs: "Karbohidrate", fat: "Yndyrna", water: "Ujë në ditë", bmi: "BMI",
+    workouts: "Stërvitje në javë", min: "min", perWeek: "në javë",
+    lose: "Dobësim gradual, rreth {x} kg në javë.", gain: "Ngadalë, shtim i pastër i muskujve.", keep: "Mbaje peshën, por bëhu më e fortë dhe në formë më të mirë.",
+    eta: "Pesha e dëshiruar për rreth {x} javë.",
+    save: "Krijo llogari", open: "Hap planin tim", redo: "Ndrysho përgjigjet",
+    note: "Këta numra janë pikënisje, jo këshillë mjekësore. Nëse je shtatzënë, ushqen me gji ose ke problem shëndetësor, konsultohu fillimisht me mjekun.",
+  },
+  plan: {
+    title: "Plani im personal", sub: "Krijuar nga përgjigjet e tua. Kalori, ushqim dhe stërvitje për 4 javët e ardhshme.",
+    start: "Përgjigju disa pyetjeve dhe merr kaloritë, vaktet dhe stërvitjet e tua.", startBtn: "Fillo pyetësorin",
+    nutrition: "Ushqimi", training: "Stërvitja", meals: "Shembuj vaktesh", option: "Opsioni", today: "Sot",
+    rest: "Ditë pushimi", active: "Ditë e lehtë", week: "Java", rounds: "raunde", sets: "seri", reps: "përs.", each: "për anë",
+    secs: "s", work: "punë", restS: "pauzë", howTo: "Prek ushtrimin për të parë si bëhet.",
+    mealNames: { breakfast: "Mëngjes", lunch: "Drekë", dinner: "Darkë", snack: "Zemër", snack2: "Zemër" },
+    locked: "I gjithë plani i stërvitjes dhe ushqimit hapet me anëtarësim.", upgrade: "Shiko planet",
+    goalSet: "Qëllimi i Smart Plate i rregulluar sipas planit tënd",
+    maxReps: "max përs.", hold: "mbaje sa të mundesh", round: "K",
+  },
+  sessions: { lower: "Këmbë dhe vithe", upper: "Pjesa e sipërme dhe barku", glutes: "Vithe dhe këmbë", fatburn: "Qarkore për djegien e yndyrës", fullbody: "Gjithë trupi", hiit: "Intervale", cardio: "Kardio", core: "Bark dhe shpinë", recovery: "Shëtitje dhe zgjatje" , countdown: "Numërim mbrapsht", engine: "Motori", sprint: "Shkurt dhe shpejt", pushday: "Shtytje dhe bark", pullday: "Tërheqje dhe shtytje", maxtest: "Test MAX" },
+  kinds: { circuit: "Raund: bëj çdo ushtrim, pastaj përsërit", strength: "Seri: çdo ushtrim të gjitha seritë, pauzë 60-90 s", hiit: "Intervale: punë, pauzë, ushtrimi tjetër", cardio: "Kardio e njëtrajtshme", mobility: "Lëvizje e lehtë për rikuperim" , fortime: "Me kohë: raundet me radhë, sa më shpejt që mundesh me formë të mirë. Pusho vetëm kur duhet patjetër. Shëno kohën.", max: "Test MAX: sa më shumë përsëritje të mira në kohën e dhënë. Pauzë 3 min mes ushtrimeve. Shëno numrat te progresi." },
+};
+
+export const QUIZ = { en, de, sr, sq };
 export type QuizText = T;

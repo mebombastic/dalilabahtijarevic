@@ -52,6 +52,18 @@ const T = {
     approx: "Herbalife vrednosti su približne.",
     plate: "Tvoj tanjir", plateFor: "za", plateHint: "Složi svoj tanjir: dodaj koliko god namirnica želiš, npr. piletina + pirinač + salata + maslinovo ulje, pa sačuvaj ceo tanjir.", addPlate: "Dodaj tanjir u", clear: "Obriši", plateN: "Tanjir", addMore: "Dodaj još namirnica…", foods: "namirnica",
   },
+  sq: {
+    label: "Kalkulatori i ushqimit", vip: "VIP", sub: "Gjej ushqimin, shkruaj gramët dhe kalkulatori mbledh kaloritë, proteinat, karbohidratet dhe yndyrnat.",
+    today: "Sot", meals: ["Mëngjes", "Drekë", "Darkë", "Zemra"], search: "Kërko ushqim… p.sh. pulë, oriz, shejk",
+    grams: "Gramë", add: "Shto", per100: "për 100 g", noResults: "Nuk është në listë?", addOwn: "Shto ushqimin tënd",
+    own: "Ushqimi yt", name: "Emri", kcal: "kcal", protein: "Proteina", carbs: "KH", fat: "Yndyrna", saveFood: "Ruaj",
+    goal: "Qëllimi ditor", setGoal: "Vendos qëllimin", empty: "Ende nuk është shënuar asgjë, shto ushqimin e parë më lart.",
+    total: "Gjithsej", left: "mbetur", over: "mbi", setup: "Kalkulatori i ushqimit është pothuajse gati, Dalila po përfundon rregullimin.",
+    lockedTitle: "Kalkulatori Smart Plate është mjet VIP", lockedText: "Shëno çdo vakt në gramë dhe ndiq kaloritë, proteinat, karbohidratet dhe yndyrnat për çdo ditë, me qëllimet që i vendosim bashkë.",
+    upgrade: "Kalo te VIP 1:1", lockedPending: "Hapet sapo anëtarësimi yt VIP të jetë aktiv.", saving: "Po ruaj…", error: "Ruajtja dështoi, kontrollo internetin.",
+    approx: "Vlerat e Herbalife janë të përafërta.",
+    plate: "Pjata jote", plateFor: "për", plateHint: "Përgatit pjatën tënde: shto sa ushqime të duash, p.sh. pulë + oriz + sallatë + vaj ulliri, pastaj ruaj gjithë pjatën.", addPlate: "Shto pjatën te", clear: "Fshi", plateN: "Pjata", addMore: "Shto më shumë ushqime…", foods: "ushqime",
+  },
 };
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -425,8 +437,8 @@ export const AdminFoodSummary = ({ userId, lang }: { userId: string; lang: Lang3
     db.from("food_settings").select("goal").eq("user_id", userId).maybeSingle()
       .then(({ data }: { data: { goal: Goal } | null }) => setGoal(data?.goal || {}));
   }, [userId]);
-  const head = { en: "Food log (last 14 days)", de: "Ernährung (letzte 14 Tage)", sr: "Ishrana (poslednjih 14 dana)" }[lang];
-  const none = { en: "No food logged yet.", de: "Noch nichts eingetragen.", sr: "Još ništa nije upisano." }[lang];
+  const head = { en: "Food log (last 14 days)", de: "Ernährung (letzte 14 Tage)", sr: "Ishrana (poslednjih 14 dana)", sq: "Ushqimi (14 ditët e fundit)" }[lang];
+  const none = { en: "No food logged yet.", de: "Noch nichts eingetragen.", sr: "Još ništa nije upisano.", sq: "Ende nuk është shënuar asgjë." }[lang];
   return (
     <div>
       <div className="font-body text-[9px] tracking-luxe uppercase text-gold mb-2">

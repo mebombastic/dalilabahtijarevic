@@ -1,5 +1,5 @@
 /** Food database for the VIP calculator. Values per 100 g (kcal, protein, carbs, fat). */
-export type Lang3 = "en" | "de" | "sr";
+export type Lang3 = "en" | "de" | "sr" | "sq";
 export type Food = {
   id: string;
   n: Record<Lang3, string>;
@@ -9,16 +9,19 @@ export type Food = {
   herbalife?: boolean;
 };
 
-const piece = { en: "1 piece", de: "1 Stück", sr: "1 komad" };
-const slice = { en: "1 slice", de: "1 Scheibe", sr: "1 parče" };
-const tbsp = { en: "1 tbsp", de: "1 EL", sr: "1 kašika" };
-const cup = { en: "1 cup", de: "1 Tasse", sr: "1 šolja" };
-const glass = { en: "1 glass", de: "1 Glas", sr: "1 čaša" };
-const serving = { en: "1 serving", de: "1 Portion", sr: "1 porcija" };
-const handful = { en: "1 handful", de: "1 Handvoll", sr: "1 šaka" };
+const piece = { en: "1 piece", de: "1 Stück", sr: "1 komad", sq: "1 copë" };
+const slice = { en: "1 slice", de: "1 Scheibe", sr: "1 parče", sq: "1 fetë" };
+const tbsp = { en: "1 tbsp", de: "1 EL", sr: "1 kašika", sq: "1 lugë" };
+const cup = { en: "1 cup", de: "1 Tasse", sr: "1 šolja", sq: "1 filxhan" };
+const glass = { en: "1 glass", de: "1 Glas", sr: "1 čaša", sq: "1 gotë" };
+const serving = { en: "1 serving", de: "1 Portion", sr: "1 porcija", sq: "1 porcion" };
+const handful = { en: "1 handful", de: "1 Handvoll", sr: "1 šaka", sq: "1 grusht" };
+
+/** Albanian food names, by id. */
+const SQ_NAMES: Record<string, string> = { "f1-milk": "Shejk Formula 1 (2 lugë + 250 ml qumësht 1.5%)", "f1-water": "Shejk Formula 1 (2 lugë + ujë)", "f1-soy": "Shejk Formula 1 (2 lugë + 250 ml qumësht soje)", "tea": "Pije bimore e çastit (½ lugë çaji)", "fibre": "Koncentrat fibrash (20 ml + ujë)", "chicken": "Gjoks pule, i zier/pjekur", "chicken-raw": "Gjoks pule, i papërpunuar", "beef": "Mish viçi pa yndyrë, i pjekur", "mince": "Mish viçi i grirë 10% yndyrë, i pjekur", "pork": "Bërxollë derri, e pjekur", "salmon": "Salmon, i pjekur", "tuna": "Ton në lëngun e vet", "white-fish": "Peshk i bardhë (merluc), i zier", "shrimp": "Karkaleca, të ziera", "egg": "Vezë, e plotë", "egg-white": "E bardhë veze", "ham": "Proshutë pule", "tofu": "Tofu", "milk": "Qumësht 1.5%", "milk-35": "Qumësht 3.5%", "skyr": "Skyr / kos me proteinë", "greek": "Kos grek 2%", "yoghurt": "Kos 2.8%", "cottage": "Djathë cottage / gjizë e freskët", "quark": "Gjizë pa yndyrë / kuark", "cheese": "Djathë i fortë (gouda)", "feta": "Djathë i bardhë / feta", "mozzarella": "Mocarela light", "rice": "Oriz, i zier", "rice-raw": "Oriz, i papërpunuar", "pasta": "Makarona, të ziera", "pasta-raw": "Makarona, të papërpunuara", "potato": "Patate, të ziera", "sweet-potato": "Patate e ëmbël, e pjekur", "oats": "Tërshërë", "bread": "Bukë integrale", "white-bread": "Bukë e bardhë", "toast": "Bukë toste", "rice-cake": "Galeta orizi", "tortilla": "Tortilla integrale", "quinoa": "Kinoa, e zier", "buckwheat": "Hikërror, i zier", "couscous": "Kuskus, i zier", "lentils": "Thjerrëza, të ziera", "chickpeas": "Qiqra, të ziera", "beans": "Fasule, të ziera", "corn": "Misër i ëmbël", "banana": "Banane", "apple": "Mollë", "orange": "Portokall", "berries": "Fruta pylli (të përziera)", "strawberries": "Luleshtrydhe", "grapes": "Rrush", "kiwi": "Kivi", "pear": "Dardhë", "peach": "Pjeshkë", "watermelon": "Shalqi", "dates": "Hurma, të thata", "salad": "Sallatë jeshile", "tomato": "Domate", "cucumber": "Kastravec", "pepper": "Spec", "broccoli": "Brokoli", "zucchini": "Kungulleshë", "carrot": "Karotë", "spinach": "Spinaq", "mushrooms": "Kërpudha", "green-beans": "Bishtaja", "avocado": "Avokado", "olive-oil": "Vaj ulliri", "butter": "Gjalpë", "peanut-butter": "Gjalpë kikiriku", "almonds": "Bajame", "walnuts": "Arra", "chia": "Fara chia", "honey": "Mjaltë", "hummus": "Humus", "dark-choc": "Çokollatë e zezë 70%", "coffee-milk": "Kafe me qumësht", "juice": "Lëng portokalli", "cola": "Coca-Cola", "burek-meat": "Byrek me mish", "burek-cheese": "Byrek me djathë", "pita-spinach": "Byrek me spinaq", "pita-potato": "Byrek me patate", "gibanica": "Gjibanicë", "cevapi": "Qebapa", "pljeskavica": "Pleskavicë", "somun": "Somun / lepinjë", "sarma": "Sarma", "punjene-paprike": "Speca të mbushur", "musaka": "Musaka me patate", "pasulj-meso": "Fasule me mish", "gulas": "Gullash", "supa-pileca": "Supë pule", "corba": "Çorbë", "ajvar": "Ajvar", "kajmak": "Kajmak", "urnebes": "Urnebes", "sopska": "Sallatë shope", "pohovano": "Pulë e pane", "rostilj-pil": "Hell pule", "kobasica": "Sallam në skarë", "proja": "Proja (bukë misri)", "palenta": "Polentë / kaçamak", "mekike": "Petulla", "baklava": "Bakllava", "tulumba": "Tullumba", "krofna": "Krofnë", "palacinka": "Petulla e hollë (e thjeshtë)", "palacinka-nutella": "Petulla e hollë me nutella", "kiflice": "Kifle të vogla", "pogaca": "Pogaçe", "jogurt-tecni": "Kos i lëngshëm", "kiselo-mleko": "Kos i thartë", "mladi-sir": "Gjizë e freskët", "smoki": "Smoki", "turkey": "Gjoks gjeldeti, i pjekur", "chicken-thigh": "Kofshë pule, e pjekur (pa lëkurë)", "chicken-wings": "Krahë pule, të pjekura", "steak": "Biftek / stejk, i pjekur", "lamb": "Mish qengji, i pjekur", "veal": "Mish viçi i ri, i zier/pjekur", "bacon": "Proshutë e skuqur (bacon)", "prsut": "Prshutë", "salami": "Sallam / kulen", "hot-dog": "Salçiçe", "tuna-oil": "Ton në vaj, i kulluar", "sardines": "Sardele në vaj", "trout": "Troftë, e pjekur", "mackerel": "Skumbri, e pjekur", "calamari": "Kallamarë në skarë", "fish-fingers": "Shkopinj peshku, të pjekur", "salmon-smoked": "Salmon i tymosur", "cheese-cream": "Djathë krem", "cheese-light": "Djathë krem light", "parmesan": "Parmixhan", "cheese-slice": "Djathë i shkrirë (fetë)", "edamer": "Edamer", "halloumi": "Halloumi", "cream-sour": "Salcë kosi", "cream": "Krem gatimi", "milk-0": "Qumësht i skremuar 0.1%", "oat-milk": "Pije tërshëre", "almond-milk": "Qumësht bajame (pa sheqer)", "soy-milk": "Qumësht soje", "kefir": "Kefir", "protein-pudding": "Puding me proteinë", "fried-egg": "Vezë e skuqur", "scrambled": "Vezë të përziera", "croissant": "Kroasan", "roll": "Simit / kifle", "bagel": "Bagel", "rye-bread": "Bukë thekre", "pita-bread": "Bukë pita", "crackers": "Krisur", "cornflakes": "Corn flakes", "muesli": "Musli", "granola": "Granola", "rice-brown": "Oriz integral, i zier", "noodles": "Makarona me vezë, të ziera", "gnocchi": "Njoki", "fries": "Patate të skuqura", "fries-oven": "Patate të skuqura në furrë", "mashed": "Pure patatesh", "potato-roast": "Patate të pjekura", "peas": "Bizele", "bulgur": "Bullgur, i zier", "millet": "Mel, i zier", "pizza": "Pica margarita", "pizza-cap": "Pica kapriçoza", "burger": "Hamburger", "cheeseburger": "Çizburger", "big-burger": "Burger i madh (dyfish)", "kebab": "Kebab / gjiros në bukë", "gyros-plate": "Pjatë gjirosi me patate", "nuggets": "Nuggets pule", "sandwich": "Sanduiç me proshutë dhe djathë", "toast-sandwich": "Sanduiç toste", "hot-dog-bun": "Hot dog në bukë", "lasagna": "Lazanja", "bolognese": "Shpageta bolonjeze", "carbonara": "Karbonara", "risotto": "Rizoto", "sushi": "Sushi", "caesar": "Sallatë Cezar me pulë", "tortilla-wrap": "Wrap pule", "chips": "Patatina", "popcorn": "Kokoshka (të kripura)", "milk-choc": "Çokollatë qumështi", "nutella": "Nutella / krem", "jam": "Reçel", "biscuits": "Biskota", "plazma": "Biskota Plazma", "wafer": "Napolitane / vafla", "cake": "Tortë (copë)", "cheesecake": "Cheesecake", "muffin": "Mafin", "ice-cream": "Akullore", "gummy": "Karamele xhelatinoze", "protein-bar": "Bar proteinik", "cereal-bar": "Bar musli", "sugar": "Sheqer", "rice-pudding": "Sytlijash", "pudding": "Puding çokollate", "ketchup": "Keçap", "mayo": "Majonezë", "mayo-light": "Majonezë light", "mustard": "Mustardë", "tzatziki": "Xaxiki / tarator", "pesto": "Pesto", "tomato-sauce": "Salcë domatesh", "dressing": "Salcë për sallatë", "oil": "Vaj luledielli", "mango": "Mango", "pineapple": "Ananas", "plum": "Kumbull", "cherries": "Qershi", "apricot": "Kajsi", "melon": "Pjepër", "raspberries": "Mjedra", "blueberries": "Boronica", "mandarin": "Mandarinë", "grapefruit": "Grejpfrut", "raisins": "Rrush i thatë", "figs-dried": "Fiq të thatë", "onion": "Qepë", "cabbage": "Lakër", "cauliflower": "Lulelakër", "eggplant": "Patëllxhan", "beetroot": "Panxhar", "olives": "Ullinj", "pickles": "Tranguj turshi", "rocket": "Rukola", "veg-mix": "Perime të përziera (të ngrira)", "veg-grilled": "Perime në skarë", "peanuts": "Kikirikë, të pjekur", "cashews": "Shqeme", "hazelnuts": "Lajthi", "pumpkin-seeds": "Fara kungulli", "sunflower-seeds": "Fara luledielli", "flax": "Farë liri", "coconut": "Miell / fletë kokosi", "espresso": "Ekspres", "cappuccino": "Kapuçino", "latte": "Kafe latte", "turkish-coffee": "Kafe turke me sheqer", "hot-choc": "Çokollatë e nxehtë", "tea-sugar": "Çaj me sheqer", "apple-juice": "Lëng molle", "smoothie": "Smoothie frutash", "soda-zero": "Pije e gazuar zero / light", "ice-tea": "Çaj i ftohtë", "energy": "Pije energjike", "beer": "Birrë", "wine": "Verë (e kuqe/e bardhë)", "rakija": "Raki / pije e fortë", "whey": "Proteinë pluhur (whey)" };
 
 const F = (id: string, en: string, de: string, sr: string, k: number, p: number, c: number, f: number, u?: Food["u"], herbalife?: boolean): Food =>
-  ({ id, n: { en, de, sr }, k, p, c, f, u, herbalife });
+  ({ id, n: { en, de, sr, sq: SQ_NAMES[id] || en }, k, p, c, f, u, herbalife });
 
 export const FOODS: Food[] = [
   // Herbalife (approximate, per prepared serving scaled to 100 g)
@@ -35,7 +38,7 @@ export const FOODS: Food[] = [
   F("mince", "Beef mince 10% fat, cooked", "Rinderhack 10 % Fett, gegart", "Mleveno juneće 10% masti, pečeno", 217, 26, 0, 12),
   F("pork", "Pork loin, cooked", "Schweinelende, gegart", "Svinjski karé, pečen", 196, 27, 0, 9),
   F("salmon", "Salmon, baked", "Lachs, gebacken", "Losos, pečen", 206, 22, 0, 13, { g: 150, l: serving }),
-  F("tuna", "Tuna in water, drained", "Thunfisch im eigenen Saft", "Tuna u sopstvenom soku", 116, 26, 0, 1, { g: 120, l: { en: "1 can", de: "1 Dose", sr: "1 konzerva" } }),
+  F("tuna", "Tuna in water, drained", "Thunfisch im eigenen Saft", "Tuna u sopstvenom soku", 116, 26, 0, 1, { g: 120, l: { en: "1 can", de: "1 Dose", sr: "1 konzerva", sq: "1 kuti" } }),
   F("white-fish", "White fish (cod), cooked", "Weißfisch (Kabeljau), gegart", "Bela riba (bakalar), kuvana", 105, 23, 0, 0.9, { g: 150, l: serving }),
   F("shrimp", "Shrimp, cooked", "Garnelen, gegart", "Škampi, kuvani", 99, 24, 0.2, 0.3),
   F("egg", "Egg, whole", "Ei, ganz", "Jaje, celo", 143, 12.6, 0.7, 9.5, { g: 60, l: piece }),
@@ -116,7 +119,7 @@ export const FOODS: Food[] = [
   // Drinks
   F("coffee-milk", "Coffee with milk", "Kaffee mit Milch", "Kafa sa mlekom", 20, 1.2, 1.8, 0.8, { g: 200, l: cup }),
   F("juice", "Orange juice", "Orangensaft", "Sok od pomorandže", 45, 0.7, 10, 0.2, { g: 250, l: glass }),
-  F("cola", "Cola", "Cola", "Koka-kola", 42, 0, 10.6, 0, { g: 330, l: { en: "1 can", de: "1 Dose", sr: "1 limenka" } }),
+  F("cola", "Cola", "Cola", "Koka-kola", 42, 0, 10.6, 0, { g: 330, l: { en: "1 can", de: "1 Dose", sr: "1 limenka", sq: "1 kanaçe" } }),
 
   // ---- more foods: Balkan dishes, meat & fish, dairy, bakery, fast food, sweets, sauces, fruit & veg, nuts, drinks
   F("burek-meat", "Burek with meat", "Burek mit Fleisch", "Burek sa mesom", 290, 11, 22, 18, { g: 250, l: serving }),
@@ -165,8 +168,8 @@ export const FOODS: Food[] = [
   F("prsut", "Prosciutto / dried ham", "Rohschinken", "Pršut", 260, 26, 0, 17, { g: 15, l: slice }),
   F("salami", "Salami", "Salami", "Salama / kulen", 420, 22, 1.5, 36, { g: 10, l: slice }),
   F("hot-dog", "Hot dog sausage", "Wiener Würstchen", "Viršla", 270, 11, 3, 24, { g: 50, l: piece }),
-  F("tuna-oil", "Tuna in oil, drained", "Thunfisch in Öl, abgetropft", "Tuna u ulju, oceđena", 190, 27, 0, 9, { g: 120, l: { en: "1 can", de: "1 Dose", sr: "1 konzerva" } }),
-  F("sardines", "Sardines in oil", "Sardinen in Öl", "Sardine u ulju", 210, 25, 0, 12, { g: 90, l: { en: "1 can", de: "1 Dose", sr: "1 konzerva" } }),
+  F("tuna-oil", "Tuna in oil, drained", "Thunfisch in Öl, abgetropft", "Tuna u ulju, oceđena", 190, 27, 0, 9, { g: 120, l: { en: "1 can", de: "1 Dose", sr: "1 konzerva", sq: "1 kuti" } }),
+  F("sardines", "Sardines in oil", "Sardinen in Öl", "Sardine u ulju", 210, 25, 0, 12, { g: 90, l: { en: "1 can", de: "1 Dose", sr: "1 konzerva", sq: "1 kuti" } }),
   F("trout", "Trout, baked", "Forelle, gebacken", "Pastrmka, pečena", 150, 21, 0, 7, { g: 200, l: piece }),
   F("mackerel", "Mackerel, baked", "Makrele, gebacken", "Skuša, pečena", 260, 24, 0, 18, { g: 150, l: serving }),
   F("calamari", "Squid, grilled", "Tintenfisch, gegrillt", "Lignje na žaru", 110, 18, 3, 2.5, { g: 150, l: serving }),
@@ -240,13 +243,13 @@ export const FOODS: Food[] = [
   F("gummy", "Gummy bears", "Gummibärchen", "Gumene bombone", 340, 7, 77, 0.2, { g: 25, l: handful }),
   F("protein-bar", "Protein bar", "Proteinriegel", "Proteinska čokoladica", 370, 32, 35, 12, { g: 55, l: piece }),
   F("cereal-bar", "Cereal bar", "Müsliriegel", "Musli pločica", 420, 6, 64, 15, { g: 25, l: piece }),
-  F("sugar", "Sugar", "Zucker", "Šećer", 400, 0, 100, 0, { g: 5, l: { en: "1 tsp", de: "1 TL", sr: "1 kašičica" } }),
+  F("sugar", "Sugar", "Zucker", "Šećer", 400, 0, 100, 0, { g: 5, l: { en: "1 tsp", de: "1 TL", sr: "1 kašičica", sq: "1 lugë çaji" } }),
   F("rice-pudding", "Rice pudding", "Milchreis", "Sutlijaš", 120, 3.5, 20, 3, { g: 200, l: cup }),
   F("pudding", "Chocolate pudding", "Schokoladenpudding", "Čokoladni puding", 120, 3, 20, 3, { g: 150, l: cup }),
   F("ketchup", "Ketchup", "Ketchup", "Kečap", 110, 1.2, 25, 0.2, { g: 15, l: tbsp }),
   F("mayo", "Mayonnaise", "Mayonnaise", "Majonez", 680, 1, 2, 75, { g: 15, l: tbsp }),
   F("mayo-light", "Light mayonnaise", "Mayonnaise light", "Majonez light", 260, 0.8, 8, 25, { g: 15, l: tbsp }),
-  F("mustard", "Mustard", "Senf", "Senf", 66, 4, 6, 3.5, { g: 10, l: { en: "1 tsp", de: "1 TL", sr: "1 kašičica" } }),
+  F("mustard", "Mustard", "Senf", "Senf", 66, 4, 6, 3.5, { g: 10, l: { en: "1 tsp", de: "1 TL", sr: "1 kašičica", sq: "1 lugë çaji" } }),
   F("tzatziki", "Tzatziki", "Tsatsiki", "Caciki / tarator", 95, 4, 4, 7, { g: 30, l: tbsp }),
   F("pesto", "Pesto", "Pesto", "Pesto", 450, 5, 6, 45, { g: 15, l: tbsp }),
   F("tomato-sauce", "Tomato sauce", "Tomatensauce", "Paradajz sos", 50, 1.5, 8, 1.5, { g: 100, l: serving }),
@@ -289,13 +292,13 @@ export const FOODS: Food[] = [
   F("tea-sugar", "Tea with sugar", "Tee mit Zucker", "Čaj sa šećerom", 16, 0, 4, 0, { g: 250, l: cup }),
   F("apple-juice", "Apple juice", "Apfelsaft", "Sok od jabuke", 46, 0.1, 11, 0.1, { g: 250, l: glass }),
   F("smoothie", "Fruit smoothie", "Frucht-Smoothie", "Voćni smuti", 60, 0.8, 14, 0.3, { g: 300, l: glass }),
-  F("soda-zero", "Zero / diet soda", "Zero / Light Limo", "Zero / light gazirano piće", 0.5, 0, 0, 0, { g: 330, l: { en: "1 can", de: "1 Dose", sr: "1 konzerva" } }),
-  F("ice-tea", "Iced tea", "Eistee", "Ledeni čaj", 30, 0, 7.5, 0, { g: 330, l: { en: "1 can", de: "1 Dose", sr: "1 konzerva" } }),
-  F("energy", "Energy drink", "Energydrink", "Energetsko piće", 45, 0, 11, 0, { g: 250, l: { en: "1 can", de: "1 Dose", sr: "1 konzerva" } }),
-  F("beer", "Beer", "Bier", "Pivo", 43, 0.5, 3.6, 0, { g: 500, l: { en: "1 bottle", de: "1 Flasche", sr: "1 flaša" } }),
+  F("soda-zero", "Zero / diet soda", "Zero / Light Limo", "Zero / light gazirano piće", 0.5, 0, 0, 0, { g: 330, l: { en: "1 can", de: "1 Dose", sr: "1 konzerva", sq: "1 kuti" } }),
+  F("ice-tea", "Iced tea", "Eistee", "Ledeni čaj", 30, 0, 7.5, 0, { g: 330, l: { en: "1 can", de: "1 Dose", sr: "1 konzerva", sq: "1 kuti" } }),
+  F("energy", "Energy drink", "Energydrink", "Energetsko piće", 45, 0, 11, 0, { g: 250, l: { en: "1 can", de: "1 Dose", sr: "1 konzerva", sq: "1 kuti" } }),
+  F("beer", "Beer", "Bier", "Pivo", 43, 0.5, 3.6, 0, { g: 500, l: { en: "1 bottle", de: "1 Flasche", sr: "1 flaša", sq: "1 shishe" } }),
   F("wine", "Wine (red/white)", "Wein (rot/weiß)", "Vino (crno/belo)", 83, 0.1, 2.6, 0, { g: 150, l: glass }),
   F("rakija", "Rakija / spirits", "Schnaps / Rakija", "Rakija / žestoko piće", 230, 0, 0, 0, { g: 30, l: glass }),
-  F("whey", "Protein powder (whey)", "Proteinpulver (Whey)", "Protein u prahu (vej)", 380, 75, 8, 6, { g: 30, l: { en: "1 scoop", de: "1 Messlöffel", sr: "1 merica" } }),
+  F("whey", "Protein powder (whey)", "Proteinpulver (Whey)", "Protein u prahu (vej)", 380, 75, 8, 6, { g: 30, l: { en: "1 scoop", de: "1 Messlöffel", sr: "1 merica", sq: "1 lugë matëse" } }),
 ];
 
 export const foodName = (f: Food, lang: Lang3) => f.n[lang] || f.n.en;

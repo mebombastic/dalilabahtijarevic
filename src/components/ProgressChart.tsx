@@ -1,11 +1,12 @@
 import { TrendingDown, TrendingUp } from "lucide-react";
 
-type Lang = "en" | "de" | "sr";
+type Lang = "en" | "de" | "sr" | "sq";
 export type Entry = { d: string; w?: string; wa?: string; sq?: string; pu?: string; su?: string; pl?: string };
 const T = {
   en: { weight: "Weight", waist: "Waist", max: "MAX tests: first vs latest", sq: "Squats", pu: "Push-ups", su: "Sit-ups", pl: "Plank (s)", more: "Add at least two entries to see your progress line." },
   de: { weight: "Gewicht", waist: "Taille", max: "MAX-Tests: erster vs. letzter", sq: "Kniebeugen", pu: "Liegestütze", su: "Sit-ups", pl: "Plank (s)", more: "Trag mindestens zweimal ein, um deine Fortschrittslinie zu sehen." },
   sr: { weight: "Težina", waist: "Struk", max: "MAX testovi: prvi i poslednji", sq: "Čučnjevi", pu: "Sklekovi", su: "Trbušnjaci", pl: "Plank (s)", more: "Upiši bar dva puta da vidiš liniju napretka." },
+  sq: { weight: "Pesha", waist: "Beli", max: "Testet MAX: i pari dhe i fundit", sq: "Skuota", pu: "Pompa", su: "Barku", pl: "Plank (s)", more: "Shëno të paktën dy herë për të parë vijën e progresit." },
 };
 const num = (v?: string) => { const n = parseFloat(String(v ?? "").replace(",", ".")); return isFinite(n) ? n : null; };
 const fmtDate = (d: string, lang: Lang) => new Date(d + "T12:00:00").toLocaleDateString(lang === "sr" ? "sr-Latn" : lang, { day: "numeric", month: "short" });

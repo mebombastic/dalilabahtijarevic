@@ -81,7 +81,7 @@ const LangSwitch = ({ className = "" }: { className?: string }) => {
               onClick={() => { setLang(l); setOpen(false); }}
               className={`w-full flex items-center justify-between gap-3 text-left px-3 py-2.5 font-body text-[11px] tracking-wide-2 uppercase hover:bg-secondary hover:text-gold transition-colors ${l === lang ? "text-gold" : ""}`}
             >
-              {{ en: "English", de: "Deutsch", sr: "Srpski" }[l]}
+              {{ en: "English", de: "Deutsch", sr: "Srpski", sq: "Shqip" }[l]}
               {l === lang && <Check className="h-3.5 w-3.5" />}
             </button>
           ))}
@@ -109,7 +109,7 @@ export const SiteHeader = ({ onAuth }: { onAuth: (mode: "register" | "login") =>
     <header className="animate-nav-in fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-background/70 border-b border-border/50">
       {pathname === "/" && (
         <Link to="/plans" className="block bg-vermilion text-white text-center py-2 px-4 font-body text-[11px] font-medium">
-          ✦ {{ en: "Personal plans from 2.70 € a week", de: "Persönliche Pläne ab 2,70 € pro Woche", sr: "Lični planovi od 2,70 € nedeljno" }[lang]} <span className="underline underline-offset-2 ml-1">{{ en: "See", de: "Ansehen", sr: "Pogledaj" }[lang]} →</span>
+          ✦ {{ en: "Personal plans from 2.70 € a week", de: "Persönliche Pläne ab 2,70 € pro Woche", sr: "Lični planovi od 2,70 € nedeljno", sq: "Plane personale nga 2,70 € në javë" }[lang]} <span className="underline underline-offset-2 ml-1">{{ en: "See", de: "Ansehen", sr: "Pogledaj", sq: "Shiko" }[lang]} →</span>
         </Link>
       )}
       <div className="container mx-auto flex items-center justify-between py-4">
@@ -173,7 +173,7 @@ export const SiteHeader = ({ onAuth }: { onAuth: (mode: "register" | "login") =>
                   onClick={() => setLang(l)}
                   className={`flex-1 h-10 rounded-full border font-body text-[10px] tracking-luxe uppercase transition-colors ${l === lang ? "border-gold bg-gold/10 text-gold" : "border-border text-foreground/70"}`}
                 >
-                  {{ en: "English", de: "Deutsch", sr: "Srpski" }[l]}
+                  {{ en: "English", de: "Deutsch", sr: "Srpski", sq: "Shqip" }[l]}
                 </button>
               ))}
             </div>

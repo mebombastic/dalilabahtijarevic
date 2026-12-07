@@ -1,7 +1,7 @@
 import { PHOTO_FRAMES } from "@/data/exercisePhotos";
 // Generated from the coaching-plan PDFs - exercise guide (pictures + steps).
 export type ExLang = { title: string; steps: string[]; easy: string; easyLabel: string };
-export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"en" | "de" | "sr", string> }[]; en: ExLang; de: ExLang; sr: ExLang }> = {
+export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"en" | "de" | "sr" | "sq", string> }[]; en: ExLang; de: ExLang; sr: ExLang; sq: ExLang }> = {
  "squat": {
   "frames": [
    {
@@ -9,7 +9,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Start",
      "de": "Start",
-     "sr": "Početak"
+     "sr": "Početak",
+     "sq": "Fillimi"
     }
    },
    {
@@ -17,7 +18,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Down",
      "de": "Runter",
-     "sr": "Dole"
+     "sr": "Dole",
+     "sq": "Poshtë"
     }
    },
    {
@@ -25,7 +27,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Up",
      "de": "Hoch",
-     "sr": "Gore"
+     "sr": "Gore",
+     "sq": "Lart"
     }
    }
   ],
@@ -58,6 +61,16 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
    ],
    "easy": "Čučni do stolice i ponovo ustani.",
    "easyLabel": "Lakše"
+  },
+  "sq": {
+   "title": "Skuotë",
+   "steps": [
+    "Qëndro drejt, këmbët në gjerësinë e shpatullave, gishtat pak jashtë.",
+    "Ijet mbrapa dhe poshtë derisa kofshët të jenë paralele, gjunjët jashtë, thembrat poshtë, gjoksi lart.",
+    "Shtyhu me thembra mbrapsht në qëndrim. Kjo është një përsëritje."
+   ],
+   "easy": "Ulu deri te karrigia dhe ngrihu përsëri.",
+   "easyLabel": "Më lehtë"
   }
  },
  "push": {
@@ -67,7 +80,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Start",
      "de": "Start",
-     "sr": "Početak"
+     "sr": "Početak",
+     "sq": "Fillimi"
     }
    },
    {
@@ -75,7 +89,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Down",
      "de": "Runter",
-     "sr": "Dole"
+     "sr": "Dole",
+     "sq": "Poshtë"
     }
    },
    {
@@ -83,7 +98,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Up",
      "de": "Hoch",
-     "sr": "Gore"
+     "sr": "Gore",
+     "sq": "Lart"
     }
    }
   ],
@@ -116,6 +132,16 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
    ],
    "easy": "Kolena na podu ili šake na klupi ili stepeniku.",
    "easyLabel": "Lakše"
+  },
+  "sq": {
+   "title": "Pompë",
+   "steps": [
+    "Plank i lartë: duart nën shpatulla, trupi drejt nga koka te thembrat.",
+    "Përkul bërrylat (pranë trupit) derisa gjoksi pothuajse të prekë dyshemenë.",
+    "Shtyje dyshemenë dhe kthehu në fillim. Barku i shtrënguar gjatë gjithë kohës."
+   ],
+   "easy": "Gjunjët në dysheme ose duart në stol a shkallë.",
+   "easyLabel": "Më lehtë"
   }
  },
  "burpee": {
@@ -125,7 +151,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Start",
      "de": "Start",
-     "sr": "Početak"
+     "sr": "Početak",
+     "sq": "Fillimi"
     }
    },
    {
@@ -133,7 +160,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Floor",
      "de": "Boden",
-     "sr": "Pod"
+     "sr": "Pod",
+     "sq": "Dyshemeja"
     }
    },
    {
@@ -141,7 +169,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Jump",
      "de": "Sprung",
-     "sr": "Skok"
+     "sr": "Skok",
+     "sq": "Kërcim"
     }
    }
   ],
@@ -174,6 +203,16 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
    ],
    "easy": "Iskorak nazad i napred, grudi ne do poda, bez skoka.",
    "easyLabel": "Lakše"
+  },
+  "sq": {
+   "title": "Burpi",
+   "steps": [
+    "Qëndro drejt.",
+    "Duart në dysheme, me kërcim ose hap hidhi këmbët mbrapa dhe ul gjoksin deri në dysheme.",
+    "Me kërcim kthe këmbët, ngrihu dhe kërce me duart mbi kokë. Ulja = një përsëritje."
+   ],
+   "easy": "Hap mbrapa dhe përpara, gjoksi jo deri në dysheme, pa kërcim.",
+   "easyLabel": "Më lehtë"
   }
  },
  "climber": {
@@ -183,7 +222,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Start",
      "de": "Start",
-     "sr": "Početak"
+     "sr": "Početak",
+     "sq": "Fillimi"
     }
    },
    {
@@ -191,7 +231,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Knee in",
      "de": "Knie ran",
-     "sr": "Koleno unutra"
+     "sr": "Koleno unutra",
+     "sq": "Gjuri brenda"
     }
    },
    {
@@ -199,7 +240,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Switch",
      "de": "Wechsel",
-     "sr": "Promena"
+     "sr": "Promena",
+     "sq": "Ndryshimi"
     }
    }
   ],
@@ -232,6 +274,16 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
    ],
    "easy": "Spori koraci umesto brzih promena.",
    "easyLabel": "Lakše"
+  },
+  "sq": {
+   "title": "Alpinist",
+   "steps": [
+    "Plank i lartë, duart nën shpatulla.",
+    "Tërhiq një gju drejt gjoksit.",
+    "Ndërro këmbët shpejt. Çdo anë është një përsëritje, ijet poshtë."
+   ],
+   "easy": "Hapa të ngadaltë në vend të ndërrimeve të shpejta.",
+   "easyLabel": "Më lehtë"
   }
  },
  "lunge": {
@@ -241,7 +293,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Start",
      "de": "Start",
-     "sr": "Početak"
+     "sr": "Početak",
+     "sq": "Fillimi"
     }
    },
    {
@@ -249,7 +302,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Down",
      "de": "Runter",
-     "sr": "Dole"
+     "sr": "Dole",
+     "sq": "Poshtë"
     }
    },
    {
@@ -257,7 +311,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Up",
      "de": "Hoch",
-     "sr": "Gore"
+     "sr": "Gore",
+     "sq": "Lart"
     }
    }
   ],
@@ -290,6 +345,16 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
    ],
    "easy": "Kraći korak i drži se za zid.",
    "easyLabel": "Lakše"
+  },
+  "sq": {
+   "title": "Hap përpara",
+   "steps": [
+    "Qëndro drejt, duart në ije.",
+    "Bëj një hap të gjatë përpara dhe ulu derisa të dy gjunjët të jenë në 90°.",
+    "Shtyhu mbrapsht në qëndrim dhe ndërro këmbën."
+   ],
+   "easy": "Hap më i shkurtër dhe mbahu te muri.",
+   "easyLabel": "Më lehtë"
   }
  },
  "bridge": {
@@ -299,7 +364,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Start",
      "de": "Start",
-     "sr": "Početak"
+     "sr": "Početak",
+     "sq": "Fillimi"
     }
    },
    {
@@ -307,7 +373,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Up",
      "de": "Hoch",
-     "sr": "Gore"
+     "sr": "Gore",
+     "sq": "Lart"
     }
    },
    {
@@ -315,7 +382,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Down",
      "de": "Runter",
-     "sr": "Dole"
+     "sr": "Dole",
+     "sq": "Poshtë"
     }
    }
   ],
@@ -348,6 +416,16 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
    ],
    "easy": "jednom nogom.",
    "easyLabel": "Teže"
+  },
+  "sq": {
+   "title": "Urë gluteale",
+   "steps": [
+    "Shtrihu në shpinë, gjunjët të përkulur, këmbët të sheshta, krahët pranë trupit.",
+    "Shtyhu me thembra dhe ngri ijet derisa gjunjët, ijet dhe shpatullat të jenë në një vijë.",
+    "Shtrëngo gluteusin 1 sekondë, pastaj ulu ngadalë."
+   ],
+   "easy": "me një këmbë.",
+   "easyLabel": "Më vështirë"
   }
  },
  "situp": {
@@ -357,7 +435,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Start",
      "de": "Start",
-     "sr": "Početak"
+     "sr": "Početak",
+     "sq": "Fillimi"
     }
    },
    {
@@ -365,7 +444,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Up",
      "de": "Hoch",
-     "sr": "Gore"
+     "sr": "Gore",
+     "sq": "Lart"
     }
    },
    {
@@ -373,7 +453,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Down",
      "de": "Runter",
-     "sr": "Dole"
+     "sr": "Dole",
+     "sq": "Poshtë"
     }
    }
   ],
@@ -406,6 +487,16 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
    ],
    "easy": "Kratki trbušnjaci: podigni samo ramena, ruke napred.",
    "easyLabel": "Lakše"
+  },
+  "sq": {
+   "title": "Barku / bark i shkurtër",
+   "steps": [
+    "Shtrihu në shpinë, gjunjët të përkulur, këmbët në dysheme.",
+    "Ngrihu me bark derisa gjoksi të jetë mbi kofshë (bark i shkurtër: ngri vetëm shpatullat).",
+    "Ulu me kontroll. Nxirr frymën ndërsa ngrihesh."
+   ],
+   "easy": "Bark i shkurtër: ngri vetëm shpatullat, krahët përpara.",
+   "easyLabel": "Më lehtë"
   }
  },
  "plank": {
@@ -415,7 +506,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Hold",
      "de": "Halten",
-     "sr": "Drži"
+     "sr": "Drži",
+     "sq": "Mbaje"
     }
    },
    {
@@ -423,7 +515,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Easier",
      "de": "Leichter",
-     "sr": "Lakše"
+     "sr": "Lakše",
+     "sq": "Më lehtë"
     }
    }
   ],
@@ -456,6 +549,16 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
    ],
    "easy": "Kolena na podu, kao na drugoj slici.",
    "easyLabel": "Lakše"
+  },
+  "sq": {
+   "title": "Plank",
+   "steps": [
+    "Parakrahët nën shpatulla, këmbët të shtrira, gishtat në dysheme.",
+    "Trupi në një vijë, barku dhe gluteusi të shtrënguar, ijet nuk bien.",
+    "Mbaje kohën e dhënë dhe merr frymë qetë."
+   ],
+   "easy": "Gjunjët në dysheme, si në foton e dytë.",
+   "easyLabel": "Më lehtë"
   }
  },
  "jack": {
@@ -465,7 +568,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Start",
      "de": "Start",
-     "sr": "Početak"
+     "sr": "Početak",
+     "sq": "Fillimi"
     }
    },
    {
@@ -473,7 +577,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Open",
      "de": "Auf",
-     "sr": "Otvori"
+     "sr": "Otvori",
+     "sq": "Hap"
     }
    },
    {
@@ -481,7 +586,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Close",
      "de": "Zu",
-     "sr": "Zatvori"
+     "sr": "Zatvori",
+     "sq": "Mbyll"
     }
    }
   ],
@@ -514,6 +620,16 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
    ],
    "easy": "Iskorači jednu po jednu nogu, bez skoka.",
    "easyLabel": "Lakše"
+  },
+  "sq": {
+   "title": "Jumping jack",
+   "steps": [
+    "Qëndro me këmbët bashkë, krahët pranë trupit.",
+    "Hap këmbët me kërcim dhe ngri krahët mbi kokë.",
+    "Kërce mbrapsht në fillim. Kjo është një përsëritje."
+   ],
+   "easy": "Hap një këmbë në një kohë, pa kërcim.",
+   "easyLabel": "Më lehtë"
   }
  },
  "legraise": {
@@ -523,7 +639,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Start",
      "de": "Start",
-     "sr": "Početak"
+     "sr": "Početak",
+     "sq": "Fillimi"
     }
    },
    {
@@ -531,7 +648,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Up",
      "de": "Hoch",
-     "sr": "Gore"
+     "sr": "Gore",
+     "sq": "Lart"
     }
    },
    {
@@ -539,7 +657,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Down",
      "de": "Runter",
-     "sr": "Dole"
+     "sr": "Dole",
+     "sq": "Poshtë"
     }
    }
   ],
@@ -572,6 +691,16 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
    ],
    "easy": "Savij kolena dok podižeš.",
    "easyLabel": "Lakše"
+  },
+  "sq": {
+   "title": "Ngritja e këmbëve",
+   "steps": [
+    "Shtrihu në shpinë, këmbët të shtrira, krahët pranë trupit ose nën vithe.",
+    "Ngri të dyja këmbët drejt deri në 90°, pjesa e poshtme e shpinës mbetet në dysheme.",
+    "Ule ngadalë derisa thembrat pothuajse të prekin dyshemenë."
+   ],
+   "easy": "Përkul gjunjët kur i ngre.",
+   "easyLabel": "Më lehtë"
   }
  },
  "pike": {
@@ -581,7 +710,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Start",
      "de": "Start",
-     "sr": "Početak"
+     "sr": "Početak",
+     "sq": "Fillimi"
     }
    },
    {
@@ -589,7 +719,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Down",
      "de": "Runter",
-     "sr": "Dole"
+     "sr": "Dole",
+     "sq": "Poshtë"
     }
    },
    {
@@ -597,7 +728,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Up",
      "de": "Hoch",
-     "sr": "Gore"
+     "sr": "Gore",
+     "sq": "Lart"
     }
    }
   ],
@@ -630,6 +762,16 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
    ],
    "easy": "Stopala bliže šakama ili kolena na podu.",
    "easyLabel": "Lakše"
+  },
+  "sq": {
+   "title": "Pompë pike",
+   "steps": [
+    "Duart dhe këmbët në dysheme, ijet lart, si shkronja V e përmbysur.",
+    "Përkul bërrylat dhe ul kokën drejt dyshemesë mes duarve.",
+    "Shtyhu mbrapsht lart. Punon shpatullat dhe krahët."
+   ],
+   "easy": "Këmbët më afër duarve ose gjunjët në dysheme.",
+   "easyLabel": "Më lehtë"
   }
  },
  "wall": {
@@ -639,7 +781,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Hold",
      "de": "Halten",
-     "sr": "Drži"
+     "sr": "Drži",
+     "sq": "Mbaje"
     }
    }
   ],
@@ -672,6 +815,16 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
    ],
    "easy": "Spusti se samo do pola.",
    "easyLabel": "Lakše"
+  },
+  "sq": {
+   "title": "Ulje pas murit",
+   "steps": [
+    "Shpina drejt pas murit.",
+    "Ulu derisa gjunjët dhe ijet të jenë në 90°, gjunjët mbi kyçet e këmbëve.",
+    "Mbaje kohën e dhënë pa ndihmën e duarve."
+   ],
+   "easy": "Ulu vetëm deri në gjysmë.",
+   "easyLabel": "Më lehtë"
   }
  },
  "sqjump": {
@@ -681,7 +834,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Start",
      "de": "Start",
-     "sr": "Početak"
+     "sr": "Početak",
+     "sq": "Fillimi"
     }
    },
    {
@@ -689,7 +843,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Down",
      "de": "Runter",
-     "sr": "Dole"
+     "sr": "Dole",
+     "sq": "Poshtë"
     }
    },
    {
@@ -697,7 +852,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Jump",
      "de": "Sprung",
-     "sr": "Skok"
+     "sr": "Skok",
+     "sq": "Kërcim"
     }
    }
   ],
@@ -730,6 +886,16 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
    ],
    "easy": "Običan čučanj i podigni se na prste.",
    "easyLabel": "Lakše"
+  },
+  "sq": {
+   "title": "Skuotë me kërcim",
+   "steps": [
+    "Qëndro drejt, këmbët në gjerësinë e shpatullave.",
+    "Ulu në skuotë derisa kofshët të jenë paralele me dyshemenë.",
+    "Kërce me shpërthim dhe ulu butë në skuotën tjetër."
+   ],
+   "easy": "Skuotë e zakonshme dhe ngrihu mbi gishta.",
+   "easyLabel": "Më lehtë"
   }
  },
  "sumo": {
@@ -739,7 +905,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Start",
      "de": "Start",
-     "sr": "Početak"
+     "sr": "Početak",
+     "sq": "Fillimi"
     }
    },
    {
@@ -747,7 +914,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Down",
      "de": "Runter",
-     "sr": "Dole"
+     "sr": "Dole",
+     "sq": "Poshtë"
     }
    },
    {
@@ -755,7 +923,8 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
     "label": {
      "en": "Up",
      "de": "Hoch",
-     "sr": "Gore"
+     "sr": "Gore",
+     "sq": "Lart"
     }
    }
   ],
@@ -788,6 +957,16 @@ export const EXERCISES: Record<string, { frames: { svg: string; label: Record<"e
    ],
    "easy": "Spusti se samo do pola.",
    "easyLabel": "Lakše"
+  },
+  "sq": {
+   "title": "Skuotë sumo",
+   "steps": [
+    "Këmbët më gjerë se shpatullat, gishtat nga jashtë.",
+    "Ulu drejt poshtë, shtyji gjunjët jashtë mbi gishta, shpina drejt.",
+    "Shtrëngo gluteusin dhe ngrihu."
+   ],
+   "easy": "Ulu vetëm deri në gjysmë.",
+   "easyLabel": "Më lehtë"
   }
  }
 };

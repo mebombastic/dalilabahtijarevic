@@ -3,11 +3,12 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import { EXERCISE_BY_NAME } from "@/data/exercises";
 import { ALL_EXERCISES as EXERCISES } from "@/data/exercisesExtra";
 
-type Lang = "en" | "de" | "sr";
+type Lang = "en" | "de" | "sr" | "sq";
 const T = {
   en: { how: "How to do it", tap: "Tap an exercise to see how it's done.", strip: "How each exercise is done", open: "See how" },
   de: { how: "So geht's", tap: "Tippe auf eine Übung, um zu sehen, wie sie geht.", strip: "So geht jede Übung", open: "Ansehen" },
   sr: { how: "Kako se radi", tap: "Dodirni vežbu da vidiš kako se radi.", strip: "Kako se radi svaka vežba", open: "Pogledaj" },
+  sq: { how: "Si bëhet", tap: "Prek ushtrimin për të parë si bëhet.", strip: "Si bëhet çdo ushtrim", open: "Shiko" },
 };
 
 export const exerciseKey = (name: string) => EXERCISE_BY_NAME[name.toLowerCase()];

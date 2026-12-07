@@ -38,11 +38,11 @@ import pSkin from "@/assets/p-skin.webp";
 import coachBubble from "@/assets/coach-bubble.webp";
 
 const IMG: Record<string, string> = { "f1-vanilla": f1Vanilla, "f1-chocolate": f1Chocolate, "f1-raspberry": f1Raspberry, "p-tea": pTea, "p-fibreconc": pFibre, "p-shaker": pShaker, "p-bioniq": pBioniq, "p-skin": pSkin };
-const DAYS = { en: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], de: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], sr: ["Pon", "Uto", "Sre", "Čet", "Pet", "Sub", "Ned"] };
+const DAYS = { en: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], de: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], sr: ["Pon", "Uto", "Sre", "Čet", "Pet", "Sub", "Ned"], sq: ["Hën", "Mar", "Mër", "Enj", "Pre", "Sht", "Die"] };
 type Entry = { d: string; w?: string; wa?: string; sq?: string; pu?: string; su?: string; pl?: string };
 type Tab = "home" | "train" | "food" | "stats" | "me";
 const TABS: [Tab, typeof Home][] = [["home", Home], ["train", Dumbbell], ["food", Utensils], ["stats", BarChart3], ["me", UserRound]];
-const TAB_NAMES = { en: ["Home", "Training", "Food", "Progress", "Profile"], de: ["Start", "Training", "Essen", "Fortschritt", "Profil"], sr: ["Početna", "Trening", "Ishrana", "Napredak", "Profil"] };
+const TAB_NAMES = { en: ["Home", "Training", "Food", "Progress", "Profile"], de: ["Start", "Training", "Essen", "Fortschritt", "Profil"], sr: ["Početna", "Trening", "Ishrana", "Napredak", "Profil"], sq: ["Kreu", "Stërvitja", "Ushqimi", "Progresi", "Profili"] };
 const card = "min-w-0 rounded-3xl border border-border bg-card p-5 md:p-8";
 
 const Account = () => {
@@ -168,8 +168,8 @@ const Account = () => {
               </nav>
               {paidUntil(user) && (new Date(paidUntil(user)! + "T23:59:59").getTime() - Date.now()) < 5 * 864e5 && (
                 <section className="mb-5 rounded-[1.6rem] border border-vermilion/40 bg-card p-4 flex flex-wrap items-center justify-between gap-3">
-                  <p className="font-body text-sm">{lang === "de" ? "Deine Mitgliedschaft endet am" : lang === "sr" ? "Tvoje članstvo ističe" : "Your membership ends on"} <b className="font-medium">{new Date(paidUntil(user)! + "T12:00:00").toLocaleDateString(lang === "sr" ? "sr-Latn" : lang)}</b>.</p>
-                  <Link to={`/checkout?plan=${slug}`} className="rounded-full bg-vermilion text-white px-5 py-2.5 font-body text-xs font-medium">{lang === "de" ? "Verlängern" : lang === "sr" ? "Produži članstvo" : "Renew"}</Link>
+                  <p className="font-body text-sm">{lang === "de" ? "Deine Mitgliedschaft endet am" : lang === "sr" ? "Tvoje članstvo ističe" : lang === "sq" ? "Anëtarësimi yt skadon më" : "Your membership ends on"} <b className="font-medium">{new Date(paidUntil(user)! + "T12:00:00").toLocaleDateString(lang === "sr" ? "sr-Latn" : lang)}</b>.</p>
+                  <Link to={`/checkout?plan=${slug}`} className="rounded-full bg-vermilion text-white px-5 py-2.5 font-body text-xs font-medium">{lang === "de" ? "Verlängern" : lang === "sr" ? "Produži članstvo" : lang === "sq" ? "Zgjat anëtarësimin" : "Renew"}</Link>
                 </section>
               )}
 
@@ -193,7 +193,7 @@ const Account = () => {
 
               {tab === "food" && (
                 <div className="space-y-5">
-                  <header><h1 className="font-display text-5xl leading-none">{TAB_NAMES[lang][2]}</h1><p className="font-body text-sm text-muted-foreground mt-2">{lang === "de" ? "Stell jeden Teller grammgenau zusammen, Kalorien, Eiweiß, Kohlenhydrate und Fett werden sofort berechnet." : lang === "sr" ? "Složi svaki tanjir na gram, kalorije, proteini, ugljeni hidrati i masti se računaju odmah." : "Build every plate to the gram, calories, protein, carbs and fat are calculated instantly."}</p></header>
+                  <header><h1 className="font-display text-5xl leading-none">{TAB_NAMES[lang][2]}</h1><p className="font-body text-sm text-muted-foreground mt-2">{lang === "de" ? "Stell jeden Teller grammgenau zusammen, Kalorien, Eiweiß, Kohlenhydrate und Fett werden sofort berechnet." : lang === "sr" ? "Složi svaki tanjir na gram, kalorije, proteini, ugljeni hidrati i masti se računaju odmah." : lang === "sq" ? "Përgatit çdo pjatë në gram, kaloritë, proteinat, karbohidratet dhe yndyrnat llogariten menjëherë." : "Build every plate to the gram, calories, protein, carbs and fat are calculated instantly."}</p></header>
                   <section id="food" className="rounded-[1.8rem] border border-border bg-card p-4 sm:p-6">
                     <FoodCalculator lang={lang} userId={user.id} unlocked={hasVip(user)}
                       defaultGoal={(() => { const nn = calcNutrition(profile); return { k: nn.kcal, p: nn.protein }; })()}
@@ -278,8 +278,8 @@ const Account = () => {
           <main className={`container mx-auto py-8 md:py-14 space-y-5 md:space-y-6 ${active && profile ? "pb-28 md:pb-14" : ""}`}>
             {active && paidUntil(user) && (new Date(paidUntil(user)! + "T23:59:59").getTime() - Date.now()) < 5 * 864e5 && (
               <section className={`${card} border-vermilion/40 flex flex-wrap items-center justify-between gap-4`}>
-                <p className="font-body text-sm">{lang === "de" ? "Deine Mitgliedschaft endet am" : lang === "sr" ? "Tvoje članstvo ističe" : "Your membership ends on"} <b className="font-medium">{new Date(paidUntil(user)! + "T12:00:00").toLocaleDateString(lang === "sr" ? "sr-Latn" : lang)}</b>.</p>
-                <Button asChild className="rounded-full h-11 px-6 bg-vermilion text-white hover:bg-vermilion/90 font-body text-[10px] tracking-luxe uppercase"><Link to={`/checkout?plan=${slug}`}>{lang === "de" ? "Verlängern" : lang === "sr" ? "Produži članstvo" : "Renew"}</Link></Button>
+                <p className="font-body text-sm">{lang === "de" ? "Deine Mitgliedschaft endet am" : lang === "sr" ? "Tvoje članstvo ističe" : lang === "sq" ? "Anëtarësimi yt skadon më" : "Your membership ends on"} <b className="font-medium">{new Date(paidUntil(user)! + "T12:00:00").toLocaleDateString(lang === "sr" ? "sr-Latn" : lang)}</b>.</p>
+                <Button asChild className="rounded-full h-11 px-6 bg-vermilion text-white hover:bg-vermilion/90 font-body text-[10px] tracking-luxe uppercase"><Link to={`/checkout?plan=${slug}`}>{lang === "de" ? "Verlängern" : lang === "sr" ? "Produži članstvo" : lang === "sq" ? "Zgjat anëtarësimin" : "Renew"}</Link></Button>
               </section>
             )}
             {/* personal plan from the quiz */}
@@ -326,7 +326,7 @@ const Account = () => {
                     );
                   })}
                 </ol>
-                {!reported && <div className="mb-6"><Button asChild className="w-full sm:w-auto rounded-full h-12 px-8 bg-vermilion text-white hover:bg-vermilion/90 font-body text-[11px] tracking-luxe uppercase"><Link to={`/checkout?plan=${slug}`}><Lock className="mr-2 h-4 w-4" /> {lang === "de" ? "Jetzt bezahlen" : lang === "sr" ? "Plati sada" : "Pay now"} · {PRICES[slug].toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2 })} €</Link></Button></div>}
+                {!reported && <div className="mb-6"><Button asChild className="w-full sm:w-auto rounded-full h-12 px-8 bg-vermilion text-white hover:bg-vermilion/90 font-body text-[11px] tracking-luxe uppercase"><Link to={`/checkout?plan=${slug}`}><Lock className="mr-2 h-4 w-4" /> {lang === "de" ? "Jetzt bezahlen" : lang === "sr" ? "Plati sada" : lang === "sq" ? "Paguaj tani" : "Pay now"} · {PRICES[slug].toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2 })} €</Link></Button></div>}
                 <p className="font-body text-sm text-muted-foreground leading-relaxed max-w-2xl mb-6">{reported ? m.paidThanks : m.payText}</p>
                 <div className="flex flex-wrap gap-3">
                   <Button asChild variant="outline" className="w-full sm:w-auto rounded-full h-12 px-7 bg-transparent font-body text-[11px] tracking-luxe uppercase"><a href={IG_DM} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-4 w-4" /> {m.payDetails}</a></Button>
@@ -430,10 +430,10 @@ const Account = () => {
                 {/* food calculator (VIP) */}
                 <section id="food" className={`${card} lg:col-span-3 scroll-mt-24`}>
                   <div className="flex flex-wrap items-center gap-x-3">
-                    <SectionLabel>{lang === "de" ? "Smart-Plate-Rechner" : lang === "sr" ? "Smart Plate kalkulator" : "Smart Plate Calculator"}</SectionLabel>
+                    <SectionLabel>{lang === "de" ? "Smart-Plate-Rechner" : lang === "sr" ? "Smart Plate kalkulator" : lang === "sq" ? "Kalkulatori Smart Plate" : "Smart Plate Calculator"}</SectionLabel>
                     <span className="mb-4 inline-flex items-center gap-1 rounded-full bg-primary text-primary-foreground px-2.5 py-1 font-body text-[9px] tracking-luxe uppercase"><Crown className="h-3 w-3" /> VIP</span>
                   </div>
-                  <p className="font-body text-xs text-muted-foreground -mt-2 mb-5 inline-flex items-start gap-1.5"><Utensils className="h-3.5 w-3.5 shrink-0 mt-px text-gold" />{lang === "de" ? "Stell jeden Teller grammgenau zusammen, Kalorien, Eiweiß, Kohlenhydrate und Fett werden sofort berechnet." : lang === "sr" ? "Složi svaki tanjir na gram, kalorije, proteini, ugljeni hidrati i masti se računaju odmah." : "Build every plate to the gram, calories, protein, carbs and fat are calculated instantly."}</p>
+                  <p className="font-body text-xs text-muted-foreground -mt-2 mb-5 inline-flex items-start gap-1.5"><Utensils className="h-3.5 w-3.5 shrink-0 mt-px text-gold" />{lang === "de" ? "Stell jeden Teller grammgenau zusammen, Kalorien, Eiweiß, Kohlenhydrate und Fett werden sofort berechnet." : lang === "sr" ? "Složi svaki tanjir na gram, kalorije, proteini, ugljeni hidrati i masti se računaju odmah." : lang === "sq" ? "Përgatit çdo pjatë në gram, kaloritë, proteinat, karbohidratet dhe yndyrnat llogariten menjëherë." : "Build every plate to the gram, calories, protein, carbs and fat are calculated instantly."}</p>
                   <FoodCalculator lang={lang} userId={user.id} unlocked={hasVip(user)}
                     defaultGoal={profile ? (() => { const nn = calcNutrition(profile); return { k: nn.kcal, p: nn.protein }; })() : undefined}
                     pending={!active && slug === "VIP-1-1"}

@@ -35,8 +35,16 @@ import homeSr from "@/assets/plans/home-sr.webp";
 import homevipEn from "@/assets/plans/homevip-en.webp";
 import homevipDe from "@/assets/plans/homevip-de.webp";
 import homevipSr from "@/assets/plans/homevip-sr.webp";
+import workoutSq from "@/assets/plans/workout-sq.webp";
+import calcSq from "@/assets/plans/calc-sq.webp";
+import nutritionSq from "@/assets/plans/nutrition-sq.webp";
+import checkinSq from "@/assets/plans/checkin-sq.webp";
+import guideSq from "@/assets/plans/guide-sq.webp";
+import habitsSq from "@/assets/plans/habits-sq.webp";
+import homeSq from "@/assets/plans/home-sq.webp";
+import homevipSq from "@/assets/plans/homevip-sq.webp";
 
-export const SCREENS: Record<string, Record<"en" | "de" | "sr", string>> = { home: { en: homeEn, de: homeDe, sr: homeSr }, homevip: { en: homevipEn, de: homevipDe, sr: homevipSr }, workout: { en: workoutEn, de: workoutDe, sr: workoutSr }, calc: { en: calcEn, de: calcDe, sr: calcSr }, nutrition: { en: nutritionEn, de: nutritionDe, sr: nutritionSr }, checkin: { en: checkinEn, de: checkinDe, sr: checkinSr }, guide: { en: guideEn, de: guideDe, sr: guideSr }, habits: { en: habitsEn, de: habitsDe, sr: habitsSr } };
+export const SCREENS: Record<string, Record<"en" | "de" | "sr" | "sq", string>> = { home: { en: homeEn, de: homeDe, sr: homeSr, sq: homeSq }, homevip: { en: homevipEn, de: homevipDe, sr: homevipSr, sq: homevipSq }, workout: { en: workoutEn, de: workoutDe, sr: workoutSr, sq: workoutSq }, calc: { en: calcEn, de: calcDe, sr: calcSr, sq: calcSq }, nutrition: { en: nutritionEn, de: nutritionDe, sr: nutritionSr, sq: nutritionSq }, checkin: { en: checkinEn, de: checkinDe, sr: checkinSr, sq: checkinSq }, guide: { en: guideEn, de: guideDe, sr: guideSr, sq: guideSq }, habits: { en: habitsEn, de: habitsDe, sr: habitsSr, sq: habitsSq } };
 
 /** A tilted phone showing a real screen of the member area, on a coloured tile. */
 export const PhoneTile = ({ screens, tone }: { screens: string[]; tone: "red" | "green" }) => (

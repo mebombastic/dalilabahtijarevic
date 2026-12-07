@@ -1674,6 +1674,564 @@ export const MEMBER_PLANS = {
      "time": "15-25 min"
     }
    }
+  },
+  "sq": {
+   "tagline": "Katër stërvitje force në javë, shumë proteina dhe energji të mjaftueshme për formë dhe forcë.",
+   "forwho": "Gra që lëvizin tashmë pak dhe duan këmbë, gluteus, krahë dhe bark më të fortë.",
+   "eyebrow": "Muskuj · formë · energji",
+   "stats": [
+    [
+     "4×",
+     "stërvitje / javë"
+    ],
+    [
+     "4",
+     "javë programi"
+    ],
+    [
+     "2",
+     "shejqe në ditë"
+    ]
+   ],
+   "routine": [
+    {
+     "time": "07:30",
+     "when": "Çdo ditë",
+     "img": "f1-chocolate",
+     "photo": false,
+     "title": "Shejk Formula 1 + proteinë",
+     "how": "2 lugë F1 + 1 lugë proteinë + 250 ml qumësht.",
+     "tag": ""
+    },
+    {
+     "time": "15:00",
+     "when": "Çdo ditë",
+     "img": "p-tea",
+     "photo": false,
+     "title": "Pije bimore e çastit",
+     "how": "½ lugë çaji në 250 ml ujë, para stërvitjes për energji.",
+     "tag": ""
+    },
+    {
+     "time": "Pas stërvitjes",
+     "when": "Ditët e stërvitjes",
+     "img": "p-shaker",
+     "photo": false,
+     "title": "Shejk Formula 1 + proteinë",
+     "how": "Brenda 30 minutave pas stërvitjes, në shejker.",
+     "tag": "Ditët e stërvitjes"
+    },
+    {
+     "time": "Gjithë ditën",
+     "when": "Çdo ditë",
+     "img": "p-fibreconc",
+     "photo": false,
+     "title": "Ujë",
+     "how": "2,5 litra në ditë + 0,5 L për çdo stërvitje.",
+     "tag": ""
+    }
+   ],
+   "need": "2 kuti Formula 1 · 1 proteinë · 1 pije bimore e çastit · shejker (muaji i parë)",
+   "calendar": [
+    [
+     {
+      "type": "m",
+      "label": "Testet MAX"
+     },
+     {
+      "type": "w",
+      "label": "Rise"
+     },
+     {
+      "type": "r",
+      "label": "Pushim dhe zgjatje"
+     },
+     {
+      "type": "w",
+      "label": "Glow"
+     },
+     {
+      "type": "w",
+      "label": "Iron"
+     },
+     {
+      "type": "k",
+      "label": "Shëtitje e shpejtë 30-45 min"
+     },
+     {
+      "type": "r",
+      "label": "Pushim dhe zgjatje"
+     }
+    ],
+    [
+     {
+      "type": "w",
+      "label": "Power"
+     },
+     {
+      "type": "w",
+      "label": "Iron"
+     },
+     {
+      "type": "r",
+      "label": "Pushim dhe zgjatje"
+     },
+     {
+      "type": "w",
+      "label": "Glow"
+     },
+     {
+      "type": "w",
+      "label": "Core Flow"
+     },
+     {
+      "type": "k",
+      "label": "Shëtitje e shpejtë 30-45 min"
+     },
+     {
+      "type": "r",
+      "label": "Pushim dhe zgjatje"
+     }
+    ],
+    [
+     {
+      "type": "w",
+      "label": "Ember"
+     },
+     {
+      "type": "w",
+      "label": "Iron"
+     },
+     {
+      "type": "r",
+      "label": "Pushim dhe zgjatje"
+     },
+     {
+      "type": "w",
+      "label": "Power"
+     },
+     {
+      "type": "w",
+      "label": "Glow"
+     },
+     {
+      "type": "k",
+      "label": "Shëtitje e shpejtë 30-45 min"
+     },
+     {
+      "type": "r",
+      "label": "Pushim dhe zgjatje"
+     }
+    ],
+    [
+     {
+      "type": "w",
+      "label": "Summit"
+     },
+     {
+      "type": "w",
+      "label": "Iron"
+     },
+     {
+      "type": "r",
+      "label": "Pushim dhe zgjatje"
+     },
+     {
+      "type": "w",
+      "label": "Power"
+     },
+     {
+      "type": "m",
+      "label": "Testet MAX"
+     },
+     {
+      "type": "k",
+      "label": "Shëtitje e shpejtë 30-45 min"
+     },
+     {
+      "type": "r",
+      "label": "Pushim dhe zgjatje"
+     }
+    ]
+   ],
+   "challenges": [
+    "Shëno çdo kohë dhe çdo përsëritje.",
+    "Mund kohën tënde të Glow.",
+    "Iron me pompa të plota (★).",
+    "Mund çdo numër nga java 1."
+   ],
+   "workouts": {
+    "MAX testovi": {
+     "level": "Test",
+     "kind": "Java 1 dhe 4",
+     "rules": "Sa më shumë përsëritje në kohën e dhënë, lëvizje e plotë, formë e mirë. 3 minuta pushim mes testeve. Shëno çdo numër.",
+     "cols": [
+      "Koha"
+     ],
+     "items": [
+      [
+       "Skuota",
+       [
+        "2 min"
+       ]
+      ],
+      [
+       "Pompa",
+       [
+        "1 min"
+       ]
+      ],
+      [
+       "Barku",
+       [
+        "2 min"
+       ]
+      ],
+      [
+       "Mbajtje plank",
+       [
+        "max"
+       ]
+      ]
+     ],
+     "time": "≈ 20 min"
+    },
+    "Rise": {
+     "level": "Të gjitha nivelet",
+     "kind": "5 raunde · me kohë",
+     "rules": "Pa pajisje. Pa pauza të detyrueshme, pusho vetëm kur duhet patjetër, dhe sa më shkurt. Puno sa më shpejt me formë të mirë dhe shëno kohën.",
+     "cols": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+     ],
+     "items": [
+      [
+       "Skuota",
+       [
+        "15",
+        "12",
+        "9",
+        "6",
+        "3"
+       ]
+      ],
+      [
+       "Pompa",
+       [
+        "15",
+        "12",
+        "9",
+        "6",
+        "3"
+       ]
+      ],
+      [
+       "Barku",
+       [
+        "15",
+        "12",
+        "9",
+        "6",
+        "3"
+       ]
+      ]
+     ],
+     "time": "7-15 min"
+    },
+    "Glow": {
+     "level": "Këmbë dhe gluteus",
+     "kind": "4 raunde · me kohë",
+     "rules": "Pa pajisje. Pa pauza të detyrueshme, pusho vetëm kur duhet patjetër, dhe sa më shkurt. Puno sa më shpejt me formë të mirë dhe shëno kohën.",
+     "cols": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     "items": [
+      [
+       "Skuota sumo",
+       [
+        "15",
+        "15",
+        "15",
+        "15"
+       ]
+      ],
+      [
+       "Hapa përpara",
+       [
+        "12 / këmbë",
+        "12 / këmbë",
+        "12 / këmbë",
+        "12 / këmbë"
+       ]
+      ],
+      [
+       "Urë gluteale",
+       [
+        "20",
+        "20",
+        "20",
+        "20"
+       ]
+      ],
+      [
+       "Ulje pas murit",
+       [
+        "30 s",
+        "30 s",
+        "30 s",
+        "30 s"
+       ]
+      ]
+     ],
+     "time": "14-20 min"
+    },
+    "Iron": {
+     "level": "Forcë",
+     "kind": "4 raunde · 90 s pushim mes raundeve",
+     "rules": "Pa pajisje. Pusho plot 90 sekonda mes raundeve, pushimi hyn në kohë. Ngadalë dhe me kontroll: 2 sekonda poshtë, 1 sekondë lart.",
+     "cols": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     "items": [
+      [
+       "Pompa pike",
+       [
+        "8",
+        "8",
+        "8",
+        "8"
+       ]
+      ],
+      [
+       "Pompa",
+       [
+        "12",
+        "12",
+        "12",
+        "12"
+       ]
+      ],
+      [
+       "Hapa përpara",
+       [
+        "10 / këmbë",
+        "10 / këmbë",
+        "10 / këmbë",
+        "10 / këmbë"
+       ]
+      ],
+      [
+       "Urë gluteale",
+       [
+        "20",
+        "20",
+        "20",
+        "20"
+       ]
+      ],
+      [
+       "Plank",
+       [
+        "45 s",
+        "45 s",
+        "45 s",
+        "45 s"
+       ]
+      ]
+     ],
+     "time": "22-30 min"
+    },
+    "Power": {
+     "level": "Të avancuara",
+     "kind": "4 raunde · me kohë",
+     "rules": "Pa pajisje. Pa pauza të detyrueshme, pusho vetëm kur duhet patjetër, dhe sa më shkurt. Puno sa më shpejt me formë të mirë dhe shëno kohën.",
+     "cols": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     "items": [
+      [
+       "Burpi",
+       [
+        "10",
+        "10",
+        "10",
+        "10"
+       ]
+      ],
+      [
+       "Hapa përpara",
+       [
+        "20",
+        "20",
+        "20",
+        "20"
+       ]
+      ],
+      [
+       "Pompa",
+       [
+        "15",
+        "15",
+        "15",
+        "15"
+       ]
+      ],
+      [
+       "Skuota me kërcim",
+       [
+        "20",
+        "20",
+        "20",
+        "20"
+       ]
+      ]
+     ],
+     "time": "16-25 min"
+    },
+    "Core Flow": {
+     "level": "Bark dhe shpinë",
+     "kind": "3 raunde · me kohë",
+     "rules": "Pa pajisje. Pa pauza të detyrueshme, pusho vetëm kur duhet patjetër, dhe sa më shkurt. Puno sa më shpejt me formë të mirë dhe shëno kohën.",
+     "cols": [
+      "Raundi 1",
+      "Raundi 2",
+      "Raundi 3"
+     ],
+     "items": [
+      [
+       "Alpinistë",
+       [
+        "20",
+        "20",
+        "20"
+       ]
+      ],
+      [
+       "Bark të shkurtër",
+       [
+        "15",
+        "15",
+        "15"
+       ]
+      ],
+      [
+       "Ngritja e këmbëve",
+       [
+        "10",
+        "10",
+        "10"
+       ]
+      ],
+      [
+       "Plank",
+       [
+        "30 s",
+        "30 s",
+        "30 s"
+       ]
+      ]
+     ],
+     "time": "9-14 min"
+    },
+    "Ember": {
+     "level": "Kardio",
+     "kind": "5 raunde · me kohë",
+     "rules": "Pa pajisje. Pa pauza të detyrueshme, pusho vetëm kur duhet patjetër, dhe sa më shkurt. Puno sa më shpejt me formë të mirë dhe shëno kohën.",
+     "cols": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+     ],
+     "items": [
+      [
+       "Burpi",
+       [
+        "20",
+        "16",
+        "12",
+        "8",
+        "4"
+       ]
+      ],
+      [
+       "Skuota",
+       [
+        "20",
+        "16",
+        "12",
+        "8",
+        "4"
+       ]
+      ],
+      [
+       "Barku",
+       [
+        "20",
+        "16",
+        "12",
+        "8",
+        "4"
+       ]
+      ]
+     ],
+     "time": "12-20 min"
+    },
+    "Summit": {
+     "level": "Qëndrueshmëri",
+     "kind": "1 raund · me kohë",
+     "rules": "Pa pajisje. Pa pauza të detyrueshme, pusho vetëm kur duhet patjetër, dhe sa më shkurt. Puno sa më shpejt me formë të mirë dhe shëno kohën. Përfundo çdo ushtrim para se të kalosh te tjetri.",
+     "cols": [
+      "Hën."
+     ],
+     "items": [
+      [
+       "Jumping jacks",
+       [
+        "100"
+       ]
+      ],
+      [
+       "Skuota",
+       [
+        "75"
+       ]
+      ],
+      [
+       "Pompa",
+       [
+        "40"
+       ]
+      ],
+      [
+       "Barku",
+       [
+        "50"
+       ]
+      ],
+      [
+       "Burpi",
+       [
+        "25"
+       ]
+      ]
+     ],
+     "time": "15-25 min"
+    }
+   }
   }
  },
  "VIP-1-1": {
@@ -3369,6 +3927,573 @@ export const MEMBER_PLANS = {
       ],
       [
        "Burpiji",
+       [
+        "25"
+       ]
+      ]
+     ],
+     "time": "15-25 min"
+    }
+   }
+  },
+  "sq": {
+   "tagline": "Gjithçka personale: qëllimet, menyja dhe stërvitja jote, të përshtatura me mua çdo javë.",
+   "forwho": "Gra që duan rezultatet më të shpejta dhe më të sigurta me mbështetje të përditshme.",
+   "eyebrow": "Rezultate maksimale",
+   "stats": [
+    [
+     "5×",
+     "stërvitje / javë"
+    ],
+    [
+     "Javor",
+     "Kalkulatori Plate"
+    ],
+    [
+     "Javor",
+     "përditësim i planit"
+    ]
+   ],
+   "routine": [
+    {
+     "time": "07:30",
+     "when": "Çdo ditë",
+     "img": "f1-vanilla",
+     "photo": false,
+     "title": "Shejk Formula 1",
+     "how": "2 lugë + 250 ml qumësht, me proteinë nëse e kërkon qëllimi yt.",
+     "tag": ""
+    },
+    {
+     "time": "08:00",
+     "when": "Çdo ditë",
+     "img": "p-bioniq",
+     "photo": true,
+     "title": "Bioniq GO",
+     "how": "2 lugë në ditë, nëse u përshtatet qëllimeve të tua.",
+     "tag": "Nëse zgjidhet"
+    },
+    {
+     "time": "15:00",
+     "when": "Çdo ditë",
+     "img": "p-tea",
+     "photo": false,
+     "title": "Pije bimore e çastit",
+     "how": "½ lugë çaji në 250 ml ujë, e ngrohtë ose me akull.",
+     "tag": ""
+    },
+    {
+     "time": "16:00",
+     "when": "Çdo ditë",
+     "img": "p-fibreconc",
+     "photo": false,
+     "title": "Koncentrat fibrash",
+     "how": "1 kapak (20 ml) në 250 ml ujë.",
+     "tag": ""
+    },
+    {
+     "time": "21:00",
+     "when": "Çdo mbrëmje",
+     "img": "p-skin",
+     "photo": true,
+     "title": "Rutina HL/Skin",
+     "how": "Pastrim, serum, krem, kujdesi yt i mbrëmjes.",
+     "tag": "Nëse zgjidhet"
+    }
+   ],
+   "need": "Zgjidhet personalisht për ty në konsultën e parë.",
+   "calendar": [
+    [
+     {
+      "type": "m",
+      "label": "Testet MAX"
+     },
+     {
+      "type": "w",
+      "label": "Iron"
+     },
+     {
+      "type": "k",
+      "label": "Shëtitje e shpejtë 30-45 min"
+     },
+     {
+      "type": "w",
+      "label": "Glow"
+     },
+     {
+      "type": "w",
+      "label": "Rise"
+     },
+     {
+      "type": "w",
+      "label": "Core Flow"
+     },
+     {
+      "type": "r",
+      "label": "Pushim dhe zgjatje"
+     }
+    ],
+    [
+     {
+      "type": "w",
+      "label": "Power"
+     },
+     {
+      "type": "w",
+      "label": "Iron"
+     },
+     {
+      "type": "k",
+      "label": "Shëtitje e shpejtë 30-45 min"
+     },
+     {
+      "type": "w",
+      "label": "Ember"
+     },
+     {
+      "type": "w",
+      "label": "Glow"
+     },
+     {
+      "type": "w",
+      "label": "Core Flow"
+     },
+     {
+      "type": "r",
+      "label": "Pushim dhe zgjatje"
+     }
+    ],
+    [
+     {
+      "type": "w",
+      "label": "Summit"
+     },
+     {
+      "type": "w",
+      "label": "Iron"
+     },
+     {
+      "type": "k",
+      "label": "Shëtitje e shpejtë 30-45 min"
+     },
+     {
+      "type": "w",
+      "label": "Power"
+     },
+     {
+      "type": "w",
+      "label": "Glow"
+     },
+     {
+      "type": "w",
+      "label": "Core Flow"
+     },
+     {
+      "type": "r",
+      "label": "Pushim dhe zgjatje"
+     }
+    ],
+    [
+     {
+      "type": "w",
+      "label": "Iron"
+     },
+     {
+      "type": "w",
+      "label": "Ember"
+     },
+     {
+      "type": "k",
+      "label": "Shëtitje e shpejtë 30-45 min"
+     },
+     {
+      "type": "w",
+      "label": "Power"
+     },
+     {
+      "type": "w",
+      "label": "Glow"
+     },
+     {
+      "type": "m",
+      "label": "Testet MAX"
+     },
+     {
+      "type": "r",
+      "label": "Pushim dhe zgjatje"
+     }
+    ]
+   ],
+   "challenges": [
+    "Kontroll i plotë: foto, masa, qëllime.",
+    "Mund kohën tënde të Rise.",
+    "Çdo stërvitje në versionin e plotë (★).",
+    "Mund çdo numër nga java 1."
+   ],
+   "workouts": {
+    "MAX testovi": {
+     "level": "Test",
+     "kind": "Java 1 dhe 4",
+     "rules": "Sa më shumë përsëritje në kohën e dhënë, lëvizje e plotë, formë e mirë. 3 minuta pushim mes testeve. Shëno çdo numër.",
+     "cols": [
+      "Koha"
+     ],
+     "items": [
+      [
+       "Skuota",
+       [
+        "2 min"
+       ]
+      ],
+      [
+       "Pompa",
+       [
+        "1 min"
+       ]
+      ],
+      [
+       "Barku",
+       [
+        "2 min"
+       ]
+      ],
+      [
+       "Mbajtje plank",
+       [
+        "max"
+       ]
+      ]
+     ],
+     "time": "≈ 20 min"
+    },
+    "Iron": {
+     "level": "Forcë",
+     "kind": "4 raunde · 90 s pushim mes raundeve",
+     "rules": "Pa pajisje. Pusho plot 90 sekonda mes raundeve, pushimi hyn në kohë. Ngadalë dhe me kontroll: 2 sekonda poshtë, 1 sekondë lart.",
+     "cols": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     "items": [
+      [
+       "Pompa pike",
+       [
+        "8",
+        "8",
+        "8",
+        "8"
+       ]
+      ],
+      [
+       "Pompa",
+       [
+        "12",
+        "12",
+        "12",
+        "12"
+       ]
+      ],
+      [
+       "Hapa përpara",
+       [
+        "10 / këmbë",
+        "10 / këmbë",
+        "10 / këmbë",
+        "10 / këmbë"
+       ]
+      ],
+      [
+       "Urë gluteale",
+       [
+        "20",
+        "20",
+        "20",
+        "20"
+       ]
+      ],
+      [
+       "Plank",
+       [
+        "45 s",
+        "45 s",
+        "45 s",
+        "45 s"
+       ]
+      ]
+     ],
+     "time": "22-30 min"
+    },
+    "Glow": {
+     "level": "Këmbë dhe gluteus",
+     "kind": "4 raunde · me kohë",
+     "rules": "Pa pajisje. Pa pauza të detyrueshme, pusho vetëm kur duhet patjetër, dhe sa më shkurt. Puno sa më shpejt me formë të mirë dhe shëno kohën.",
+     "cols": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     "items": [
+      [
+       "Skuota sumo",
+       [
+        "15",
+        "15",
+        "15",
+        "15"
+       ]
+      ],
+      [
+       "Hapa përpara",
+       [
+        "12 / këmbë",
+        "12 / këmbë",
+        "12 / këmbë",
+        "12 / këmbë"
+       ]
+      ],
+      [
+       "Urë gluteale",
+       [
+        "20",
+        "20",
+        "20",
+        "20"
+       ]
+      ],
+      [
+       "Ulje pas murit",
+       [
+        "30 s",
+        "30 s",
+        "30 s",
+        "30 s"
+       ]
+      ]
+     ],
+     "time": "14-20 min"
+    },
+    "Rise": {
+     "level": "Të gjitha nivelet",
+     "kind": "5 raunde · me kohë",
+     "rules": "Pa pajisje. Pa pauza të detyrueshme, pusho vetëm kur duhet patjetër, dhe sa më shkurt. Puno sa më shpejt me formë të mirë dhe shëno kohën.",
+     "cols": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+     ],
+     "items": [
+      [
+       "Skuota",
+       [
+        "15",
+        "12",
+        "9",
+        "6",
+        "3"
+       ]
+      ],
+      [
+       "Pompa",
+       [
+        "15",
+        "12",
+        "9",
+        "6",
+        "3"
+       ]
+      ],
+      [
+       "Barku",
+       [
+        "15",
+        "12",
+        "9",
+        "6",
+        "3"
+       ]
+      ]
+     ],
+     "time": "7-15 min"
+    },
+    "Core Flow": {
+     "level": "Bark dhe shpinë",
+     "kind": "3 raunde · me kohë",
+     "rules": "Pa pajisje. Pa pauza të detyrueshme, pusho vetëm kur duhet patjetër, dhe sa më shkurt. Puno sa më shpejt me formë të mirë dhe shëno kohën.",
+     "cols": [
+      "Raundi 1",
+      "Raundi 2",
+      "Raundi 3"
+     ],
+     "items": [
+      [
+       "Alpinistë",
+       [
+        "20",
+        "20",
+        "20"
+       ]
+      ],
+      [
+       "Bark të shkurtër",
+       [
+        "15",
+        "15",
+        "15"
+       ]
+      ],
+      [
+       "Ngritja e këmbëve",
+       [
+        "10",
+        "10",
+        "10"
+       ]
+      ],
+      [
+       "Plank",
+       [
+        "30 s",
+        "30 s",
+        "30 s"
+       ]
+      ]
+     ],
+     "time": "9-14 min"
+    },
+    "Power": {
+     "level": "Të avancuara",
+     "kind": "4 raunde · me kohë",
+     "rules": "Pa pajisje. Pa pauza të detyrueshme, pusho vetëm kur duhet patjetër, dhe sa më shkurt. Puno sa më shpejt me formë të mirë dhe shëno kohën.",
+     "cols": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+     ],
+     "items": [
+      [
+       "Burpi",
+       [
+        "10",
+        "10",
+        "10",
+        "10"
+       ]
+      ],
+      [
+       "Hapa përpara",
+       [
+        "20",
+        "20",
+        "20",
+        "20"
+       ]
+      ],
+      [
+       "Pompa",
+       [
+        "15",
+        "15",
+        "15",
+        "15"
+       ]
+      ],
+      [
+       "Skuota me kërcim",
+       [
+        "20",
+        "20",
+        "20",
+        "20"
+       ]
+      ]
+     ],
+     "time": "16-25 min"
+    },
+    "Ember": {
+     "level": "Kardio",
+     "kind": "5 raunde · me kohë",
+     "rules": "Pa pajisje. Pa pauza të detyrueshme, pusho vetëm kur duhet patjetër, dhe sa më shkurt. Puno sa më shpejt me formë të mirë dhe shëno kohën.",
+     "cols": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+     ],
+     "items": [
+      [
+       "Burpi",
+       [
+        "20",
+        "16",
+        "12",
+        "8",
+        "4"
+       ]
+      ],
+      [
+       "Skuota",
+       [
+        "20",
+        "16",
+        "12",
+        "8",
+        "4"
+       ]
+      ],
+      [
+       "Barku",
+       [
+        "20",
+        "16",
+        "12",
+        "8",
+        "4"
+       ]
+      ]
+     ],
+     "time": "12-20 min"
+    },
+    "Summit": {
+     "level": "Qëndrueshmëri",
+     "kind": "1 raund · me kohë",
+     "rules": "Pa pajisje. Pa pauza të detyrueshme, pusho vetëm kur duhet patjetër, dhe sa më shkurt. Puno sa më shpejt me formë të mirë dhe shëno kohën. Përfundo çdo ushtrim para se të kalosh te tjetri.",
+     "cols": [
+      "Hën."
+     ],
+     "items": [
+      [
+       "Jumping jacks",
+       [
+        "100"
+       ]
+      ],
+      [
+       "Skuota",
+       [
+        "75"
+       ]
+      ],
+      [
+       "Pompa",
+       [
+        "40"
+       ]
+      ],
+      [
+       "Barku",
+       [
+        "50"
+       ]
+      ],
+      [
+       "Burpi",
        [
         "25"
        ]

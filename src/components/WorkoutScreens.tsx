@@ -7,7 +7,7 @@ import { itemText } from "@/components/PersonalPlan";
 import type { Answers, Session, Item } from "@/lib/plan";
 import coachBubble from "@/assets/coach-bubble.webp";
 
-type Lang = "en" | "de" | "sr";
+type Lang = "en" | "de" | "sr" | "sq";
 
 export const WT = {
   en: { special: "Made for you", trainWith: "Train with", needs: "What you'll need", start: "Start workout", adapt: "Make my own workout", exercises: "Exercises", rounds: "rounds", sets: "sets",
@@ -28,6 +28,12 @@ export const WT = {
     rest: "Odmor", next: "Dalje", done: "Gotovo", skip: "Preskoči", round: "Krug", set: "Serija", of: "od", go: "Kreni", pause: "Pauza",
     finishTitle: "Bravo!", finishSub: "Trening je gotov. Ponosna sam na tebe.", save: "Sačuvaj kao urađeno", close: "Zatvori", hold: "Drži koliko možeš",
     custom: { title: "Napravi svoj trening", sub: "Šta želiš danas da radiš?", where: "Lokacija", home: "Kod kuće", gym: "Teretana, sa tegovima", type: "Vrsta treninga", strength: "Snaga", hiit: "HIIT", recovery: "Oporavak", time: "Vreme", target: "Fokus", legs: "Noge i gluteus", upper: "Gornji deo", core: "Stomak", full: "Celo telo", create: "Napravi trening", name: "Moj trening" } },
+  sq: { special: "Posaçërisht për ty", trainWith: "Stërvitu me", needs: "Çfarë të duhet", start: "Fillo stërvitjen", adapt: "Krijo stërvitjen tënde", exercises: "Ushtrime", rounds: "raunde", sets: "seri",
+    intensity: { strength: "Forcë", circuit: "Qarkore", hiit: "Intensitet i lartë", cardio: "Kardio", mobility: "Rikuperim", fortime: "Me kohë", max: "Test MAX" },
+    eq: { mat: "Dyshek", db: "Pesha", bar: "Shufër", shoes: "Atlete", water: "Ujë" },
+    rest: "Pushim", next: "Tjetër", done: "Gati", skip: "Kapërce", round: "Raund", set: "Seri", of: "nga", go: "Fillo", pause: "Pauzë",
+    finishTitle: "Bravo!", finishSub: "Stërvitja mbaroi. Jam krenare për ty.", save: "Ruaje si të kryer", close: "Mbyll", hold: "Mbaje sa të mundesh",
+    custom: { title: "Krijo stërvitjen tënde", sub: "Çfarë dëshiron të bësh sot?", where: "Vendi", home: "Në shtëpi", gym: "Palestër, me pesha", type: "Lloji i stërvitjes", strength: "Forcë", hiit: "HIIT", recovery: "Rikuperim", time: "Koha", target: "Fokusi", legs: "Këmbë dhe gluteus", upper: "Pjesa e sipërme", core: "Bark", full: "Gjithë trupi", create: "Krijo stërvitjen", name: "Stërvitja ime" } },
 };
 
 const exName = (k: string, lang: Lang) => ALL_EXERCISES[k]?.[lang].title || k;

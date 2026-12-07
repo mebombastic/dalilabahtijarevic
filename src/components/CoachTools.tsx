@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { COACH, HABITS } from "@/data/coachText";
 
-type Lang = "en" | "de" | "sr";
+type Lang = "en" | "de" | "sr" | "sq";
 // The coach tables are not in the generated Supabase types.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const db = supabase as unknown as { from: (t: string) => any };
@@ -51,6 +51,9 @@ const UI = {
   sr: { start: "Počni check-in", startSub: "Traje 2 minuta", stepsN: "5 koraka", step: "Korak", of: "od", next: "Dalje", back: "Nazad", skip: "Preskoči", steps: ["Tvoji brojevi", "Kako se osećaš?", "Slika napretka", "Tvoja nedelja", "Proveri i pošalji"],
     stepSub: ["Izmeri se ujutru, pre doručka.", "Dodirni lice koje najbolje opisuje ovu nedelju.", "Isto mesto, isto svetlo, svake nedelje. Vidite je samo ti i Dalila.", "Napiši kako je prošlo i pitaj me šta god želiš.", "Sve u redu? Pošalji Dalili."],
     quick: ["Odlična nedelja 💪", "Teška nedelja", "Često jela napolju", "Malo sna", "Propustila treninge", "Osećam se jače"], sent: "Poslato", thisWeek: "Ove nedelje", due: "Na redu ove nedelje", photoTap: "Dodirni da dodaš sliku", photoTake: "Kamera ili galerija", typing: "Dalila čita tvoj check-in…", you: "Ti", empty: "Još ništa nije popunjeno", kg: "kg", cm: "cm" },
+  sq: { start: "Fillo check-in", startSub: "Zgjat 2 minuta", stepsN: "5 hapa", step: "Hapi", of: "nga", next: "Tjetër", back: "Mbrapa", skip: "Kapërce", steps: ["Numrat e tu", "Si ndihesh?", "Foto e progresit", "Java jote", "Kontrollo dhe dërgo"],
+    stepSub: ["Matu në mëngjes, para mëngjesit.", "Prek fytyrën që e përshkruan më mirë këtë javë.", "I njëjti vend, e njëjta dritë, çdo javë. E shihni vetëm ti dhe Dalila.", "Shkruaj si shkoi dhe më pyet çfarë të duash.", "Gjithçka në rregull? Dërgoja Dalilës."],
+    quick: ["Javë e shkëlqyer 💪", "Javë e vështirë", "Shpesh hëngra jashtë", "Pak gjumë", "Humba stërvitje", "Ndihem më e fortë"], sent: "U dërgua", thisWeek: "Këtë javë", due: "Në radhë këtë javë", photoTap: "Prek për të shtuar foto", photoTake: "Kamera ose galeria", typing: "Dalila po lexon check-in-in tënd…", you: "Ti", empty: "Ende asgjë e plotësuar", kg: "kg", cm: "cm" },
 };
 const FACES = ["😫", "😕", "😐", "🙂", "🤩"];
 const HUNGER = ["😌", "🙂", "😐", "😋", "🤤"];
@@ -295,8 +298,9 @@ const HABIT_NAME = {
   en: { water: "Water", steps: "Steps", sleep: "Sleep", shake: "Herbalife shake", veg: "Veggie meals", move: "Training / walk" },
   de: { water: "Wasser", steps: "Schritte", sleep: "Schlaf", shake: "Herbalife-Shake", veg: "Mahlzeiten mit Gemüse", move: "Training / Spaziergang" },
   sr: { water: "Voda", steps: "Koraci", sleep: "San", shake: "Herbalife šejk", veg: "Obroci sa povrćem", move: "Trening / šetnja" },
+  sq: { water: "Ujë", steps: "Hapa", sleep: "Gjumi", shake: "Shejk Herbalife", veg: "Vakte me perime", move: "Stërvitje / shëtitje" },
 };
-const HABIT_SUB = { en: "Write in your real numbers for today. A habit counts when you reach the goal.", de: "Trag deine echten Zahlen von heute ein. Eine Gewohnheit zählt, wenn du das Ziel erreichst.", sr: "Upiši svoje prave brojeve za danas. Navika se računa kad stigneš do cilja." };
+const HABIT_SUB = { en: "Write in your real numbers for today. A habit counts when you reach the goal.", de: "Trag deine echten Zahlen von heute ein. Eine Gewohnheit zählt, wenn du das Ziel erreichst.", sr: "Upiši svoje prave brojeve za danas. Navika se računa kad stigneš do cilja.", sq: "Shëno numrat e tu të vërtetë për sot. Zakoni llogaritet kur arrin qëllimin." };
 const fmtN = (n: number, lang: Lang) => n.toLocaleString(lang === "en" ? "en" : "de", { maximumFractionDigits: 2 });
 
 const HABIT_ICON = { water: Droplets, steps: Footprints, sleep: Moon, shake: CupSoda, veg: Salad, move: Dumbbell };
@@ -345,7 +349,7 @@ export const Habits = ({ lang, userId, weight, minutes }: { lang: Lang; userId: 
   };
   const monday = new Date(mondayOf() + "T12:00:00");
   const weekDays = Array.from({ length: 7 }, (_, i) => { const d = new Date(monday); d.setDate(d.getDate() + i); return iso(d); });
-  const dayNames = { en: ["M", "T", "W", "T", "F", "S", "S"], de: ["M", "D", "M", "D", "F", "S", "S"], sr: ["P", "U", "S", "Č", "P", "S", "N"] }[lang];
+  const dayNames = { en: ["M", "T", "W", "T", "F", "S", "S"], de: ["M", "D", "M", "D", "F", "S", "S"], sr: ["P", "U", "S", "Č", "P", "S", "N"], sq: ["H", "M", "M", "E", "P", "Sh", "D"] }[lang];
   const streak = habitStreak(rows);
   return (
     <section className="rounded-[1.8rem] border border-border bg-card p-5 space-y-4">

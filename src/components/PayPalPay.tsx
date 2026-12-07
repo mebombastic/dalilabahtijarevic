@@ -4,11 +4,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { PAYPAL, PRICES } from "@/data/payments";
 import { PLAN_NAMES, type PlanId } from "@/hooks/use-auth";
 
-type Lang = "en" | "de" | "sr";
+type Lang = "en" | "de" | "sr" | "sq";
 const T = {
   en: { title: "Pay by card or PayPal", per: "per month", test: "Test mode: no real money is charged.", ok: "Payment received! I'll activate your membership shortly.", err: "The payment didn't go through. Please try again or message me on Instagram.", loading: "Loading payment…" },
   de: { title: "Mit Karte oder PayPal bezahlen", per: "pro Monat", test: "Testmodus: es wird kein echtes Geld abgebucht.", ok: "Zahlung erhalten! Ich schalte deine Mitgliedschaft in Kürze frei.", err: "Die Zahlung hat nicht geklappt. Versuche es noch einmal oder schreib mir auf Instagram.", loading: "Zahlung wird geladen…" },
   sr: { title: "Plati karticom ili PayPal-om", per: "mesečno", test: "Test način: ne naplaćuje se pravi novac.", ok: "Plaćanje je primljeno! Uskoro ću aktivirati tvoje članstvo.", err: "Plaćanje nije uspelo. Pokušaj ponovo ili mi piši na Instagramu.", loading: "Učitavam plaćanje…" },
+  sq: { title: "Paguaj me kartë ose PayPal", per: "në muaj", test: "Mënyrë testimi: nuk tërhiqen para të vërteta.", ok: "Pagesa u mor! Së shpejti do ta aktivizoj anëtarësimin tënd.", err: "Pagesa nuk u krye. Provo përsëri ose më shkruaj në Instagram.", loading: "Po ngarkoj pagesën…" },
 };
 
 // Minimal types for the PayPal JS SDK

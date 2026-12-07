@@ -69,5 +69,29 @@ const sr: T = {
     habits7: "Navike, poslednjih 7 dana", noCheckins: "Još nema check-in.", energy: "Energija", sleep: "San", hunger: "Glad", question: "Pitanje",
   },
 };
-export const COACH = { en, de, sr };
+
+const sq: T = {
+  ci: {
+    label: "Check-in javor", sub: "Një herë në javë: numrat e tu, një foto dhe si ndihesh. E lexoj çdo check-in dhe të përgjigjem këtu.",
+    weight: "Pesha (kg)", waist: "Beli (cm)", energy: "Energjia", sleep: "Gjumi", hunger: "Uria", scaleLow: "keq", scaleHigh: "shkëlqyeshëm",
+    hungerLow: "asnjëherë e uritur", hungerHigh: "gjithmonë e uritur",
+    photo: "Foto e progresit (jo e detyrueshme)", photoBtn: "Shto foto", photoChange: "Ndrysho foton", photoNote: "E shihni vetëm ti dhe Dalila.",
+    note: "Si shkoi java jote?", notePh: "Stërvitjet, ushqimi, çfarë ishte e lehtë apo e vështirë…",
+    question: "Pyetje për Dalilën (jo e detyrueshme)", questionPh: "Çfarëdo që dëshiron të më pyesësh",
+    send: "Dërgo check-in", sending: "Po dërgoj…", sentTitle: "Check-in për këtë javë u dërgua", waiting: "Dalila do të të përgjigjet së shpejti.",
+    reply: "Përgjigjja e Dalilës", history: "Check-in të mëparshme", week: "Java nga", none: "Ende nuk ka check-in.",
+    error: "Dërgimi dështoi. Kontrollo internetin dhe provo përsëri.", setup: "Check-in është pothuajse gati. Dalila po përfundon rregullimin.",
+    photoErr: "Fotoja nuk mund të dërgohej. Mund ta dërgosh check-in edhe pa të.",
+  },
+  hb: {
+    label: "Zakonet e mia", sub: "Shëno çfarë bëre sot. Gjërat e vogla çdo ditë sjellin ndryshim të madh.",
+    items: { water: "2 L ujë", steps: "8.000 hapa", sleep: "7+ orë gjumë", shake: "Shejk Herbalife", veg: "Perime me 2 vakte", move: "Stërvitje ose shëtitje" },
+    today: "Sot", week: "Këtë javë", streak: "ditë radhazi", streakHint: "Dita llogaritet kur shënon të paktën 4.", score: "kryer",
+  },
+  ad: {
+    checkins: "Check-in", unanswered: "pret përgjigjen tënde", replyPh: "Shkruaj përgjigjen…", sendReply: "Dërgo përgjigjen", answered: "U përgjigj",
+    habits7: "Zakonet, 7 ditët e fundit", noCheckins: "Ende nuk ka check-in.", energy: "Energjia", sleep: "Gjumi", hunger: "Uria", question: "Pyetje",
+  },
+};
+export const COACH = { en, de, sr, sq };
 export const HABITS = ["water", "steps", "sleep", "shake", "veg", "move"] as const;

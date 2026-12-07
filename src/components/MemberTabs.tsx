@@ -6,7 +6,7 @@ import { planPosition, training, type Answers, type Done } from "@/lib/plan";
 import { ALL_EXERCISES } from "@/data/exercisesExtra";
 import { MovingFigure } from "@/components/WorkoutScreens";
 
-type Lang = "en" | "de" | "sr";
+type Lang = "en" | "de" | "sr" | "sq";
 export type Entry = { d: string; w?: string; wa?: string; sq?: string; pu?: string; su?: string; pl?: string };
 
 const TX = {
@@ -40,6 +40,16 @@ const TX = {
     history: "Svi unosi", date: "Datum", waist: "Struk", none: "Još nema unosa.",
     fc: { title: "Prognoza", sub: "Izračunato iz tvojih merenja i tvog plana.", goal: "Ciljna težina", setGoal: "Postavi ciljnu težinu", setGoalSub: "Izaberi težinu do koje želiš da stigneš. Možeš je promeniti kad god hoćeš.", left: "još", reach: "Stižeš do cilja oko", weeks: "nedelja", pace: "Tvoj tempo", perWeek: "kg / nedeljno", planned: "Planirani tempo", noTrend: "Upiši težinu bar dva puta, u razmaku od nedelju dana, da vidiš svoj pravi tempo. Do tada se koristi planirani tempo.", wrongWay: "Tvoja težina se trenutno udaljava od cilja. Drži se plana ove nedelje i okrenuće se.", reached: "Stigla si do cilja! 🎉 Dogovori sa Dalilom sledeći cilj.", tip: "Svaki završen trening i upisana navika približava ovaj datum.", edit: "Promeni", save: "Sačuvaj cilj", from: "Početak" },
     fields: { d: "Datum", w: "Težina (kg)", wa: "Struk (cm)", sq: "Čučnjevi", pu: "Sklekovi", su: "Trbušnjaci", pl: "Plank (s)" } },
+  sq: { title: "Progresi", sub: "Gjithçka për progresin tënd në një vend.", weight: "Pesha", start: "Fillimi", change: "Ndryshimi", add: "Shëno", addTitle: "Shëno numrat e tu", addSub: "Plotëso vetëm atë që mate sot.", save: "Ruaj", saved: "U ruajt",
+    journal: "Ditari i stërvitjes", thisWeek: "Këtë javë", min: "min", workouts: "stërvitje", days: ["H", "M", "M", "E", "P", "Sh", "D"],
+    muscles: "Rikuperimi i muskujve", musclesSub: "Bazuar në stërvitjet që ke përfunduar në 3 ditët e fundit.", fresh: "Grupe muskujsh të pushuar", ready: "Gati", recovering: "Po rikuperohet",
+    groups: { legs: "Këmbët", glutes: "Gluteus", core: "Bark", chest: "Gjoksi", back: "Shpina", shoulders: "Shpatullat", arms: "Krahët" },
+    score: "Testi i forcës", scoreSub: "5 min · testo forcën në 4 ushtrime", scoreNone: "Ende nuk ka test. Bëj testin MAX dhe shëno rezultatet.", addResult: "Shëno rezultatet",
+    tests: { pu: "Pompa", sq: "Skuota", su: "Barku", pl: "Plank (s)" },
+    pers: "Personalizimi", persLevel: "Niveli i planit tënd", persText: "Përfundo stërvitjet dhe dërgo check-in që plani të të përshtatet edhe më mirë.",
+    history: "Të gjitha shënimet", date: "Data", waist: "Beli", none: "Ende nuk ka shënime.",
+    fc: { title: "Parashikimi", sub: "Llogaritur nga matjet dhe plani yt.", goal: "Pesha e synuar", setGoal: "Vendos peshën e synuar", setGoalSub: "Zgjidh peshën që dëshiron të arrish. Mund ta ndryshosh kur të duash.", left: "edhe", reach: "Arrin qëllimin rreth", weeks: "javë", pace: "Ritmi yt", perWeek: "kg / javë", planned: "Ritmi i planifikuar", noTrend: "Shëno peshën të paktën dy herë, me një javë diferencë, për të parë ritmin tënd të vërtetë. Deri atëherë përdoret ritmi i planifikuar.", wrongWay: "Pesha jote po largohet nga qëllimi për momentin. Mbaju planit këtë javë dhe do të kthehet.", reached: "E arrite qëllimin! 🎉 Bisedo me Dalilën për qëllimin e radhës.", tip: "Çdo stërvitje e përfunduar dhe zakon i shënuar e afron këtë datë.", edit: "Ndrysho", save: "Ruaj qëllimin", from: "Fillimi" },
+    fields: { d: "Data", w: "Pesha (kg)", wa: "Beli (cm)", sq: "Skuota", pu: "Pompa", su: "Barku", pl: "Plank (s)" } },
 };
 
 const PX = {
@@ -49,6 +59,8 @@ const PX = {
     months: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"], wd: ["M", "D", "M", "D", "F", "S", "S"] },
   sr: { member: "Članica od", streak: "Nedelja zaredom", minutes: "Minuta treninga", completed: "Urađenih treninga", membership: "Članstvo", active: "Aktivno", until: "Važi do", renew: "Produži", plan: "Moj plan treninga", planDetails: "Detalji plana", answers: "Promeni odgovore", coach: "Tvoj trener", coachText: "Pitanja o treningu ili ishrani? Piši mi na Instagramu.", write: "Piši Dalili", logout: "Odjava", legend: ["Urađeno", "Dan treninga"],
     months: ["Januar", "Februar", "Mart", "April", "Maj", "Jun", "Jul", "Avgust", "Septembar", "Oktobar", "Novembar", "Decembar"], wd: ["P", "U", "S", "Č", "P", "S", "N"] },
+  sq: { member: "Anëtare që nga", streak: "Javë radhazi", minutes: "Minuta stërvitje", completed: "Stërvitje të kryera", membership: "Anëtarësimi", active: "Aktiv", until: "Vlen deri më", renew: "Zgjat", plan: "Plani im i stërvitjes", planDetails: "Detajet e planit", answers: "Ndrysho përgjigjet", coach: "Trajnerja jote", coachText: "Pyetje për stërvitjen apo ushqimin? Më shkruaj në Instagram.", write: "Shkruaji Dalilës", logout: "Dil", legend: ["Kryer", "Ditë stërvitjeje"],
+    months: ["Janar", "Shkurt", "Mars", "Prill", "Maj", "Qershor", "Korrik", "Gusht", "Shtator", "Tetor", "Nëntor", "Dhjetor"], wd: ["H", "M", "M", "E", "P", "Sh", "D"] },
 };
 
 const MUSCLES: Record<string, (keyof typeof TX.en.groups)[]> = {

@@ -177,7 +177,7 @@ const Admin = () => {
                                 <option value="VIP-1-1">VIP 1:1</option>
                               </select></div>
                             <div><div className="text-[9px] tracking-luxe uppercase text-gold">{a.lastLogin}</div><div className="mt-3">{fmt(mb.last_sign_in_at) || a.never}</div></div>
-                            {mb.app_meta.paid_until && <div className="col-span-2"><div className="text-[9px] tracking-luxe uppercase text-gold">{{ en: "Paid until", de: "Bezahlt bis", sr: "Plaćeno do" }[lang]}</div><div className="mt-1">{String(mb.app_meta.paid_until)}</div></div>}
+                            {mb.app_meta.paid_until && <div className="col-span-2"><div className="text-[9px] tracking-luxe uppercase text-gold">{{ en: "Paid until", de: "Bezahlt bis", sr: "Plaćeno do", sq: "Paguar deri më" }[lang]}</div><div className="mt-1">{String(mb.app_meta.paid_until)}</div></div>}
                             {mb.user_meta.payment_reported && <div className="col-span-2"><div className="text-[9px] tracking-luxe uppercase text-gold">{a.paidOn}</div><div className="mt-1">{fmt(mb.user_meta.payment_reported)}</div></div>}
                             {mb.user_meta.payment && <div className="col-span-2"><div className="text-[9px] tracking-luxe uppercase text-gold">PayPal</div><div className="mt-1">{mb.user_meta.payment.amount} {mb.user_meta.payment.currency} · {mb.user_meta.payment.status}{mb.user_meta.payment.test ? " · TEST" : ""}<br /><span className="text-xs text-muted-foreground break-all">{mb.user_meta.payment.id}{mb.user_meta.payment.payer ? ` · ${mb.user_meta.payment.payer}` : ""}</span></div></div>}
                             {mb.app_meta.membership === "active" && mb.app_meta.activated_at && <div className="col-span-2"><div className="text-[9px] tracking-luxe uppercase text-gold">{a.start}</div><div className="mt-1">{fmt(mb.app_meta.activated_at)}</div></div>}
@@ -207,14 +207,14 @@ const Admin = () => {
                           )}
                         </div>
                         <div>
-                          <div className="font-body text-[9px] tracking-luxe uppercase text-gold mb-2">{{ en: "Workouts", de: "Trainings", sr: "Treninzi" }[lang]}</div>
+                          <div className="font-body text-[9px] tracking-luxe uppercase text-gold mb-2">{{ en: "Workouts", de: "Trainings", sr: "Treninzi", sq: "Stërvitjet" }[lang]}</div>
                           {(() => {
                             const dn = (mb.user_meta.done || []).slice().sort((a, b) => b.d.localeCompare(a.d));
                             const pf = mb.user_meta.profile;
                             const wk = dn.filter((x) => Date.now() - new Date(x.d + "T12:00:00").getTime() < 7 * 864e5).length;
                             return (
                               <div className="font-body text-sm space-y-1">
-                                <p>{{ en: "Done in total", de: "Insgesamt erledigt", sr: "Ukupno urađeno" }[lang]}: <b className="font-medium">{dn.length}</b> · {{ en: "last 7 days", de: "letzte 7 Tage", sr: "poslednjih 7 dana" }[lang]}: <b className="font-medium">{wk}</b>{dn[0] ? <> · {{ en: "last", de: "zuletzt", sr: "poslednji" }[lang]}: {dn[0].d}{dn[0].r ? ` (${dn[0].r})` : ""}</> : null}</p>
+                                <p>{{ en: "Done in total", de: "Insgesamt erledigt", sr: "Ukupno urađeno", sq: "Gjithsej të kryera" }[lang]}: <b className="font-medium">{dn.length}</b> · {{ en: "last 7 days", de: "letzte 7 Tage", sr: "poslednjih 7 dana", sq: "7 ditët e fundit" }[lang]}: <b className="font-medium">{wk}</b>{dn[0] ? <> · {{ en: "last", de: "zuletzt", sr: "poslednji", sq: "e fundit" }[lang]}: {dn[0].d}{dn[0].r ? ` (${dn[0].r})` : ""}</> : null}</p>
                                 {pf && <p className="text-muted-foreground text-xs">{pf.height} cm · {pf.weight} kg{pf.target ? ` → ${pf.target} kg` : ""}{pf.goals?.length ? ` · ${pf.goals.join(", ")}` : ""}</p>}
                               </div>
                             );

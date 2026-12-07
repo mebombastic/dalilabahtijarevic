@@ -8,8 +8,8 @@ import { ALL_EXERCISES } from "@/data/exercisesExtra";
 import { foodName } from "@/data/foods";
 import { doneKey, meals as buildMeals, nutrition, planPosition, portionTotals, training, type Answers, type Done, type Nutrition, type Session } from "@/lib/plan";
 
-type Lang = "en" | "de" | "sr";
-const DAY = { en: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], de: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], sr: ["Pon", "Uto", "Sre", "Čet", "Pet", "Sub", "Ned"] };
+type Lang = "en" | "de" | "sr" | "sq";
+const DAY = { en: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], de: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], sr: ["Pon", "Uto", "Sre", "Čet", "Pet", "Sub", "Ned"], sq: ["Hën", "Mar", "Mër", "Enj", "Pre", "Sht", "Die"] };
 
 export const NutritionTiles = ({ n, lang, dark = false }: { n: Nutrition; lang: Lang; dark?: boolean }) => {
   const r = QUIZ[lang].result;

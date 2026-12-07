@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Cookie, X } from "lucide-react";
 
-type Lang = "en" | "de" | "sr";
+type Lang = "en" | "de" | "sr" | "sq";
 
 const copy: Record<Lang, { title: string; body: string; accept: string; decline: string }> = {
   en: {
@@ -22,6 +22,12 @@ const copy: Record<Lang, { title: string; body: string; accept: string; decline:
     body: "Koristimo kolačiće da poboljšamo vaše iskustvo i analiziramo saobraćaj na sajtu. Možete prihvatiti ili odbiti neobavezne kolačiće.",
     accept: "Prihvati sve",
     decline: "Odbij",
+  },
+  sq: {
+    title: "Përdorim cookies",
+    body: "Përdorim cookies për të përmirësuar përvojën tuaj dhe për të analizuar trafikun në faqe. Mund t'i pranoni ose refuzoni cookies jo të domosdoshme.",
+    accept: "Prano të gjitha",
+    decline: "Refuzo",
   },
 };
 

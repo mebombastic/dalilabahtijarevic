@@ -22,9 +22,12 @@ const G = {
   sr: { custom: "Napravi svoj trening", score: "MAX sklekovi", scoreSq: "MAX čučnjevi", scoreNone: "Uradi MAX test da vidiš svoj napredak", goal: "Moj cilj", level: "Nivo", location: "Lokacija", duration: "Trajanje", home: "Kod kuće", gym: "Teretana", flex: "Fleksibilan raspored", flexText: "Treniraš {d} puta nedeljno. Propustila si dan? Samo nastavi sa sledećim treningom, plan ide uz tebe.", see: "Pogledaj današnji trening", later: "Promeni odgovore",
     levels: ["Početnica", "Povratak", "Redovno", "Napredno"],
     goals: { lose: ["Smanji masne naslage", "Vitkije i lakše telo, sa planom koji topi masnoću i čuva mišiće."], muscle: ["Izgradi snagu", "Jači mišići i više snage, korak po korak svake nedelje."], tone: ["Zategni i oblikuj", "Čvršće noge, gluteus i ruke, sa planom za oblik."], fit: ["Bolja kondicija", "Više izdržljivosti i energije za svaki dan."], eat: ["Zdravija ishrana", "Bolje navike u ishrani uz trening koji ih prati."], energy: ["Više energije", "Manje stresa i više energije kroz pokret koji voliš."] } },
+  sq: { custom: "Krijo stërvitjen tënde", score: "MAX pompa", scoreSq: "MAX skuota", scoreNone: "Bëj testin MAX për të parë progresin tënd", goal: "Qëllimi im", level: "Niveli", location: "Vendi", duration: "Kohëzgjatja", home: "Në shtëpi", gym: "Palestër", flex: "Orar fleksibël", flexText: "Stërvitesh {d} herë në javë. E humbe një ditë? Thjesht vazhdo me stërvitjen tjetër, plani shkon me ty.", see: "Shiko stërvitjen e sotme", later: "Ndrysho përgjigjet",
+    levels: ["Fillestare", "Rikthim", "Rregullisht", "E avancuar"],
+    goals: { lose: ["Ul yndyrën e tepërt", "Trup më i hollë dhe më i lehtë, me plan që shkrin yndyrën dhe ruan muskujt."], muscle: ["Ndërto forcë", "Muskuj më të fortë dhe më shumë forcë, hap pas hapi çdo javë."], tone: ["Shtrëngo dhe formëso", "Këmbë, gluteus dhe krahë më të forta, me plan për formën."], fit: ["Kondicion më i mirë", "Më shumë qëndrueshmëri dhe energji për çdo ditë."], eat: ["Ushqim më i shëndetshëm", "Zakone më të mira ushqimore me stërvitje që i shoqëron."], energy: ["Më shumë energji", "Më pak stres dhe më shumë energji përmes lëvizjes që do."] } },
 };
 
-type Lang = "en" | "de" | "sr";
+type Lang = "en" | "de" | "sr" | "sq";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const db = supabase as any;
 
@@ -41,6 +44,10 @@ const T = {
     quick: [["Smart Plate", "Upiši hranu"], ["Moji odgovori", "Promeni plan"]], tasks: "Današnji zadaci",
     t: { coach: ["Pitanje za Dalilu", "Pitaj me bilo šta"], food: ["Ishrana", "Upiši hranu"], habits: ["Navike", "urađeno danas"], checkin: ["Check-in", "Poslat ove nedelje", "Još nije poslat"], progress: ["Napredak", "Poslednja težina", "Upiši svoje brojeve"] },
     nav: ["Početna", "Trening", "Ishrana", "Napredak", "Check-in"], logout: "Odjava", vip: "VIP" },
+  sq: { days: ["H", "M", "M", "E", "P", "Sh", "D"], today: "Sot", ready: "E gatshme, {n}?", readyNo: "E gatshme?", sub: "Hajde ta bëjmë stërvitjen e sotme!", rest: "Sot është ditë pushimi. Shëtit pak dhe zgjatu.", easy: "Sot ditë e lehtë, lëviz pak.", special: "Posaçërisht për ty", rounds: "raunde", doneToday: "Kryer sot", workouts: "stërvitje",
+    quick: [["Smart Plate", "Shëno ushqimin"], ["Përgjigjet e mia", "Ndrysho planin"]], tasks: "Detyrat e sotme",
+    t: { coach: ["Pyetje për Dalilën", "Më pyet çfarëdo"], food: ["Ushqimi", "Shëno ushqimin"], habits: ["Zakonet", "kryer sot"], checkin: ["Check-in", "Dërguar këtë javë", "Ende i padërguar"], progress: ["Progresi", "Pesha e fundit", "Shëno numrat e tu"] },
+    nav: ["Kreu", "Stërvitja", "Ushqimi", "Progresi", "Check-in"], logout: "Dil", vip: "VIP" },
 };
 
 

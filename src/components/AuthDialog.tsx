@@ -10,7 +10,7 @@ import { Mail, Lock, Eye, EyeOff, X, Globe, User, Check, ArrowRight, Loader2 } f
 import heroImg from "@/assets/hero-coach-light.jpg";
 import heroImgDark from "@/assets/hero-coach-dark.jpg";
 
-type Lang = "en" | "de" | "sr";
+type Lang = "en" | "de" | "sr" | "sq";
 type Mode = "register" | "login";
 
 const t = {
@@ -128,9 +128,47 @@ const t = {
     terms: "Nastavkom prihvataš naše Uslove i Privatnost.",
     or: "ili",
   },
+  sq: {
+    planLabel: "Plani yt",
+    strongDesc: "4 stërvitje në javë",
+    vipDesc: "1:1 me Dalilën",
+    checkEmail: "Pothuajse gati! Kontrollo emailin dhe kliko lidhjen për të konfirmuar llogarinë, pastaj hyr.",
+    resetSent: "Të dërguam një email me lidhje për fjalëkalim të ri.",
+    resetNeedEmail: "Fillimisht shkruaj emailin tënd më lart.",
+    errLogin: "Email ose fjalëkalim i gabuar.",
+    errShort: "Fjalëkalimi duhet të ketë të paktën 6 karaktere.",
+    errExists: "Ekziston tashmë një llogari me këtë email, hyr.",
+    errConfirm: "Fillimisht konfirmo emailin, kontrollo inbox-in.",
+    errGeneric: "Diçka nuk shkoi mirë. Provo përsëri.",
+    errMail: "Për momentin nuk mund të dërgojmë emailin e konfirmimit. Provo përsëri pas një ore ose shkruaji Dalilës në Instagram.",
+    welcome: "Mirë se erdhe",
+    tagline: "Transformimi yt fillon këtu",
+    subline: "Një vendim. Një disiplinë. Një ti.",
+    email: "Email",
+    emailPh: "ti@shembull.com",
+    password: "Fjalëkalimi",
+    firstName: "Emri yt",
+    firstNamePh: "Si të të thërrasim?",
+    joinAs: "Bashkohem si",
+    client: "Kliente",
+    clientDesc: "Stërvitu me Dalilën",
+    coach: "Trajnere",
+    coachDesc: "Udhëheq komunitetin",
+    create: "Fillo rrugëtimin",
+    signIn: "Vazhdo",
+    signInTitle: "Mirë se u ktheve",
+    signInSub: "Vazhdo pikërisht aty ku e le.",
+    hasAccount: "Ke tashmë llogari?",
+    noAccount: "Hera e parë këtu?",
+    signInLink: "Hyr",
+    signUpLink: "Krijo llogari",
+    forgot: "Ke harruar fjalëkalimin?",
+    terms: "Duke vazhduar, pranon Kushtet dhe Privatësinë tonë.",
+    or: "ose",
+  },
 };
 
-const langLabel: Record<Lang, string> = { en: "EN", de: "DE", sr: "SR" };
+const langLabel: Record<Lang, string> = { en: "EN", de: "DE", sr: "SR", sq: "SQ" };
 
 interface AuthDialogProps {
   open: boolean;

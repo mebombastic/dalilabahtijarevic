@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { supabase } from "@/integrations/supabase/client";
 import { clearLocal } from "@/lib/plan";
 
-type Lang = "en" | "de" | "sr";
+type Lang = "en" | "de" | "sr" | "sq";
 const T = {
   en: { open: "Delete my account", title: "Delete your account?", text: "This permanently deletes your account, your plan, your progress and your food log. It can't be undone. Your membership ends too.",
     type: "Type DELETE to confirm", word: "DELETE", cancel: "Cancel", confirm: "Delete forever", done: "Your account has been deleted.",
@@ -18,6 +18,9 @@ const T = {
   sr: { open: "Obriši moj nalog", title: "Obrisati nalog?", text: "Ovo trajno briše tvoj nalog, plan, napredak i dnevnik ishrane. Ne može se vratiti. Članstvo se takođe završava.",
     type: "Upiši OBRIŠI da potvrdiš", word: "OBRIŠI", cancel: "Otkaži", confirm: "Obriši zauvek", done: "Tvoj nalog je obrisan.",
     error: "Nešto nije u redu. Pokušaj ponovo ili piši Dalili na Instagramu.", setup: "Brisanje naloga još nije uključeno. Piši Dalili na Instagramu i ona će ga obrisati.", admin: "Admin nalog ne može da se obriše ovde." },
+  sq: { open: "Fshi llogarinë time", title: "Ta fshij llogarinë?", text: "Kjo fshin përgjithmonë llogarinë, planin, progresin dhe ditarin e ushqimit. Nuk mund të rikthehet. Anëtarësimi gjithashtu përfundon.",
+    type: "Shkruaj FSHIJ për të konfirmuar", word: "FSHIJ", cancel: "Anulo", confirm: "Fshi përgjithmonë", done: "Llogaria jote u fshi.",
+    error: "Diçka nuk shkoi mirë. Provo përsëri ose shkruaji Dalilës në Instagram.", setup: "Fshirja e llogarisë ende nuk është aktivizuar. Shkruaji Dalilës në Instagram dhe ajo do ta fshijë.", admin: "Llogaria e adminit nuk mund të fshihet këtu." },
 };
 
 export const DeleteAccount = ({ lang }: { lang: Lang }) => {

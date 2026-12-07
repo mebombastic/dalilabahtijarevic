@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
-export type Lang = "en" | "de" | "sr";
-export const LANGS: Lang[] = ["en", "de", "sr"];
-export const LANG_LABEL: Record<Lang, string> = { en: "EN", de: "DE", sr: "SR" };
+export type Lang = "en" | "de" | "sr" | "sq";
+export const LANGS: Lang[] = ["en", "de", "sr", "sq"];
+export const LANG_LABEL: Record<Lang, string> = { en: "EN", de: "DE", sr: "SR", sq: "SQ" };
 /** A piece of text in every language. */
 export type L = Record<Lang, string>;
 
@@ -320,7 +320,111 @@ const sr: Dict = {
   },
 };
 
-const DICTS: Record<Lang, Dict> = { en, de, sr };
+const sq: Dict = {
+  nav: { coach: "Trajnere", why: "Pse unë", products: "Produktet", ritual: "Rituali", dailyRitual: "Rituali ditor", home: "Kreu", signIn: "Hyr", createAccount: "Krijo llogari", textMe: "Më shkruaj", openMenu: "Hap menunë", closeMenu: "Mbyll menunë", theme: "Ndrysho temën", language: "Gjuha" },
+  hero: {
+    chip1: "Shejqe · fibra · çaj · lëkurë",
+    chip2: "Mëngjes plot proteina",
+    yourCoach: "Trajnerja jote",
+    h1a: "Dëshmoji", h1b: "vetes", h1c: "që mundesh.",
+    text: "Për gratë që duan të dobësohen, të shtrëngohen dhe të rikthejnë energjinë. Stërvitje të shkurtra, ushqim i thjeshtë dhe një trajnere pranë teje.",
+    start: "Fillo transformimin tënd", free: "Plan personal falas · pa detyrim",
+    explore: "Shiko produktet",
+    certified: "Trajnere e certifikuar · Rezultate të vërteta",
+  },
+  how: {
+    label: "Si funksionon", h2a: "Tre hapa", h2b: "drejt rutinës sate të re.",
+    steps: [
+      { t: "Krijo llogari", d: "Zgjat një minutë. Emri, emaili dhe fjalëkalimi, asgjë më shumë." },
+      { t: "Më trego diçka për veten", d: "Përgjigjesh disa pyetjeve për gjatësinë, peshën dhe qëllimin dhe sheh menjëherë sa kalori dhe proteina të duhen." },
+      { t: "Zgjidh planin dhe nis me mua", d: "Zgjidh Strong & Toned ose VIP 1:1 dhe merr gjithë planin: stërvitje për 4 javë, vakte, rutinën Herbalife dhe mbështetjen time." },
+    ],
+    free: "Paguan vetëm kur zgjedh planin.",
+  },
+  quote: { a: "Trup i fortë.", b: "Mendje e fortë.", c: "Jetë më e mirë." },
+  coach: {
+    label: "Njihu me trajneren tënde", h2a: "Përshëndetje, unë jam", h2b: "Dalila.",
+    p1: "E di sa e vështirë është të jesh e qëndrueshme kur jeta është e ngarkuar. Prandaj qasja ime është e thjeshtë: mëngjes i mirë, më shumë lëngje dhe zakone të vogla të përditshme që sjellin ndryshim të vërtetë.",
+    p2: "Pa ekstreme, pa dieta drastike, vetëm rutina që mund t'i mbash vërtet, dhe dikush pranë teje në çdo hap.",
+    bullets: ["Plan i përshtatur me ditën tënde", "Ushqim që ndiqet lehtë", "Mbështetje e vërtetë kur të duhet"],
+    start: "Fillo me mua", badge: "Trajnere e certifikuar FitLife",
+  },
+  method: {
+    label: "Metoda", h2a: "Stërvitje. Ushqim.", h2b: "Thjesht.",
+    p: "Pa hamendje, pa ekstreme. Plan i qartë për si lëviz, çfarë ha dhe si paraqitesh, i përshtatur me jetën tënde, që rezultatet të mbeten vërtet.",
+    chips: ["Stërvitja", "Ushqimi", "Qëndrimi mendor"], imgAlt: "Shejqe Herbalife, çaj, pije me fibra dhe shejker",
+  },
+  why: {
+    label: "Pse unë", h2a: "Gjithçka që të duhet", h2b: "për sukses",
+    features: [
+      { title: "Rezultate të provuara", desc: "Ndryshime të vërteta të klientëve të vërtetë që këmbëngulën dhe e bënë punën." },
+      { title: "Mbështetje personale", desc: "Udhëheqje e certifikuar që përshtatet me trupin, ritmin dhe jetën tënde." },
+      { title: "Udhëheqje profesionale", desc: "Gjithçka që të duhet për sukses, strukturë, ushqim, qëndrim mendor." },
+    ],
+  },
+  products: {
+    label: "Menyja e produkteve", h2a: "Gjithçka", h2b: "që të duhet.",
+    p: "Shejqe, fibra, çaj, kujdes lëkure dhe shumë më tepër. Më shkruaj në Instagram për çmime, këshilla dhe planin tënd personal.",
+    seeAll: "Të gjitha produktet", all: "Gjithçka", textMe: "Më shkruaj",
+    pageH1a: "Menyja", pageH1b: "e produkteve.",
+    pageIntro: "Gjithçka që e përdor vetë dhe e rekomandoj, nga shejku i mëngjesit deri te kujdesi i lëkurës në mbrëmje. Zgjidh produktin dhe më shkruaj për çmime dhe planin tënd personal.",
+    helpLabel: "Të duhet ndihmë?", helpH2a: "Nuk e di", helpH2b: "nga t'ia nisësh?",
+    helpP: "Më trego qëllimin tënd dhe si të duket dita, dhe unë do të të përzgjedh produktet dhe rutinën e duhur, pa presion, vetëm këshillë e sinqertë.",
+    back: "Kthehu në fillim",
+  },
+  ritual: {
+    label: "Rituali yt ditor", h2a: "Një ditë,", h2b: "siç duhet.",
+    p: "Si përshtaten produktet në një ditë të zakonshme, zakone të thjeshta që sjellin ndryshim të vërtetë.",
+  },
+  plans: {
+    nav: "Planet", label: "Anëtarësimi", h1a: "Zgjidh", h1b: "planin tënd.",
+    intro: "Dy mënyra për t'u stërvitur me mua. Krijo llogari, zgjidh planin dhe merr hapësirën tënde të anëtares me muajin tënd, produktet, stërvitjen dhe progresin.",
+    popular: "Më i popullarizuari", join: "Anëtarësohu", current: "Plani yt", goAccount: "Shko te plani im",
+    strongTag: "Muskuj · formë · energji", vipTag: "Rezultate maksimale",
+    tool: { tag: "Mjet premium · vetëm VIP", name: "Kalkulatori Smart Plate", text: "Përgatit çdo pjatë në gram, mëngjes, drekë, darkë dhe zemra. Shto sa ushqime të duash dhe shiko menjëherë kaloritë, proteinat, karbohidratet dhe yndyrnat, me qëllimet ditore që i vendosim bashkë.", chips: ["Kaloritë", "Proteina", "Karbohidrate", "Yndyrna", "Qëllimet ditore"] },
+    strong: ["4 stërvitje në javë, program i plotë për 4 javë", "Rutina e produkteve: Formula 1 + proteinë, pije bimore", "Kartela stërvitjesh dhe udhëzues ushtrimesh me foto", "Sfida javore dhe ndjekja e progresit", "Përgjigje pyetjeve me mesazh"],
+    vip: ["Gjithçka nga Strong & Toned", "Kalkulatori Smart Plate, mjeti yt premium për ushqimin", "5 stërvitje në javë, të përshtatura me rezultatet e tua", "Produkte të zgjedhura personalisht për ty", "Plani përditësohet çdo javë", "Përparësi, përgjigje në të njëjtën ditë"],
+    note: "Paguaj në mënyrë të sigurt me kartë ose PayPal. Plani yt hapet brenda 24 orëve. Mund ta anulosh kur të duash, thjesht më shkruaj.",
+    stepsTitle: "Si anëtarësohesh", steps: ["Zgjidh planin dhe paguaj", "Krijo llogari me të njëjtin email", "Unë konfirmoj, plani yt hapet"],
+  },
+  admin: {
+    nav: "Admin", title: "Anëtaret", sub: "Të gjitha që kanë llogari, aktivizo anëtarësimet, ndrysho planet dhe ndiq progresin.",
+    notAdmin: "Kjo faqe është vetëm për adminin.", setupNeeded: "Qasja e adminit ende nuk është rregulluar në Supabase.",
+    search: "Kërko emrin ose emailin", all: "Gjithçka", waiting: "Pret pagesën", paid: "Thotë që ka paguar", active: "Aktive", free: "Llogari falas", inactive: "Joaktive",
+    total: "Llogari", joined: "Regjistruar", lastLogin: "Hyrja e fundit", never: "asnjëherë", plan: "Plani", noPlan: "Pa plan", status: "Statusi",
+    activate: "Aktivizo", deactivate: "Çaktivizo", start: "Data e fillimit", progress: "Progresi", noProgress: "Ende nuk ka progres të shënuar.",
+    paidOn: "Ka paguar (thotë) më", refresh: "Rifresko", empty: "Nuk ka llogari.", saved: "U ruajt", error: "Diçka nuk shkoi mirë, provo përsëri.",
+  },
+  member: {
+    free: "Llogari falas", upgrade: "Përmirëso", upgradeTitle: "Hap planin tënd", choose: "Zgjidh", later: "Ndoshta më vonë",
+    upgradeSub: "Zgjidh planin dhe merr gjithë muajin tënd, stërvitjen, produktet dhe progresin, me mbështetjen time.",
+    noPlanText: "Zgjidh planin për të hapur muajin e stërvitjes, rutinën e produkteve, stërvitjet dhe ndjekjen e progresit.",
+    account: "Llogaria ime", hello: "Përshëndetje", title: "Plani im", status: "Anëtarësimi", active: "Aktiv", pending: "Pret pagesën",
+    signInNeeded: "Hyr për të parë planin tënd.", signIn: "Hyr", create: "Krijo llogari", loading: "Po ngarkohet…",
+    payTitle: "Përfundo anëtarësimin tënd", paySteps: ["Llogaria u krijua", "Pagesa", "Aktivizimi"],
+    payText: "Paguaj më lart me kartë ose PayPal dhe anëtarësimi yt aktivizohet brenda 24 orëve. Dëshiron mënyrë tjetër pagese? Më shkruaj.",
+    payDetails: "Mënyrë tjetër? Më shkruaj", paid: "Kam paguar", paidThanks: "Faleminderit! Do ta konfirmoj pagesën brenda 24 orëve dhe do ta hap planin tënd.",
+    changePlan: "Ndrysho planin", locked: "Hapet pas pagesës",
+    products: "Produktet e tua", productsSub: "Çfarë dhe kur, çdo ditë",
+    training: "Muaji yt i stërvitjes", week: "Java", today: "Sot", challenge: "Sfida e kësaj jave", typical: "Koha e zakonshme", tapWorkout: "Prek stërvitjen për ta parë.",
+    progress: "Progresi im", progressSub: "Shëno numrat çdo javë, peshën, masat dhe testet MAX.",
+    date: "Data", weight: "Pesha (kg)", waist: "Beli (cm)", squat: "Skuota MAX", pushup: "Pompa MAX", situp: "Bark MAX", plank: "Plank (s)",
+    save: "Ruaj", saved: "U ruajt", noEntries: "Ende nuk ka shënime, shto të parin.", coach: "Pyetje? Më shkruaj", logout: "Dil", plan: "Plani",
+  },
+  marquee: ["Trup i fortë", "Mendje e fortë", "Jetë më e mirë", "Ti kundër vetes", "Dëshmoji vetes që mundesh"],
+  cta: {
+    label: "Gati për ndryshim?", h2a: "Nise", h2b: "rrugëtimin sot", script: "Ti kundër vetes.",
+    p: "Mjafton një vendim. Krijo llogari dhe bëhu versioni i vetes që ke pritur.",
+  },
+  footer: {
+    blurb: "Udhëheqje e certifikuar FitLife e fokusuar në ndryshime të vërteta dhe të qëndrueshme. Trup i fortë. Mendje e fortë. Jetë më e mirë.",
+    script: "Dëshmoji vetes që mundesh.", explore: "Eksploro", connect: "Kontakt", legal: "Ligjore", email: "Email",
+    privacy: "Politika e privatësisë", terms: "Kushtet e përdorimit", cookies: "Politika e cookies",
+    rights: "© 2026 Dalila Bahtijarevic · Të gjitha të drejtat e rezervuara", care: "Krijuar me dashuri",
+  },
+};
+
+const DICTS: Record<Lang, Dict> = { en, de, sr, sq };
 
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: Dict };
 const LangContext = createContext<Ctx>({ lang: "en", setLang: () => {}, t: en });
@@ -328,7 +432,7 @@ const LangContext = createContext<Ctx>({ lang: "en", setLang: () => {}, t: en })
 const readStored = (): Lang => {
   try {
     const v = localStorage.getItem("lang");
-    if (v === "en" || v === "de" || v === "sr") return v;
+    if (v === "en" || v === "de" || v === "sr" || v === "sq") return v;
   } catch { /* storage unavailable */ }
   return "en";
 };
