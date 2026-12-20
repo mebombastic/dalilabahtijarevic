@@ -1,13 +1,15 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Crown, Check, Trophy, Heart, Sparkles, ArrowRight, Camera, Dumbbell, ShieldCheck, UserPlus, ClipboardCheck } from "lucide-react";
 import methodImg from "@/assets/method-products.webp";
 import coachPhoto from "@/assets/coach-dalila.webp";
 import coachBubble from "@/assets/coach-bubble.webp";
-import { FlavourCarousel } from "@/components/FlavourCarousel";
-import { ProductMenu } from "@/components/ProductMenu";
+import heroCut from "@/assets/hero-dalila-cut.webp";
+import recordGlow from "@/assets/record-glow.jpg";
+import stepCheck from "@/assets/step-check.webp";
+import stepFood from "@/assets/step-food.webp";
+import stepWorkout from "@/assets/step-workout.webp";
 import { DailyRitual } from "@/components/DailyRitual";
 import { AuthDialog } from "@/components/AuthDialog";
 import { CookieBanner } from "@/components/CookieBanner";
@@ -18,10 +20,19 @@ import { useScrollProgress } from "@/hooks/use-scroll-progress";
 import { Words } from "@/components/Words";
 import { useLang } from "@/i18n";
 import { PhoneTile, SCREENS } from "@/pages/Plans";
-import { IG_DM, IG_PROFILE, getProducts, getRitual, heroLineup } from "@/data/catalog";
+import { IG_DM, IG_PROFILE, getProducts, getRitual } from "@/data/catalog";
 
-const featureIcons = [Trophy, Heart, Sparkles];
 const methodIcons = [Dumbbell, Heart, Sparkles];
+
+// Copy for the redesigned sections (hero chips, numbers, record card).
+const NX = {
+  en: { chip1: ["2.70 €", "a week, personal plan"], chip2: ["30+", "exercises with a guide"], nums: [["30+", "exercises with a guide and pictures"], ["250+", "foods in Smart Plate"], ["4", "weeks of a personal plan, from your answers"], ["1:1", "weekly check-in with me"], ["15'", "shortest workout, up to 45 minutes"], ["4", "languages: EN, DE, SR, SQ"]], swipe: "Swipe", prodBtn: "Text me for prices", rec: ["Every record", "gets celebrated."], bravo: ["Bravo!", "Workout done."], ex: "Example from the account", streak: "Streak: 5 days in a row" },
+  de: { chip1: ["2,70 €", "pro Woche, persönlicher Plan"], chip2: ["30+", "Übungen mit Anleitung"], nums: [["30+", "Übungen mit Anleitung und Bildern"], ["250+", "Lebensmittel in Smart Plate"], ["4", "Wochen persönlicher Plan, aus deinen Antworten"], ["1:1", "wöchentlicher Check-in mit mir"], ["15'", "kürzestes Training, bis 45 Minuten"], ["4", "Sprachen: EN, DE, SR, SQ"]], swipe: "Wischen", prodBtn: "Schreib mir für Preise", rec: ["Jeder Rekord", "wird gefeiert."], bravo: ["Bravo!", "Training geschafft."], ex: "Beispiel aus dem Konto", streak: "Serie: 5 Tage am Stück" },
+  sr: { chip1: ["2,70 €", "nedeljno, lični plan"], chip2: ["30+", "vežbi sa uputstvom"], nums: [["30+", "vežbi sa uputstvom i slikama"], ["250+", "namirnica u Smart Plate"], ["4", "nedelje lični plan, po tvojim odgovorima"], ["1:1", "nedeljni check-in sa mnom"], ["15'", "najkraći trening, do 45 minuta"], ["4", "jezika: SR, EN, DE, SQ"]], swipe: "Prevuci", prodBtn: "Piši mi za cene", rec: ["Svaki rekord", "se slavi."], bravo: ["Bravo!", "Trening završen."], ex: "Primer iz naloga", streak: "Niz: 5 dana zaredom" },
+  sq: { chip1: ["2,70 €", "në javë, plan personal"], chip2: ["30+", "ushtrime me udhëzim"], nums: [["30+", "ushtrime me udhëzim dhe foto"], ["250+", "ushqime në Smart Plate"], ["4", "javë plan personal, nga përgjigjet e tua"], ["1:1", "check-in javor me mua"], ["15'", "stërvitja më e shkurtër, deri në 45 minuta"], ["4", "gjuhë: SQ, EN, DE, SR"]], swipe: "Rrëshqit", prodBtn: "Më shkruaj për çmimet", rec: ["Çdo rekord", "festohet."], bravo: ["Bravo!", "Stërvitja përfundoi."], ex: "Shembull nga llogaria", streak: "Seri: 5 ditë rresht" },
+};
+const stepShots = [stepCheck, stepFood, stepWorkout];
+const stepTone = ["bg-stage text-[hsl(37_40%_90%)]", "bg-vermilion text-white", "bg-secondary text-foreground"];
 const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
 const PV = {
@@ -49,70 +60,42 @@ const Index = () => {
   useScrollProgress();
   useHashScroll();
 
-  const heroChips = [
-    { label: t.hero.chip1, pos: "hidden md:block md:left-[2%] md:top-[4%]", delay: 2.3, bob: "0s" },
-    { label: t.hero.chip2, pos: "hidden md:block md:left-[6%] md:top-[14%]", delay: 2.45, bob: "-2s" },
-  ];
+  const nx = NX[lang];
+  const homeProducts = getProducts(lang).slice(0, 4);
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <SiteHeader onAuth={openAuth} />
-      {/* HERO - product carousel, giant headline, chips + coach bubble */}
-      <section id="top" data-progress="through" className="bg-stage relative min-h-screen pt-24 pb-12 overflow-hidden text-[hsl(37_40%_90%)]">
-        <div className="container mx-auto relative flex flex-col items-center text-center">
-          <div className="animate-blur-up relative z-30 mt-4 md:mt-6" style={{ animationDelay: "0.4s" }}>
-            <SectionLabel>Dalila Bahtijarevic · FitLife Coach</SectionLabel>
-          </div>
-
-          <div data-reveal="stage" className="relative w-full max-w-5xl h-[440px] sm:h-[500px] md:h-[60vh] md:min-h-[500px] md:max-h-[620px]">
-            <div className="stage-parallax absolute inset-x-0 top-[14%] md:top-[6%] bottom-[29%] sm:bottom-[25%] md:bottom-[21%]" style={{ "--depth": "50px" } as CSSProperties}>
-              <FlavourCarousel tins={heroLineup(lang)} startDelay={0.3} />
-            </div>
-
-            <h1 key={lang} className="words-in absolute inset-x-0 bottom-0 z-20 font-display leading-[0.9] text-[13vw] sm:text-[11vw] md:text-[8vw] lg:text-[7.2rem] drop-shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
-              <Words text={t.hero.h1a} start={1.5} /> <span className="italic"><Words text={t.hero.h1b} start={1.62} /></span><br className="md:hidden" />{" "}
-              <Words text={t.hero.h1c} className="gold-text" start={1.76} />
-            </h1>
-
-            {heroChips.map((c) => (
-              <div key={c.pos} className={`absolute z-30 ${c.pos}`}>
-                <div className="stage-chip" style={d(c.delay)}>
-                  <span className="animate-bob inline-flex items-center gap-2 rounded-full bg-[hsl(37_40%_90%/0.1)] backdrop-blur-md border border-[hsl(var(--gold)/0.35)] px-3 py-1.5 md:px-4 md:py-2 font-body text-[9px] md:text-[11px] tracking-wide-2 uppercase whitespace-nowrap" style={{ "--bd": c.bob } as CSSProperties}>
-                    <span className="h-1.5 w-1.5 rounded-full bg-vermilion shadow-[0_0_10px_hsl(var(--vermilion))]" /> {c.label}
-                  </span>
+      {/* HERO - Dalila first, short text, one main button */}
+      <section id="top" data-progress="through" className="bg-stage relative overflow-hidden pt-24 text-[hsl(37_40%_90%)]">
+        <div className="container mx-auto relative grid md:grid-cols-2 md:items-end md:min-h-[calc(100svh-6rem)]">
+          <div className="relative md:order-2 h-[58svh] min-h-[380px] md:h-[82svh] -mx-4 md:mx-0">
+            <div className="absolute inset-0 bg-[radial-gradient(60%_55%_at_65%_45%,hsl(160_35%_24%),transparent_70%)]" />
+            <img src={heroCut} alt="Coach Dalila Bahtijarevic" className="animate-blur-up absolute bottom-0 right-0 h-full w-auto max-w-none object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_72%,transparent)]" style={{ animationDelay: "0.2s" }} />
+            {[nx.chip1, nx.chip2].map(([big, small], i) => (
+              <div key={big} className={`absolute z-10 left-4 md:left-0 ${i ? "top-[34%]" : "top-[14%]"}`}>
+                <div className="animate-blur-up" style={{ animationDelay: `${1.4 + i * 0.2}s` }}>
+                  <div className="animate-bob rounded-2xl bg-[hsl(160_40%_12%/0.55)] backdrop-blur-md border border-white/10 px-4 py-3" style={{ "--bd": `${-i * 2}s` } as CSSProperties}>
+                    <div className="font-display text-2xl leading-none">{big}</div>
+                    <div className="font-body text-[11px] opacity-85 mt-1">{small}</div>
+                  </div>
                 </div>
               </div>
             ))}
-
-            <div className="absolute z-30 right-[0%] top-[2%] md:right-[6%] md:top-[6%]">
-              <div className="stage-chip" style={d(2.8)}>
-                <a href="#coach" className="animate-bob group flex items-center gap-3 rounded-full bg-[hsl(37_40%_90%/0.1)] backdrop-blur-md border border-[hsl(var(--gold)/0.35)] p-1.5 pr-4 md:pr-5" style={{ "--bd": "-3s" } as CSSProperties}>
-                  <span className="relative block h-12 w-12 md:h-16 md:w-16 shrink-0">
-                    <span className="absolute inset-0 rounded-full ring-2 ring-gold animate-ping-slow" />
-                    <img src={coachBubble} alt="Coach Dalila" className="relative h-full w-full rounded-full object-cover ring-2 ring-gold" />
-                  </span>
-                  <span className="text-left leading-tight">
-                    <span className="block font-body text-[8px] md:text-[9px] tracking-luxe uppercase text-gold">{t.hero.yourCoach}</span>
-                    <span className="block font-script text-xl md:text-2xl">Dalila</span>
-                  </span>
-                </a>
-              </div>
+          </div>
+          <div className="relative z-10 md:order-1 -mt-24 md:mt-0 pb-14 md:pb-28">
+            <p className="animate-blur-up font-body text-[11px] tracking-luxe uppercase text-[hsl(var(--vermilion))] mb-3" style={{ animationDelay: "0.4s" }}>Dalila Bahtijarevic · FitLife Coach</p>
+            <h1 key={lang} className="words-in font-display leading-[0.95] text-[3.6rem] sm:text-7xl lg:text-[6.5rem] drop-shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
+              <Words text={`${t.hero.h1a} ${t.hero.h1b}`} start={0.6} /><br />
+              <em className="font-normal"><Words text={t.hero.h1c} className="gold-text" start={0.8} /></em>
+            </h1>
+            <p className="animate-blur-up font-body text-base md:text-lg text-[hsl(37_40%_90%/0.8)] max-w-md mt-5 leading-relaxed" style={{ animationDelay: "1.1s" }}>{t.hero.text}</p>
+            <div className="animate-blur-up mt-7 flex flex-col sm:flex-row sm:items-center gap-4" style={{ animationDelay: "1.25s" }}>
+              <Button size="lg" onClick={() => openAuth("register")} className="btn-shine bg-vermilion text-white hover:bg-vermilion/90 rounded-full font-body text-xs tracking-luxe uppercase h-14 px-8 w-full sm:w-auto">
+                {t.hero.start}
+              </Button>
+              <Link to="/products" className="inline-flex items-center justify-center gap-2 font-body text-[11px] tracking-luxe uppercase text-[hsl(37_40%_90%/0.8)] hover:text-gold">{t.hero.explore} <ArrowRight className="h-3 w-3" /></Link>
             </div>
-          </div>
-
-          <p className="animate-blur-up font-body text-base md:text-lg text-[hsl(37_40%_90%/0.75)] max-w-lg mx-auto mt-6 mb-8 leading-relaxed" style={{ animationDelay: "2.0s" }}>
-            {t.hero.text}
-          </p>
-          <div className="animate-blur-up flex flex-wrap gap-4 justify-center" style={{ animationDelay: "2.15s" }}>
-            <Button size="lg" onClick={() => openAuth("register")} className="btn-shine bg-gold text-primary-foreground hover:bg-gold/90 rounded-full font-body text-xs tracking-luxe uppercase h-14 px-8 shadow-gold">
-              {t.hero.start}
-            </Button>
-            <Button asChild size="lg" variant="outline" className="border-[hsl(37_40%_90%/0.35)] text-[hsl(37_40%_90%)] hover:border-gold hover:text-gold rounded-full font-body text-xs tracking-luxe uppercase h-14 px-8 bg-transparent">
-              <Link to="/products">{t.hero.explore} <ArrowRight className="ml-2 h-3 w-3" /></Link>
-            </Button>
-          </div>
-          <div className="animate-fade-up mt-10 inline-flex items-center gap-2 font-body text-[10px] tracking-luxe uppercase text-[hsl(37_40%_90%/0.55)]" style={{ animationDelay: "2.5s" }}>
-            <ShieldCheck className="h-3 w-3 text-gold" /> {t.hero.certified}
           </div>
         </div>
       </section>
@@ -150,21 +133,21 @@ const Index = () => {
             <SectionLabel>{t.how.label}</SectionLabel>
             <h2 className="font-display text-[2.6rem] leading-[1.05] sm:text-5xl md:text-6xl"><Words text={t.how.h2a} /> <br /><em className="font-normal"><Words text={t.how.h2b} className="gold-text" start={0.2} /></em></h2>
           </div>
-          <ol className="grid md:grid-cols-3 gap-5 md:gap-6 max-w-5xl mx-auto">
-            {t.how.steps.map((st, i) => {
-              const Icon = [UserPlus, ClipboardCheck, Dumbbell][i];
-              return (
-                <li key={i} data-reveal data-reveal-delay={String(i + 1)} className="relative rounded-3xl border border-border bg-card p-7 md:p-8">
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="h-12 w-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-display text-2xl">{i + 1}</span>
-                    <Icon className="h-6 w-6 text-gold" strokeWidth={1.4} />
-                  </div>
-                  <h3 className="font-display text-2xl md:text-3xl leading-tight mb-3">{st.t}</h3>
-                  <p className="font-body text-sm text-muted-foreground leading-relaxed">{st.d}</p>
-                </li>
-              );
-            })}
+          <ol className="no-scrollbar -mx-4 px-4 flex md:grid md:grid-cols-3 gap-4 md:gap-6 max-w-5xl md:mx-auto overflow-x-auto snap-x snap-mandatory pb-2">
+            {t.how.steps.map((st, i) => (
+              <li key={i} data-reveal data-reveal-delay={String(i + 1)} className={`snap-start shrink-0 w-[82%] sm:w-[60%] md:w-auto rounded-[2rem] overflow-hidden flex flex-col ${stepTone[i]}`}>
+                <div className="p-7 pb-5">
+                  <span className={`font-display text-6xl leading-none ${i === 1 ? "text-white" : "text-[hsl(var(--vermilion))]"}`}>{i + 1}</span>
+                  <h3 className="font-display text-3xl leading-tight mt-3">{st.t}</h3>
+                  <p className="font-body text-sm opacity-80 leading-relaxed mt-2">{st.d}</p>
+                </div>
+                <div className="mt-auto px-7 h-64 overflow-hidden">
+                  <img src={stepShots[i]} alt="" loading="lazy" className="w-full rounded-t-[1.6rem] shadow-[0_-10px_40px_rgba(0,0,0,0.25)]" />
+                </div>
+              </li>
+            ))}
           </ol>
+          <div className="md:hidden flex items-center gap-2 mt-4 font-body text-[10px] tracking-luxe uppercase text-muted-foreground"><span className="h-1 w-8 rounded-full bg-vermilion" /><span className="h-1 w-4 rounded-full bg-border" /><span className="h-1 w-4 rounded-full bg-border" /> <span className="ml-2">{nx.swipe} →</span></div>
           <div className="text-center mt-10 md:mt-12" data-reveal>
             <Button size="lg" onClick={() => openAuth("register")} className="btn-shine bg-vermilion text-white hover:bg-vermilion/90 rounded-full font-body text-xs tracking-wide-2 sm:tracking-luxe uppercase h-auto min-h-14 py-4 px-7 sm:px-10 whitespace-normal max-w-full">
               {t.hero.start} <ArrowRight className="ml-2 h-4 w-4" />
@@ -261,24 +244,19 @@ const Index = () => {
       {/* WHY CHOOSE US */}
       <section id="why" className="py-20 md:py-32 bg-secondary/30 relative overflow-hidden scroll-mt-20">
         <div className="container mx-auto">
-          <div className="text-center mb-20" data-reveal="words" key={lang}>
+          <div className="text-center mb-12" data-reveal="words" key={lang}>
             <SectionLabel>{t.why.label}</SectionLabel>
             <h2 className="font-display text-[2.6rem] leading-[1.05] sm:text-5xl md:text-6xl"><Words text={t.why.h2a} /> <br /><em className="font-normal"><Words text={t.why.h2b} className="gold-text" start={0.25} /></em></h2>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {t.why.features.map((f, i) => {
-              const Icon = featureIcons[i];
-              return (
-                <Card key={i} data-reveal="fan" data-fan={["left", "center", "right"][i]} className="hover-lift group bg-background/60 border-border hover:border-gold/60 hover:shadow-soft transition-all duration-500 p-8 rounded-2xl relative">
-                  <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold/0 to-transparent group-hover:via-gold transition-all duration-500" />
-                  <div className="font-display text-5xl mb-6 opacity-30">0{i + 1}</div>
-                  <Icon className="h-7 w-7 text-gold mb-6 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6" strokeWidth={1.2} />
-                  <h3 className="font-display text-2xl mb-3">{f.title}</h3>
-                  <p className="font-body text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
-                </Card>
-              );
-            })}
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 max-w-4xl mx-auto">
+            {nx.nums.map(([n, l], i) => (
+              <div key={i} data-reveal data-reveal-delay={String((i % 3) + 1)} className={`rounded-[1.6rem] p-5 md:p-7 min-h-[9.5rem] flex flex-col justify-end ${i === 0 ? "bg-stage text-[hsl(37_40%_90%)]" : i === 3 ? "bg-vermilion text-white" : "bg-background border border-border"}`}>
+                <div className="font-display text-5xl md:text-6xl leading-none">{n}</div>
+                <div className="font-body text-xs md:text-sm mt-2 opacity-85 leading-snug">{l}</div>
+              </div>
+            ))}
           </div>
+          <p className="text-center font-body text-sm text-muted-foreground mt-8">{t.why.features.map((f) => f.title).join(" · ")}</p>
         </div>
       </section>
 
@@ -290,7 +268,18 @@ const Index = () => {
             <h2 className="font-display text-[2.6rem] leading-[1.05] sm:text-5xl md:text-6xl"><Words text={t.products.h2a} /> <em className="font-normal"><Words text={t.products.h2b} className="gold-text" start={0.1} /></em></h2>
             <p className="font-body text-muted-foreground mt-6 max-w-xl mx-auto">{t.products.p}</p>
           </div>
-          <ProductMenu key={lang} products={getProducts(lang).slice(0, 3)} dmUrl={IG_DM} profileUrl={IG_PROFILE} textMe={t.products.textMe} showTabs={false} />
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5 max-w-5xl mx-auto">
+            {homeProducts.map((p, i) => (
+              <Link key={p.name} to="/products" data-reveal data-reveal-delay={String(i + 1)} className="group bg-stage text-[hsl(37_40%_90%)] rounded-[1.6rem] p-4 pt-5 flex flex-col items-center text-center aspect-[4/5.4] overflow-hidden">
+                <span className="font-body text-[9px] tracking-luxe uppercase text-[hsl(var(--vermilion))]">{p.badge || p.category}</span>
+                <span className="flex-1 w-full flex items-center justify-center py-3 min-h-0"><img src={p.images[0]?.src} alt={p.name} loading="lazy" className="max-h-full max-w-[85%] object-contain drop-shadow-[0_18px_25px_rgba(0,0,0,0.45)] transition-transform duration-500 group-hover:scale-105" /></span>
+                <span className="font-body text-sm font-medium leading-tight">{p.name}</span>
+              </Link>
+            ))}
+          </div>
+          <div className="text-center mt-5">
+            <a href={IG_DM} target="_blank" rel="noopener noreferrer" className="font-body text-[11px] tracking-luxe uppercase text-[hsl(var(--vermilion))]">{nx.prodBtn} →</a>
+          </div>
           <div className="text-center mt-12">
             <Button asChild size="lg" className="btn-shine bg-gold text-primary-foreground hover:bg-gold/90 rounded-full font-body text-xs tracking-luxe uppercase h-14 px-10 shadow-gold">
               <Link to="/products">{t.products.seeAll} <ArrowRight className="ml-2 h-3.5 w-3.5" /></Link>
@@ -327,25 +316,25 @@ const Index = () => {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 md:py-32 relative overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(var(--gold)/0.15),transparent_60%)]" />
-        </div>
-        <div className="container mx-auto text-center max-w-3xl" data-reveal="words" key={lang}>
-          <SectionLabel>{t.cta.label}</SectionLabel>
-          <h2 className="font-display text-5xl sm:text-6xl md:text-7xl mb-8">
-            <Words text={t.cta.h2a} /> <br /><em className="font-normal"><Words text={t.cta.h2b} className="gold-text" start={0.2} /></em>
-          </h2>
-          <p className="font-script text-2xl text-gold mb-10">{t.cta.script}</p>
-          <p className="font-body text-muted-foreground max-w-xl mx-auto mb-10">{t.cta.p}</p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Button size="lg" onClick={() => openAuth("register")} className="btn-shine bg-gold text-primary-foreground hover:bg-gold/90 rounded-2xl font-body text-xs tracking-luxe uppercase h-14 px-10 shadow-gold">
-              {t.hero.start}
-            </Button>
-            <Button size="lg" onClick={() => openAuth("login")} variant="outline" className="border-foreground/30 hover:border-gold hover:text-gold rounded-2xl font-body text-xs tracking-luxe uppercase h-14 px-10 bg-transparent">
-              {t.nav.signIn}
-            </Button>
+      {/* CTA - every record gets celebrated */}
+      <section className="relative overflow-hidden bg-[#2a0807] text-white">
+        <img src={recordGlow} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 w-full h-full object-cover scale-110 blur-[6px] opacity-90" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(42,8,7,0.55),transparent_35%,transparent_60%,rgba(42,8,7,0.85))]" />
+        <div className="relative container mx-auto max-w-xl py-20 md:py-28 min-h-[100svh] md:min-h-0 flex flex-col">
+          <div className="text-center" data-reveal="words" key={lang}>
+            <p className="font-body text-[11px] tracking-luxe uppercase text-white/80 mb-3">{t.cta.label}</p>
+            <h2 className="font-display text-5xl md:text-7xl leading-[1]"><Words text={nx.rec[0]} /> <br /><em className="font-normal"><Words text={nx.rec[1]} start={0.2} /></em></h2>
+          </div>
+          <div data-reveal="blur" className="my-12 md:my-14 mx-2 rounded-[1.8rem] border border-white/25 bg-white/10 backdrop-blur-xl p-7 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)]">
+            <p className="font-body font-bold text-3xl leading-[1.1]">{nx.bravo[0]}<br />{nx.bravo[1]}</p>
+            <div className="mt-6 flex items-end justify-between">
+              <p className="font-body text-[10px] tracking-luxe uppercase text-white/75 leading-relaxed">{nx.ex}<br />{nx.streak}</p>
+              <span className="font-display text-2xl">D/B</span>
+            </div>
+          </div>
+          <div className="mt-auto flex flex-col sm:flex-row gap-3 justify-center">
+            <Button size="lg" onClick={() => openAuth("register")} className="bg-white text-[hsl(var(--vermilion))] hover:bg-white/90 rounded-full font-body text-xs tracking-luxe uppercase h-14 px-10">{t.hero.start}</Button>
+            <Button size="lg" onClick={() => openAuth("login")} variant="outline" className="border-white/70 text-white hover:bg-white/10 hover:text-white rounded-full font-body text-xs tracking-luxe uppercase h-14 px-10 bg-transparent">{t.nav.signIn}</Button>
           </div>
         </div>
       </section>

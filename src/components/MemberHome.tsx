@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Calculator, Check, ClipboardList, Dumbbell, Flame, Lock, LogOut, MessageCircle, RefreshCw, Sparkles, TrendingUp, Utensils, Home, HeartPulse } from "lucide-react";
+import { ArrowRight, Calculator, Check, ClipboardList, Dumbbell, Flame, Lock, LogOut, MessageCircle, RefreshCw, Sparkles, TrendingUp, Utensils, Home, HeartPulse, Play } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { doneKey, planPosition, training, type Answers, type Done } from "@/lib/plan";
 import { QUIZ } from "@/data/quizText";
@@ -32,19 +32,19 @@ type Lang = "en" | "de" | "sr" | "sq";
 const db = supabase as any;
 
 const T = {
-  en: { days: ["M", "T", "W", "T", "F", "S", "S"], today: "Today", ready: "Ready, {n}?", readyNo: "Ready?", sub: "Let's do today's workout!", rest: "Rest day today. Take a walk and stretch.", easy: "Easy day today, move a little.", special: "Made for you", rounds: "rounds", doneToday: "Done today", workouts: "workouts",
+  en: { days: ["M", "T", "W", "T", "F", "S", "S"], today: "Today", ready: "Ready, {n}?", readyNo: "Ready?", sub: "Let's do today's workout!", rest: "Rest day today. Take a walk and stretch.", easy: "Easy day today, move a little.", special: "Made for you", rounds: "rounds", doneToday: "Done today", workouts: "workouts", ex: "exercises",
     quick: [["Smart Plate", "Log your food"], ["My answers", "Change your plan"]], tasks: "Today's tasks",
     t: { coach: ["Question for Dalila", "Ask me anything"], food: ["Nutrition", "Log your food"], habits: ["Habits", "done today"], checkin: ["Check-in", "Sent this week", "Not sent yet"], progress: ["Progress", "Last weight", "Add your numbers"] },
     nav: ["Home", "Training", "Food", "Progress", "Check-in"], logout: "Log out", vip: "VIP" },
-  de: { days: ["M", "D", "M", "D", "F", "S", "S"], today: "Heute", ready: "Bereit, {n}?", readyNo: "Bereit?", sub: "Lass uns das heutige Training machen!", rest: "Heute ist Ruhetag. Geh spazieren und dehn dich.", easy: "Heute ein lockerer Tag, beweg dich ein bisschen.", special: "Für dich gemacht", rounds: "Runden", doneToday: "Heute erledigt", workouts: "Trainings",
+  de: { days: ["M", "D", "M", "D", "F", "S", "S"], today: "Heute", ready: "Bereit, {n}?", readyNo: "Bereit?", sub: "Lass uns das heutige Training machen!", rest: "Heute ist Ruhetag. Geh spazieren und dehn dich.", easy: "Heute ein lockerer Tag, beweg dich ein bisschen.", special: "Für dich gemacht", rounds: "Runden", doneToday: "Heute erledigt", workouts: "Trainings", ex: "Übungen",
     quick: [["Smart Plate", "Essen eintragen"], ["Meine Antworten", "Plan ändern"]], tasks: "Heutige Aufgaben",
     t: { coach: ["Frage an Dalila", "Frag mich alles"], food: ["Ernährung", "Essen eintragen"], habits: ["Gewohnheiten", "heute erledigt"], checkin: ["Check-in", "Diese Woche gesendet", "Noch nicht gesendet"], progress: ["Fortschritt", "Letztes Gewicht", "Werte eintragen"] },
     nav: ["Start", "Training", "Essen", "Fortschritt", "Check-in"], logout: "Abmelden", vip: "VIP" },
-  sr: { days: ["P", "U", "S", "Č", "P", "S", "N"], today: "Danas", ready: "Spremna, {n}?", readyNo: "Spremna?", sub: "Hajde da uradimo današnji trening!", rest: "Danas je dan odmora. Prošetaj i istegni se.", easy: "Danas lagan dan, malo se pokreni.", special: "Posebno za tebe", rounds: "kruga", doneToday: "Urađeno danas", workouts: "treninga",
+  sr: { days: ["P", "U", "S", "Č", "P", "S", "N"], today: "Danas", ready: "Spremna, {n}?", readyNo: "Spremna?", sub: "Hajde da uradimo današnji trening!", rest: "Danas je dan odmora. Prošetaj i istegni se.", easy: "Danas lagan dan, malo se pokreni.", special: "Posebno za tebe", rounds: "kruga", doneToday: "Urađeno danas", workouts: "treninga", ex: "vežbi",
     quick: [["Smart Plate", "Upiši hranu"], ["Moji odgovori", "Promeni plan"]], tasks: "Današnji zadaci",
     t: { coach: ["Pitanje za Dalilu", "Pitaj me bilo šta"], food: ["Ishrana", "Upiši hranu"], habits: ["Navike", "urađeno danas"], checkin: ["Check-in", "Poslat ove nedelje", "Još nije poslat"], progress: ["Napredak", "Poslednja težina", "Upiši svoje brojeve"] },
     nav: ["Početna", "Trening", "Ishrana", "Napredak", "Check-in"], logout: "Odjava", vip: "VIP" },
-  sq: { days: ["H", "M", "M", "E", "P", "Sh", "D"], today: "Sot", ready: "E gatshme, {n}?", readyNo: "E gatshme?", sub: "Hajde ta bëjmë stërvitjen e sotme!", rest: "Sot është ditë pushimi. Shëtit pak dhe zgjatu.", easy: "Sot ditë e lehtë, lëviz pak.", special: "Posaçërisht për ty", rounds: "raunde", doneToday: "Kryer sot", workouts: "stërvitje",
+  sq: { days: ["H", "M", "M", "E", "P", "Sh", "D"], today: "Sot", ready: "E gatshme, {n}?", readyNo: "E gatshme?", sub: "Hajde ta bëjmë stërvitjen e sotme!", rest: "Sot është ditë pushimi. Shëtit pak dhe zgjatu.", easy: "Sot ditë e lehtë, lëviz pak.", special: "Posaçërisht për ty", rounds: "raunde", doneToday: "Kryer sot", workouts: "stërvitje", ex: "ushtrime",
     quick: [["Smart Plate", "Shëno ushqimin"], ["Përgjigjet e mia", "Ndrysho planin"]], tasks: "Detyrat e sotme",
     t: { coach: ["Pyetje për Dalilën", "Më pyet çfarëdo"], food: ["Ushqimi", "Shëno ushqimin"], habits: ["Zakonet", "kryer sot"], checkin: ["Check-in", "Dërguar këtë javë", "Ende i padërguar"], progress: ["Progresi", "Pesha e fundit", "Shëno numrat e tu"] },
     nav: ["Kreu", "Stërvitja", "Ushqimi", "Progresi", "Check-in"], logout: "Dil", vip: "VIP" },
@@ -81,58 +81,47 @@ export const MemberHome = ({ lang, name, userId, profile, startFallback, done, v
 
   return (
     <div className="space-y-6">
-      {/* hero card */}
-      <section className="relative overflow-hidden rounded-[2rem] text-white p-5 sm:p-7 bg-[radial-gradient(90%_80%_at_80%_0%,hsl(6_85%_55%),hsl(355_72%_36%)_50%,hsl(345_60%_16%))] shadow-[0_30px_60px_-30px_hsl(350_70%_30%/0.8)]">
-        <div className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.12),transparent)]" />
-        <div className="relative flex items-center justify-between">
-          <span className="font-display text-3xl italic leading-none">D<span className="opacity-60">/</span>B</span>
-          <div className="flex items-center gap-2">
-            {vip && <span className="rounded-full bg-white/15 px-2.5 py-1 font-body text-[9px] tracking-luxe">{t.vip}</span>}
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5 font-body text-xs"><Flame className="h-3.5 w-3.5" /> {done.length}</span>
-            <button onClick={onLogout} aria-label={t.logout} className="h-8 w-8 rounded-full bg-white/15 inline-flex items-center justify-center"><LogOut className="h-3.5 w-3.5" /></button>
-          </div>
+      {/* top row + greeting */}
+      <div className="flex items-center justify-end">
+        <div className="flex items-center gap-2">
+          {vip && <span className="rounded-full bg-primary text-primary-foreground px-2.5 py-1 font-body text-[9px] tracking-luxe">{t.vip}</span>}
+          <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1.5 font-body text-xs"><Flame className="h-3.5 w-3.5 text-[hsl(var(--vermilion))]" /> {done.length}</span>
+          <button onClick={onLogout} aria-label={t.logout} className="h-8 w-8 rounded-full bg-secondary inline-flex items-center justify-center"><LogOut className="h-3.5 w-3.5" /></button>
         </div>
+      </div>
+      <h1 className="font-display text-[2.6rem] sm:text-5xl leading-[1.05] -mt-4">{name ? <>{t.ready.split("{n}")[0]}<em className="text-[hsl(var(--vermilion))]">{name}</em>{t.ready.split("{n}")[1]}</> : t.readyNo}</h1>
 
-        {/* week strip */}
-        <div className="relative grid grid-cols-7 gap-1 mt-5 text-center">
-          {week.map((d, i) => {
-            const isToday = i === pos.day; const ok = isDone(i); const train = d.type === "train";
-            return (
-              <div key={i} className="flex flex-col items-center gap-1.5">
-                <span className={`font-body text-[10px] ${isToday ? "font-semibold" : "opacity-70"}`}>{isToday ? t.today.toUpperCase().slice(0, 5) : t.days[i]}</span>
-                <span className={`h-8 w-8 rounded-full inline-flex items-center justify-center font-body text-[11px] ${ok ? "bg-white text-[hsl(355_72%_36%)]" : isToday ? "ring-2 ring-white bg-white/15" : train ? "bg-white/15" : "border border-white/20"}`}>
-                  {ok ? <Check className="h-4 w-4" /> : train ? <Dumbbell className="h-3.5 w-3.5 opacity-80" /> : <span className="h-1 w-1 rounded-full bg-white/50" />}
-                </span>
-              </div>
-            );
-          })}
-        </div>
+      {/* week strip */}
+      <div className="grid grid-cols-7 gap-1 text-center -mt-2">
+        {week.map((d, i) => {
+          const isToday = i === pos.day; const ok = isDone(i); const train = d.type === "train";
+          return (
+            <div key={i} className="flex flex-col items-center gap-1.5">
+              <span className={`font-body text-[10px] ${isToday ? "font-semibold text-[hsl(var(--vermilion))]" : "text-muted-foreground"}`}>{isToday ? t.today.toUpperCase().slice(0, 5) : t.days[i]}</span>
+              <span className={`h-9 w-9 rounded-full inline-flex items-center justify-center ${ok ? "bg-primary text-primary-foreground" : isToday ? "bg-[hsl(var(--vermilion))] text-white" : train ? "bg-secondary" : "border border-border"}`}>
+                {ok ? <Check className="h-4 w-4" /> : train ? <Dumbbell className="h-3.5 w-3.5 opacity-80" /> : <span className="h-1 w-1 rounded-full bg-muted-foreground/50" />}
+              </span>
+            </div>
+          );
+        })}
+      </div>
 
-        <h1 className="relative mt-6 font-display text-[2.4rem] sm:text-5xl leading-[1.05]"><em>{name ? t.ready.replace("{n}", name) : t.readyNo}</em></h1>
-        <p className="relative font-body text-sm text-white/80 mt-1">{s ? t.sub : today.type === "rest" ? t.rest : t.easy}</p>
-
-        <span className="relative mt-5 inline-flex items-center gap-1.5 rounded-full bg-white text-[hsl(355_72%_36%)] px-3 py-1 font-body text-[10px] font-medium"><Sparkles className="h-3 w-3" /> {t.special}</span>
-        <div className="relative mt-3 flex items-end justify-between gap-3">
-          <div>
-            <div className="font-display text-5xl leading-none">{s ? s.minutes : today.type === "rest" ? 0 : 20} <span className="text-2xl">min</span></div>
-            <div className="font-body text-sm text-white/85 mt-1">{title}{s && s.rounds > 1 ? ` · ${s.rounds} ${t.rounds}` : ""}</div>
-          </div>
-          {isDone(pos.day) && <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1.5 font-body text-[11px]"><Check className="h-3.5 w-3.5" /> {t.doneToday}</span>}
+      {/* today's workout: one big red card */}
+      <button onClick={() => (s ? setDetail({ s, title, today: true }) : go("plan"))} className="relative w-full overflow-hidden rounded-[2rem] text-white text-left min-h-[27rem] p-6 flex flex-col bg-[radial-gradient(90%_80%_at_70%_30%,hsl(6_90%_62%),hsl(4_80%_50%)_55%,hsl(355_72%_38%))] shadow-[0_30px_60px_-30px_hsl(350_70%_30%/0.8)]">
+        {exKeys[0] && <img src={`${import.meta.env.BASE_URL}ex/${exKeys[0]}-2.webp`} alt="" onError={(e) => { e.currentTarget.style.display = "none"; }} className="absolute left-1/2 -translate-x-1/2 top-[12%] w-[105%] max-w-none h-auto object-contain drop-shadow-[0_20px_25px_rgba(80,0,0,0.35)]" />}
+        <span className="relative self-start inline-flex items-center gap-1.5 rounded-full bg-white text-[hsl(355_72%_36%)] px-3 py-1 font-body text-[10px] font-medium"><Sparkles className="h-3 w-3" /> {t.special}</span>
+        <span className="absolute top-5 right-5 h-14 w-14 rounded-full bg-white text-[hsl(4_80%_50%)] inline-flex items-center justify-center shadow-lg"><Play className="h-6 w-6 translate-x-0.5" fill="currentColor" /></span>
+        <div className="relative mt-auto">
+          <div className="font-body text-[10px] tracking-luxe uppercase text-white/85">{t.today} · {s ? s.minutes : today.type === "rest" ? 0 : 20} min</div>
+          <div className="font-display text-4xl leading-[1.05] mt-2">{title}</div>
+          <div className="font-body text-sm text-white/85 mt-2">{s ? (s.rounds > 1 ? `${s.rounds} ${t.rounds} · ` : "") + `${new Set(s.items.map((x) => x.ex)).size} ${t.ex}` : today.type === "rest" ? t.rest : t.easy}</div>
+          {isDone(pos.day) && <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1.5 font-body text-[11px]"><Check className="h-3.5 w-3.5" /> {t.doneToday}</span>}
         </div>
-        <div className="relative mt-4 flex items-center gap-2">
-          <div className="flex-1 flex gap-2 overflow-hidden">
-            {exKeys.map((k) => (
-              <span key={k} className="h-14 w-16 shrink-0 rounded-2xl bg-[hsl(37_40%_93%)] p-1 [&>svg]:w-full [&>svg]:h-full" dangerouslySetInnerHTML={{ __html: ALL_EXERCISES[k].frames[Math.min(1, ALL_EXERCISES[k].frames.length - 1)].svg }} />
-            ))}
-            {!exKeys.length && <span className="h-14 flex-1 rounded-2xl bg-white/10 inline-flex items-center justify-center"><HeartPulse className="h-5 w-5 opacity-80" /></span>}
-          </div>
-          <button onClick={() => (s ? setDetail({ s, title, today: true }) : go("plan"))} aria-label="Start" className="h-14 w-14 shrink-0 rounded-2xl bg-white text-[hsl(355_72%_36%)] inline-flex items-center justify-center shadow-lg"><ArrowRight className="h-5 w-5" /></button>
-        </div>
-        <button onClick={() => setBuilder(true)} className="relative mt-4 w-full flex items-center gap-3 rounded-2xl border border-white/25 bg-white/10 p-3 text-left">
-          <span className="h-10 w-10 rounded-xl bg-white/20 inline-flex items-center justify-center"><SlidersHorizontal className="h-4 w-4" /></span>
-          <span className="flex-1 font-body text-sm font-medium">{g.custom}</span><ChevronRight className="h-4 w-4 opacity-80" />
-        </button>
-      </section>
+      </button>
+      <button onClick={() => setBuilder(true)} className="w-full flex items-center gap-3 rounded-[1.4rem] border border-border bg-card p-3 text-left -mt-2">
+        <span className="h-10 w-10 rounded-xl bg-[hsl(var(--vermilion)/0.12)] text-[hsl(var(--vermilion))] inline-flex items-center justify-center"><SlidersHorizontal className="h-4 w-4" /></span>
+        <span className="flex-1 font-body text-sm font-medium">{g.custom}</span><ChevronRight className="h-4 w-4 text-muted-foreground" />
+      </button>
 
       {/* quick buttons */}
       <div className="grid grid-cols-2 gap-3">
