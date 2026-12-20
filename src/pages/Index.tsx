@@ -2,7 +2,6 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Crown, Check, Trophy, Heart, Sparkles, ArrowRight, Camera, Dumbbell, ShieldCheck, UserPlus, ClipboardCheck } from "lucide-react";
-import methodImg from "@/assets/method-products.webp";
 import coachPhoto from "@/assets/coach-dalila.webp";
 import coachBubble from "@/assets/coach-bubble.webp";
 import heroGlow from "@/assets/hero-train-glow.jpg";
@@ -23,7 +22,6 @@ import { useLang } from "@/i18n";
 import { PhoneTile, SCREENS } from "@/pages/Plans";
 import { IG_DM, IG_PROFILE, getProducts, getRitual } from "@/data/catalog";
 
-const methodIcons = [Dumbbell, Heart, Sparkles];
 
 // Copy for the redesigned sections (hero chips, numbers, record card).
 const NX = {
@@ -32,6 +30,14 @@ const NX = {
   sr: { chip1: ["2,70 €", "nedeljno, lični plan"], chip2: ["30+", "vežbi sa uputstvom"], nums: [["30+", "vežbi sa uputstvom i slikama"], ["250+", "namirnica u Smart Plate"], ["4", "nedelje lični plan, po tvojim odgovorima"], ["1:1", "nedeljni check-in sa mnom"], ["15'", "najkraći trening, do 45 minuta"], ["4", "jezika: SR, EN, DE, SQ"]], swipe: "Prevuci", prodBtn: "Piši mi za cene", rec: ["Svaki rekord", "se slavi."], bravo: ["Bravo!", "Trening završen."], ex: "Primer iz naloga", streak: "Niz: 5 dana zaredom" },
   sq: { chip1: ["2,70 €", "në javë, plan personal"], chip2: ["30+", "ushtrime me udhëzim"], nums: [["30+", "ushtrime me udhëzim dhe foto"], ["250+", "ushqime në Smart Plate"], ["4", "javë plan personal, nga përgjigjet e tua"], ["1:1", "check-in javor me mua"], ["15'", "stërvitja më e shkurtër, deri në 45 minuta"], ["4", "gjuhë: SQ, EN, DE, SR"]], swipe: "Rrëshqit", prodBtn: "Më shkruaj për çmimet", rec: ["Çdo rekord", "festohet."], bravo: ["Bravo!", "Stërvitja përfundoi."], ex: "Shembull nga llogaria", streak: "Seri: 5 ditë rresht" },
 };
+// Method section tabs: what each part of the method gives you.
+const MT = {
+  en: { tabs: [{ name: "Training", points: ["A plan made from your answers", "Exercises with pictures and a timer", "Missed a day? Your plan moves with you"] }, { name: "Food", points: ["Your calories and protein, worked out for you", "Smart Plate: log your food in seconds", "A protein shake breakfast that keeps you full"] }, { name: "Mindset", points: ["Small daily habits you can tick off", "Weekly check-in with your numbers", "Me by your side, every week"] }] },
+  de: { tabs: [{ name: "Training", points: ["Ein Plan aus deinen Antworten", "Übungen mit Bildern und Timer", "Einen Tag verpasst? Dein Plan geht mit"] }, { name: "Ernährung", points: ["Deine Kalorien und dein Protein, für dich berechnet", "Smart Plate: Essen in Sekunden eintragen", "Ein Protein-Shake-Frühstück, das satt macht"] }, { name: "Mindset", points: ["Kleine tägliche Gewohnheiten zum Abhaken", "Wöchentlicher Check-in mit deinen Werten", "Ich an deiner Seite, jede Woche"] }] },
+  sr: { tabs: [{ name: "Trening", points: ["Plan po tvojim odgovorima", "Vežbe sa slikama i tajmerom", "Propustila si dan? Plan ide uz tebe"] }, { name: "Ishrana", points: ["Tvoje kalorije i proteini, izračunati za tebe", "Smart Plate: upiši hranu za par sekundi", "Doručak sa proteinskim šejkom koji drži sitost"] }, { name: "Stav", points: ["Male dnevne navike koje štikliraš", "Nedeljni check-in sa tvojim brojevima", "Ja uz tebe, svake nedelje"] }] },
+  sq: { tabs: [{ name: "Stërvitja", points: ["Plan nga përgjigjet e tua", "Ushtrime me foto dhe kohëmatës", "E humbe një ditë? Plani shkon me ty"] }, { name: "Ushqimi", points: ["Kaloritë dhe proteinat e tua, të llogaritura për ty", "Smart Plate: shëno ushqimin në pak sekonda", "Mëngjes me shejk proteinik që të mban të ngopur"] }, { name: "Qëndrimi", points: ["Zakone të vogla ditore që i shënon", "Check-in javor me numrat e tu", "Unë pranë teje, çdo javë"] }] },
+};
+const methodShots = [stepWorkout, stepFood, stepCheck];
 const stepShots = [stepCheck, stepFood, stepWorkout];
 const stepTone = ["bg-stage text-[hsl(37_40%_90%)]", "bg-vermilion text-white", "bg-secondary text-foreground"];
 const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
@@ -62,6 +68,7 @@ const Index = () => {
   useHashScroll();
 
   const nx = NX[lang];
+  const [methodTab, setMethodTab] = useState(0);
   const homeProducts = getProducts(lang).slice(0, 4);
 
   return (
@@ -192,41 +199,36 @@ const Index = () => {
         </div>
       </section>
 
-      {/* METHOD - pill image that opens up on scroll */}
+      {/* METHOD - tabs that switch between training, food and mindset, each with a real account screen */}
       <section className="py-20 md:py-32 bg-background overflow-hidden">
-        <div className="container mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-14" data-reveal="words" key={lang}>
+        <div className="container mx-auto max-w-5xl">
+          <div className="mb-8 md:text-center" data-reveal="words" key={lang}>
             <SectionLabel>{t.method.label}</SectionLabel>
-            <h2 className="font-display text-[2.6rem] leading-[1.05] sm:text-5xl md:text-6xl mb-6">
-              <Words text={t.method.h2a} /> <br />
+            <h2 className="font-display text-[2.6rem] leading-[1.05] sm:text-5xl md:text-6xl">
+              <Words text={t.method.h2a} /> <br className="hidden md:block" />
               <em className="font-normal"><Words text={t.method.h2b} className="gold-text" start={0.2} /></em>
             </h2>
           </div>
-          <p className="font-body text-muted-foreground text-center max-w-xl mx-auto mb-16 leading-relaxed" data-reveal="blur">{t.method.p}</p>
-
-          <div data-progress className="pill-expand relative aspect-[21/11] sm:aspect-[21/9] overflow-hidden bg-[#0F372B]">
-            <img src={methodImg} alt={t.method.imgAlt} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-            <div className="absolute bottom-6 inset-x-0 hidden sm:flex flex-wrap justify-center gap-3 px-4">
-              {t.method.chips.map((label, i) => {
-                const Icon = methodIcons[i];
-                return (
-                  <span key={i} data-reveal="blur" data-reveal-delay={String(i + 1)} className="inline-flex items-center gap-2 rounded-full bg-background/85 backdrop-blur px-4 py-2 font-body text-[10px] tracking-luxe uppercase text-foreground">
-                    <Icon className="h-3.5 w-3.5 text-gold" /> {label}
-                  </span>
-                );
-              })}
-            </div>
+          <div role="tablist" className="flex gap-2 md:justify-center" data-reveal>
+            {MT[lang].tabs.map((tab, i) => (
+              <button key={i} role="tab" aria-selected={methodTab === i} onClick={() => setMethodTab(i)}
+                className={`flex-1 md:flex-none md:px-10 py-3 rounded-full border font-body text-sm transition-colors ${methodTab === i ? "bg-primary text-primary-foreground border-primary" : "border-border hover:border-primary/60"}`}>
+                {tab.name}
+              </button>
+            ))}
           </div>
-          <div className="sm:hidden flex flex-wrap justify-center gap-2 mt-5">
-            {t.method.chips.map((label, i) => {
-              const Icon = methodIcons[i];
-              return (
-                <span key={i} data-reveal="blur" data-reveal-delay={String(i + 1)} className="inline-flex items-center gap-2 rounded-full bg-secondary border border-border px-4 py-2 font-body text-[10px] tracking-luxe uppercase text-foreground">
-                  <Icon className="h-3.5 w-3.5 text-gold" /> {label}
-                </span>
-              );
-            })}
+          <div key={methodTab} className="animate-fade-up mt-5 rounded-[2rem] bg-card border border-border overflow-hidden grid md:grid-cols-2 md:items-end">
+            <div className="p-6 md:p-10 md:self-center">
+              <h3 className="font-display text-3xl md:text-4xl">{MT[lang].tabs[methodTab].name}</h3>
+              <ul className="mt-3">
+                {MT[lang].tabs[methodTab].points.map((pt) => (
+                  <li key={pt} className="flex gap-3 py-2.5 border-b border-border last:border-0 font-body text-sm text-muted-foreground"><Check className="h-4 w-4 shrink-0 mt-0.5 text-primary" />{pt}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="h-72 md:h-[26rem] overflow-hidden px-8 md:px-12 pt-2">
+              <img src={methodShots[methodTab]} alt="" loading="lazy" className="w-full max-w-xs mx-auto rounded-t-[1.6rem] shadow-[0_-10px_40px_rgba(0,0,0,0.35)]" />
+            </div>
           </div>
         </div>
       </section>
