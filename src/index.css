@@ -396,3 +396,57 @@
 @keyframes hero-glow-in { from { opacity: 0; filter: blur(24px); transform: scale(1.06); } to { opacity: 1; filter: blur(0); transform: scale(1); } }
 @keyframes hero-glow-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.82; } }
 @media (prefers-reduced-motion: reduce) { .hero-glow { animation: none; opacity: 0.85; } }
+
+/* ───────── Preview: colours from the ad video across the whole site ───────── */
+:root, .dark {
+  --background: 160 40% 13%;        /* deep video green */
+  --foreground: 40 30% 92%;
+  --card: 158 34% 18%;
+  --card-foreground: 40 30% 92%;
+  --popover: 158 34% 18%;
+  --popover-foreground: 40 30% 92%;
+  --primary: 152 42% 62%;           /* mint glow */
+  --primary-foreground: 160 50% 9%;
+  --secondary: 158 36% 16%;
+  --secondary-foreground: 40 30% 92%;
+  --muted: 158 30% 20%;
+  --muted-foreground: 150 18% 70%;
+  --accent: 156 30% 22%;
+  --accent-foreground: 40 30% 92%;
+  --border: 155 24% 26%;
+  --input: 155 24% 26%;
+  --ring: 152 42% 62%;
+  --gold: 152 42% 62%;
+  --gold-light: 152 45% 74%;
+  --gold-dark: 152 40% 45%;
+  --vermilion: 5 85% 60%;
+  --ink: 40 30% 92%;
+  --cream: 160 40% 13%;
+  --sand: 158 36% 16%;
+  --clay: 152 30% 40%;
+  --gradient-gold: linear-gradient(135deg, hsl(150 55% 80%), hsl(152 45% 64%) 55%, hsl(156 40% 50%));
+  --gradient-warm: linear-gradient(180deg, hsl(160 40% 13%), hsl(158 36% 16%));
+  --gradient-fade: linear-gradient(180deg, transparent, hsl(160 40% 13% / 0.95));
+  --shadow-gold: 0 24px 60px -24px hsl(152 60% 50% / 0.35);
+  --shadow-soft: 0 30px 80px -30px hsl(0 0% 0% / 0.55);
+}
+body {
+  background:
+    radial-gradient(60% 40% at 70% 10%, hsl(152 40% 40% / 0.25), transparent 70%),
+    radial-gradient(50% 35% at 20% 60%, hsl(152 40% 40% / 0.18), transparent 70%),
+    hsl(var(--background));
+  background-attachment: fixed;
+}
+/* film grain like the video */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: 0.09; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.bg-stage {
+  --gold: 40 30% 92%;
+  --gradient-gold: linear-gradient(135deg, hsl(150 55% 80%), hsl(152 45% 64%) 55%, hsl(156 40% 50%));
+  background:
+    radial-gradient(55% 50% at 65% 40%, hsl(152 45% 45% / 0.35), transparent 70%),
+    linear-gradient(180deg, hsl(160 45% 11%), hsl(160 40% 15%));
+}
+.bg-stage .bg-gold { color: hsl(160 50% 9%); }

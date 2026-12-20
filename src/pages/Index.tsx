@@ -73,7 +73,7 @@ const Index = () => {
           <source media="(min-width: 768px)" srcSet={heroGlowWide} />
           <img src={heroGlow} alt="" aria-hidden="true" className="hero-glow absolute inset-0 w-full h-full object-cover object-[50%_35%] pointer-events-none" />
         </picture>
-        <div className="absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-[hsl(160_55%_9%)] via-[hsl(160_55%_9%/0.55)] to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-[32%] bg-gradient-to-t from-[hsl(160_55%_9%)] via-[hsl(160_55%_9%/0.45)] to-transparent pointer-events-none" />
         <div className="container mx-auto relative z-10 mt-auto pb-14 md:pb-20 text-center">
           <p className="animate-blur-up font-body text-[11px] tracking-luxe uppercase text-[hsl(var(--vermilion))] md:text-[hsl(37_40%_90%/0.85)] mb-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]" style={{ animationDelay: "0.4s" }}>Dalila Bahtijarevic · FitLife Coach</p>
           <h1 key={lang} className="words-in font-display leading-[0.95] text-[3.6rem] sm:text-7xl lg:text-[7rem] drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
@@ -307,9 +307,9 @@ const Index = () => {
       </section>
 
       {/* CTA - every record gets celebrated */}
-      <section className="relative overflow-hidden bg-[#2a0807] text-white">
+      <section className="relative overflow-hidden bg-[#0b2219] text-white">
         <img src={recordGlow} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 w-full h-full object-cover scale-110 blur-[6px] opacity-90" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(42,8,7,0.55),transparent_35%,transparent_60%,rgba(42,8,7,0.85))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(10,32,24,0.6),transparent_35%,transparent_60%,rgba(10,32,24,0.9))]" />
         <div className="relative container mx-auto max-w-xl py-20 md:py-28 min-h-[100svh] md:min-h-0 flex flex-col">
           <div className="text-center" data-reveal="words" key={lang}>
             <p className="font-body text-[11px] tracking-luxe uppercase text-white/80 mb-3">{t.cta.label}</p>
@@ -323,7 +323,7 @@ const Index = () => {
             </div>
           </div>
           <div className="mt-auto flex flex-col sm:flex-row gap-3 justify-center">
-            <Button size="lg" onClick={() => openAuth("register")} className="bg-white text-[hsl(var(--vermilion))] hover:bg-white/90 rounded-full font-body text-xs tracking-luxe uppercase h-14 px-10">{t.hero.start}</Button>
+            <Button size="lg" onClick={() => openAuth("register")} className="bg-vermilion text-white hover:bg-vermilion/90 rounded-full font-body text-xs tracking-luxe uppercase h-14 px-10">{t.hero.start}</Button>
             <Button size="lg" onClick={() => openAuth("login")} variant="outline" className="border-white/70 text-white hover:bg-white/10 hover:text-white rounded-full font-body text-xs tracking-luxe uppercase h-14 px-10 bg-transparent">{t.nav.signIn}</Button>
           </div>
         </div>

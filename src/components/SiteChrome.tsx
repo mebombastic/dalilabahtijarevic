@@ -206,8 +206,8 @@ import afterLight from "@/assets/after-light.png";
 
 /** "after." logo, dark ink in light mode, light ink in dark mode. */
 const AfterLogo = ({ className = "h-4" }: { className?: string }) => (<>
-  <img src={afterDark} alt="after." className={`${className} w-auto dark:hidden`} />
-  <img src={afterLight} alt="after." className={`${className} w-auto hidden dark:block`} />
+  <img src={afterDark} alt="after." className={`${className} w-auto hidden`} />
+  <img src={afterLight} alt="after." className={`${className} w-auto block`} />
 </>);
 
 export const SiteFooter = ({ onAuth }: { onAuth: (mode: "register" | "login") => void }) => {
