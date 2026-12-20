@@ -5,7 +5,7 @@ import { Crown, Check, Trophy, Heart, Sparkles, ArrowRight, Camera, Dumbbell, Sh
 import methodImg from "@/assets/method-products.webp";
 import coachPhoto from "@/assets/coach-dalila.webp";
 import coachBubble from "@/assets/coach-bubble.webp";
-import heroCut from "@/assets/hero-dalila-cut.webp";
+import heroGreen from "@/assets/hero-dalila-green.webp";
 import recordGlow from "@/assets/record-glow.jpg";
 import stepCheck from "@/assets/step-check.webp";
 import stepFood from "@/assets/step-food.webp";
@@ -66,36 +66,26 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <SiteHeader onAuth={openAuth} />
-      {/* HERO - Dalila first, short text, one main button */}
-      <section id="top" data-progress="through" className="bg-stage relative overflow-hidden pt-24 text-[hsl(37_40%_90%)]">
-        <div className="container mx-auto relative grid md:grid-cols-2 md:items-end md:min-h-[calc(100svh-6rem)]">
-          <div className="relative md:order-2 h-[58svh] min-h-[380px] md:h-[82svh] -mx-4 md:mx-0">
-            <div className="absolute inset-0 bg-[radial-gradient(60%_55%_at_65%_45%,hsl(160_35%_24%),transparent_70%)]" />
-            <img src={heroCut} alt="Coach Dalila Bahtijarevic" className="animate-blur-up absolute bottom-0 right-0 h-full w-auto max-w-none object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_72%,transparent)]" style={{ animationDelay: "0.2s" }} />
-            {[nx.chip1, nx.chip2].map(([big, small], i) => (
-              <div key={big} className={`absolute z-10 left-4 md:left-0 ${i ? "top-[34%]" : "top-[14%]"}`}>
-                <div className="animate-blur-up" style={{ animationDelay: `${1.4 + i * 0.2}s` }}>
-                  <div className="animate-bob rounded-2xl bg-[hsl(160_40%_12%/0.55)] backdrop-blur-md border border-white/10 px-4 py-3" style={{ "--bd": `${-i * 2}s` } as CSSProperties}>
-                    <div className="font-display text-2xl leading-none">{big}</div>
-                    <div className="font-body text-[11px] opacity-85 mt-1">{small}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
+      {/* HERO - Dalila blended into the green, text on top */}
+      <section id="top" data-progress="through" className="bg-stage relative overflow-hidden min-h-[100svh] pt-24 flex flex-col text-[hsl(37_40%_90%)]">
+        <div aria-hidden="true" className="absolute inset-x-0 top-16 md:top-20 flex justify-center pointer-events-none">
+          <div className="relative w-[125%] max-w-[860px] md:w-auto md:h-[68svh] aspect-[825/682] shrink-0">
+            <img src={heroGreen} alt="" className="animate-blur-up absolute inset-0 w-full h-full object-contain opacity-75 [mask-image:radial-gradient(60%_70%_at_50%_42%,black_40%,transparent_100%)]" style={{ animationDelay: "0.2s" }} />
           </div>
-          <div className="relative z-10 md:order-1 -mt-24 md:mt-0 pb-14 md:pb-28">
-            <p className="animate-blur-up font-body text-[11px] tracking-luxe uppercase text-[hsl(var(--vermilion))] mb-3" style={{ animationDelay: "0.4s" }}>Dalila Bahtijarevic · FitLife Coach</p>
-            <h1 key={lang} className="words-in font-display leading-[0.95] text-[3.6rem] sm:text-7xl lg:text-[6.5rem] drop-shadow-[0_10px_30px_rgba(0,0,0,0.45)]">
-              <Words text={`${t.hero.h1a} ${t.hero.h1b}`} start={0.6} /><br />
-              <em className="font-normal"><Words text={t.hero.h1c} className="gold-text" start={0.8} /></em>
-            </h1>
-            <p className="animate-blur-up font-body text-base md:text-lg text-[hsl(37_40%_90%/0.8)] max-w-md mt-5 leading-relaxed" style={{ animationDelay: "1.1s" }}>{t.hero.text}</p>
-            <div className="animate-blur-up mt-7 flex flex-col sm:flex-row sm:items-center gap-4" style={{ animationDelay: "1.25s" }}>
-              <Button size="lg" onClick={() => openAuth("register")} className="btn-shine bg-vermilion text-white hover:bg-vermilion/90 rounded-full font-body text-xs tracking-luxe uppercase h-14 px-8 w-full sm:w-auto">
-                {t.hero.start}
-              </Button>
-              <Link to="/products" className="inline-flex items-center justify-center gap-2 font-body text-[11px] tracking-luxe uppercase text-[hsl(37_40%_90%/0.8)] hover:text-gold">{t.hero.explore} <ArrowRight className="h-3 w-3" /></Link>
-            </div>
+        </div>
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[hsl(160_55%_9%)] via-[hsl(160_55%_9%/0.7)] to-transparent pointer-events-none" />
+        <div className="container mx-auto relative z-10 mt-auto pb-14 md:pb-20 text-center">
+          <p className="animate-blur-up font-body text-[11px] tracking-luxe uppercase text-[hsl(var(--vermilion))] md:text-[hsl(37_40%_90%/0.85)] mb-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]" style={{ animationDelay: "0.4s" }}>Dalila Bahtijarevic · FitLife Coach</p>
+          <h1 key={lang} className="words-in font-display leading-[0.95] text-[3.6rem] sm:text-7xl lg:text-[7rem] drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+            <Words text={`${t.hero.h1a} ${t.hero.h1b}`} start={0.6} /><br />
+            <em className="font-normal"><Words text={t.hero.h1c} className="gold-text" start={0.8} /></em>
+          </h1>
+          <p className="animate-blur-up font-body text-base md:text-lg text-[hsl(37_40%_90%/0.8)] max-w-md mx-auto mt-5 leading-relaxed" style={{ animationDelay: "1.1s" }}>{t.hero.text}</p>
+          <div className="animate-blur-up mt-7 flex flex-col sm:flex-row sm:justify-center sm:items-center gap-4" style={{ animationDelay: "1.25s" }}>
+            <Button size="lg" onClick={() => openAuth("register")} className="btn-shine bg-vermilion text-white hover:bg-vermilion/90 rounded-full font-body text-xs tracking-luxe uppercase h-14 px-8 w-full sm:w-auto">
+              {t.hero.start}
+            </Button>
+            <Link to="/products" className="inline-flex items-center justify-center gap-2 font-body text-[11px] tracking-luxe uppercase text-[hsl(37_40%_90%/0.8)] hover:text-gold">{t.hero.explore} <ArrowRight className="h-3 w-3" /></Link>
           </div>
         </div>
       </section>
