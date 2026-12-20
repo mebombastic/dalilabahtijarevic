@@ -6,6 +6,7 @@ import methodImg from "@/assets/method-products.webp";
 import coachPhoto from "@/assets/coach-dalila.webp";
 import coachBubble from "@/assets/coach-bubble.webp";
 import heroGlow from "@/assets/hero-train-glow.jpg";
+import heroGlowWide from "@/assets/hero-train-glow-wide.jpg";
 import recordGlow from "@/assets/record-glow.jpg";
 import stepCheck from "@/assets/step-check.webp";
 import stepFood from "@/assets/step-food.webp";
@@ -68,12 +69,11 @@ const Index = () => {
       <SiteHeader onAuth={openAuth} />
       {/* HERO - Dalila blended into the green, text on top */}
       <section id="top" data-progress="through" className="bg-stage relative overflow-hidden min-h-[100svh] pt-24 flex flex-col text-[hsl(37_40%_90%)]">
-        <div aria-hidden="true" className="absolute inset-x-0 top-16 md:top-20 flex justify-center pointer-events-none">
-          <div className="relative w-[118%] max-w-[760px] md:w-auto md:h-[82svh] aspect-[3/4] shrink-0">
-            <img src={heroGlow} alt="" className="hero-glow absolute inset-0 w-full h-full object-cover mix-blend-screen [mask-image:radial-gradient(55%_60%_at_50%_45%,black_45%,transparent_100%)]" />
-          </div>
-        </div>
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[hsl(160_55%_9%)] via-[hsl(160_55%_9%/0.7)] to-transparent pointer-events-none" />
+        <picture>
+          <source media="(min-width: 768px)" srcSet={heroGlowWide} />
+          <img src={heroGlow} alt="" aria-hidden="true" className="hero-glow absolute inset-0 w-full h-full object-cover object-[50%_35%] pointer-events-none" />
+        </picture>
+        <div className="absolute inset-x-0 bottom-0 h-[40%] bg-gradient-to-t from-[hsl(160_55%_9%)] via-[hsl(160_55%_9%/0.55)] to-transparent pointer-events-none" />
         <div className="container mx-auto relative z-10 mt-auto pb-14 md:pb-20 text-center">
           <p className="animate-blur-up font-body text-[11px] tracking-luxe uppercase text-[hsl(var(--vermilion))] md:text-[hsl(37_40%_90%/0.85)] mb-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]" style={{ animationDelay: "0.4s" }}>Dalila Bahtijarevic · FitLife Coach</p>
           <h1 key={lang} className="words-in font-display leading-[0.95] text-[3.6rem] sm:text-7xl lg:text-[7rem] drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
