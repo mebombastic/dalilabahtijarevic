@@ -5,7 +5,7 @@ import { Crown, Check, Trophy, Heart, Sparkles, ArrowRight, Camera, Dumbbell, Sh
 import methodImg from "@/assets/method-products.webp";
 import coachPhoto from "@/assets/coach-dalila.webp";
 import coachBubble from "@/assets/coach-bubble.webp";
-import heroGreen from "@/assets/hero-dalila-green.webp";
+import heroGlow from "@/assets/hero-train-glow.jpg";
 import recordGlow from "@/assets/record-glow.jpg";
 import stepCheck from "@/assets/step-check.webp";
 import stepFood from "@/assets/step-food.webp";
@@ -69,8 +69,8 @@ const Index = () => {
       {/* HERO - Dalila blended into the green, text on top */}
       <section id="top" data-progress="through" className="bg-stage relative overflow-hidden min-h-[100svh] pt-24 flex flex-col text-[hsl(37_40%_90%)]">
         <div aria-hidden="true" className="absolute inset-x-0 top-16 md:top-20 flex justify-center pointer-events-none">
-          <div className="relative w-[125%] max-w-[860px] md:w-auto md:h-[68svh] aspect-[825/682] shrink-0">
-            <img src={heroGreen} alt="" className="animate-blur-up absolute inset-0 w-full h-full object-contain opacity-75 [mask-image:radial-gradient(60%_70%_at_50%_42%,black_40%,transparent_100%)]" style={{ animationDelay: "0.2s" }} />
+          <div className="relative w-[118%] max-w-[760px] md:w-auto md:h-[82svh] aspect-[3/4] shrink-0">
+            <img src={heroGlow} alt="" className="hero-glow absolute inset-0 w-full h-full object-cover mix-blend-screen [mask-image:radial-gradient(55%_60%_at_50%_45%,black_45%,transparent_100%)]" />
           </div>
         </div>
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[hsl(160_55%_9%)] via-[hsl(160_55%_9%/0.7)] to-transparent pointer-events-none" />
