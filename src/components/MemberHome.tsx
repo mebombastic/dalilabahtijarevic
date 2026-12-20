@@ -59,8 +59,8 @@ export const MemberHome = ({ lang, name, userId, profile, startFallback, done, v
   const [detail, setDetail] = useState<{ s: Session; title: string; today: boolean } | null>(null);
   const [playing, setPlaying] = useState(false);
   const [builder, setBuilder] = useState(false);
-  const weeks = useMemo(() => training(profile), [profile]);
   const pos = useMemo(() => planPosition(profile, startFallback), [profile, startFallback]);
+  const weeks = useMemo(() => training(profile, pos.cycle), [profile, pos.cycle]);
   const week = weeks[pos.week];
   const today = week[pos.day];
   const isDone = (i: number) => done.some((x) => x.k === doneKey(pos.cycle, pos.week, i));

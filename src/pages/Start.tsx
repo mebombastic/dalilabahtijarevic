@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ETA_OTHER, RESULTS_NOTE } from "@/data/disclaimer";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -201,8 +202,9 @@ const Start = () => {
             <h1 className="font-display text-5xl leading-none mb-3">{q.result.title}{name ? <> <em className="text-[hsl(var(--vermilion))]">{name}.</em></> : null}</h1>
             <p className="font-body text-sm text-muted-foreground mb-6">
               {n.mode === "lose" ? q.result.lose.replace("{x}", String(Math.abs(n.weekly))) : n.mode === "gain" ? q.result.gain : q.result.keep}
-              {n.weeksToTarget ? ` ${q.result.eta.replace("{x}", String(n.weeksToTarget))}` : ""}
+              {n.weeksToTarget ? ` ${q.result.eta.replace("{x}", String(n.weeksToTarget))}` : ` ${ETA_OTHER[lang]}`}
             </p>
+            <p className="font-body text-[11px] leading-relaxed text-muted-foreground/80 -mt-3 mb-6">{RESULTS_NOTE[lang]}</p>
             <NutritionTiles n={n} lang={lang} />
             <div className="grid grid-cols-2 gap-3 mt-3">
               <div className="rounded-2xl border border-border bg-secondary/40 p-5"><div className="font-body text-[10px] tracking-luxe uppercase text-muted-foreground">{q.result.workouts}</div><div className="font-display text-4xl mt-2">{answers.days}×</div></div>

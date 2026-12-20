@@ -77,12 +77,12 @@ const card = "rounded-[1.8rem] border border-border bg-card";
 
 /** Looks up the session behind a saved "done" key. */
 function useDoneSessions(profile: Answers, done: Done[]) {
-  const weeks = useMemo(() => training(profile), [profile]);
-  return useMemo(() => done.map((x) => {
-    const m = /^c\d+w(\d+)d(\d+)$/.exec(x.k);
-    const s = m ? weeks[+m[1]]?.[+m[2]]?.session : undefined;
+  return useMemo(() => { const byCycle = new Map<number, ReturnType<typeof training>>(); const plan = (c: number) => { if (!byCycle.has(c)) byCycle.set(c, training(profile, c)); return byCycle.get(c)!; };
+    return done.map((x) => {
+    const m = /^c(\d+)w(\d+)d(\d+)$/.exec(x.k);
+    const s = m ? plan(+m[1])[+m[2]]?.[+m[3]]?.session : undefined;
     return { d: x.d, minutes: s?.minutes ?? profile.minutes, exs: s ? Array.from(new Set(s.items.map((i) => i.ex))) : [] };
-  }), [weeks, done, profile.minutes]);
+  }); }, [profile, done]);
 }
 
 const Ring = ({ pct, size = 64, stroke = 7, children }: { pct: number; size?: number; stroke?: number; children?: React.ReactNode }) => {
@@ -384,8 +384,8 @@ export const ProfileTab = ({ lang, name, email, since, profile, startFallback, d
     return n;
   }, [sessions]);
 
-  const weeks = useMemo(() => training(profile), [profile]);
   const pos = useMemo(() => planPosition(profile, startFallback), [profile, startFallback]);
+  const weeks = useMemo(() => training(profile, pos.cycle), [profile, pos.cycle]);
   const [month, setMonth] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
   const todayIdx = pos.week * 7 + pos.day; const today0 = new Date(); today0.setHours(12, 0, 0, 0);
   const trainOn = (d: Date) => { const off = Math.round((d.getTime() - today0.getTime()) / 864e5); const i = (((todayIdx + off) % 28) + 28) % 28; return weeks[Math.floor(i / 7)][i % 7].type === "train"; };

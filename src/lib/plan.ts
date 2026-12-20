@@ -93,23 +93,28 @@ function sessionOrder(a: Answers): Session["title"][] {
   };
   const out: string[] = [];
   const lists = a.goals.length ? a.goals.map((g) => by[g]) : [by.fit];
+  // men: strength/muscle sessions mixed into every plan
+  if (a.sex === "m" && !a.goals.includes("muscle")) lists.splice(1, 0, by.muscle);
   for (let i = 0; i < 4; i++) for (const l of lists) if (!out.includes(l[i])) out.push(l[i]);
   return out;
 }
 
-export function training(a: Answers): Day[][] {
+/** cycle = which 4-week round the member is on (0 = first). Every new round is a bit harder. */
+export function training(a: Answers, cycle = 0): Day[][] {
   const days = Math.min(6, Math.max(2, a.days));
   const order = sessionOrder(a);
-  const lvl = a.level;
+  const man = a.sex === "m";
+  // men train one level harder (more reps, more rounds, harder moves)
+  const lvl = Math.min(3, a.level + (man ? 1 : 0)) as Answers["level"];
   const db = a.equip.includes("db");
   const run = a.equip.includes("run");
-  const baseReps = [8, 10, 12, 15][lvl];
+  const baseReps = [8, 10, 12, 15][lvl] + (man ? 2 : 0);
   const rounds = { 15: [2, 2, 3, 3], 30: [3, 3, 4, 4], 45: [4, 4, 5, 5] }[a.minutes][lvl];
   const push = lvl === 0 ? "kneepush" : "push";
   const FT = [0.3, 0.45, 0.65, 0.9];   // share of the full "for time" volume per level
   const weeks: Day[][] = [];
   for (let w = 0; w < 4; w++) {
-    const grow = 1 + 0.1 * w;                    // +10% reps each week
+    const grow = (1 + 0.1 * w) * (1 + 0.08 * Math.min(cycle, 6)); // +10% each week, +8% each new 4-week round
     const R = (n: number) => Math.max(4, Math.round(n * grow));
     const S = (s: number) => Math.round((s * grow) / 5) * 5;
     const make = (title: string): Session => {

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { RESULTS_NOTE } from "@/data/disclaimer";
 import { Check, X, Crown, Dumbbell, ArrowRight, Calculator, Clock, MapPin, Target, MessageCircle, ChevronDown, ShieldCheck, Zap, RefreshCcw, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AuthDialog } from "@/components/AuthDialog";
@@ -169,6 +170,8 @@ const Plans = () => {
         </div>
       </section>
 
+
+      <p className="container mx-auto max-w-3xl -mt-8 mb-14 text-center font-body text-[11px] leading-relaxed text-muted-foreground">{RESULTS_NOTE[lang]}</p>
 
       {/* Look inside: real screens, swipe */}
       <section className="pb-16">

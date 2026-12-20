@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { ETA_OTHER, RESULTS_NOTE } from "@/data/disclaimer";
 import { Droplets, Flame, Lock, RefreshCw, Timer, Info, Check, Loader2, Pause, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -118,9 +119,9 @@ const DoneBar = ({ lang, entry, onSave, onUndo }: { lang: Lang; entry?: Done; on
 export const PersonalPlan = ({ answers, lang, unlocked, onExercise, onRedo, startFallback, done = [], onDone }: { answers: Answers; lang: Lang; unlocked: boolean; onExercise: (k: string) => void; onRedo: () => void; startFallback?: string; done?: Done[]; onDone?: (next: Done[]) => Promise<void> }) => {
   const q = QUIZ[lang];
   const n = useMemo(() => nutrition(answers), [answers]);
-  const weeks = useMemo(() => training(answers), [answers]);
-  const mealList = useMemo(() => buildMeals(answers, n), [answers, n]);
   const pos = useMemo(() => planPosition(answers, startFallback), [answers, startFallback]);
+  const weeks = useMemo(() => training(answers, pos.cycle), [answers, pos.cycle]);
+  const mealList = useMemo(() => buildMeals(answers, n), [answers, n]);
   const todayIdx = pos.day;
   const [week, setWeek] = useState(pos.week);
   const isDone = (w: number, i: number) => done.find((x) => x.k === doneKey(pos.cycle, w, i));
@@ -141,7 +142,7 @@ export const PersonalPlan = ({ answers, lang, unlocked, onExercise, onRedo, star
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <p className="font-body text-sm text-muted-foreground max-w-xl">{modeText}{n.weeksToTarget ? ` ${q.result.eta.replace("{x}", String(n.weeksToTarget))}` : ""}</p>
+        <p className="font-body text-sm text-muted-foreground max-w-xl">{modeText}{n.weeksToTarget ? ` ${q.result.eta.replace("{x}", String(n.weeksToTarget))}` : ` ${ETA_OTHER[lang]}`}<span className="block mt-2 text-[11px] opacity-80">{RESULTS_NOTE[lang]}</span></p>
         <button onClick={onRedo} className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 h-9 font-body text-[10px] tracking-luxe uppercase hover:border-gold hover:text-gold"><RefreshCw className="h-3 w-3" /> {q.result.redo}</button>
       </div>
       <NutritionTiles n={n} lang={lang} />

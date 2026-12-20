@@ -22,6 +22,14 @@ const Terms = () => (
       program. You participate at your own risk.
     </p>
 
+    <H2>Results Disclaimer</H2>
+    <p>
+      Results depend on following your training, nutrition and habit plan consistently.
+      Every body is different, so results and the time it takes to reach a goal vary from
+      person to person and are not guaranteed. Any time estimates shown in your plan (for
+      example "goal weight in about X weeks") are approximate and assume you follow the plan.
+    </p>
+
     <H2>Accounts</H2>
     <p>
       You are responsible for keeping your login credentials secure and for all activity
