@@ -7,9 +7,6 @@ import coachBubble from "@/assets/coach-bubble.webp";
 import heroGlow from "@/assets/hero-train-glow.jpg";
 import heroGlowWide from "@/assets/hero-train-glow-wide.jpg";
 import recordGlow from "@/assets/record-glow.jpg";
-import stepCheck from "@/assets/step-check.webp";
-import stepFood from "@/assets/step-food.webp";
-import stepWorkout from "@/assets/step-workout.webp";
 import { DailyRitual } from "@/components/DailyRitual";
 import { AuthDialog } from "@/components/AuthDialog";
 import { CookieBanner } from "@/components/CookieBanner";
@@ -37,8 +34,6 @@ const MT = {
   sr: { tabs: [{ name: "Trening", points: ["Plan po tvojim odgovorima", "Vežbe sa slikama i tajmerom", "Propustila si dan? Plan ide uz tebe"] }, { name: "Ishrana", points: ["Tvoje kalorije i proteini, izračunati za tebe", "Smart Plate: upiši hranu za par sekundi", "Doručak sa proteinskim šejkom koji drži sitost"] }, { name: "Stav", points: ["Male dnevne navike koje štikliraš", "Nedeljni check-in sa tvojim brojevima", "Ja uz tebe, svake nedelje"] }] },
   sq: { tabs: [{ name: "Stërvitja", points: ["Plan nga përgjigjet e tua", "Ushtrime me foto dhe kohëmatës", "E humbe një ditë? Plani shkon me ty"] }, { name: "Ushqimi", points: ["Kaloritë dhe proteinat e tua, të llogaritura për ty", "Smart Plate: shëno ushqimin në pak sekonda", "Mëngjes me shejk proteinik që të mban të ngopur"] }, { name: "Qëndrimi", points: ["Zakone të vogla ditore që i shënon", "Check-in javor me numrat e tu", "Unë pranë teje, çdo javë"] }] },
 };
-const methodShots = [stepWorkout, stepFood, stepCheck];
-const stepShots = [stepCheck, stepFood, stepWorkout];
 const stepTone = ["bg-stage text-[hsl(37_40%_90%)]", "bg-vermilion text-white", "bg-secondary text-foreground"];
 const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
@@ -139,7 +134,7 @@ const Index = () => {
                   <p className="font-body text-sm opacity-80 leading-relaxed mt-2">{st.d}</p>
                 </div>
                 <div className="mt-auto px-7 h-64 overflow-hidden">
-                  <img src={stepShots[i]} alt="" loading="lazy" className="w-full rounded-t-[1.6rem] shadow-[0_-10px_40px_rgba(0,0,0,0.25)]" />
+                  <img src={[SCREENS.checkin, SCREENS.nutrition, SCREENS.workout][i][lang]} alt="" loading="lazy" className="w-full rounded-t-[1.6rem] shadow-[0_-10px_40px_rgba(0,0,0,0.25)]" />
                 </div>
               </li>
             ))}
@@ -227,7 +222,7 @@ const Index = () => {
               </ul>
             </div>
             <div className="h-72 md:h-[26rem] overflow-hidden px-8 md:px-12 pt-2">
-              <img src={methodShots[methodTab]} alt="" loading="lazy" className="w-full max-w-xs mx-auto rounded-t-[1.6rem] shadow-[0_-10px_40px_rgba(0,0,0,0.35)]" />
+              <img src={[SCREENS.workout, SCREENS.calc, SCREENS.checkin][methodTab][lang]} alt="" loading="lazy" className="w-full max-w-xs mx-auto rounded-t-[1.6rem] shadow-[0_-10px_40px_rgba(0,0,0,0.35)]" />
             </div>
           </div>
         </div>

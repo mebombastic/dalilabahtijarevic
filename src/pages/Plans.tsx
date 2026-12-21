@@ -56,7 +56,7 @@ export const PhoneTile = ({ screens, tone }: { screens: string[]; tone: "red" | 
     {screens.map((src, i) => (
       <div key={i} className="absolute w-[8.6rem] md:w-[9.2rem] rounded-[1.6rem] bg-[#0b0b0b] p-[5px] shadow-[0_24px_40px_rgba(0,0,0,0.45)]"
         style={screens.length === 1 ? { left: "50%", top: 22, transform: "translateX(-46%) rotate(-9deg)" } : { left: i === 0 ? "14%" : "50%", top: i === 0 ? 34 : 16, transform: `rotate(${i === 0 ? -10 : 6}deg)`, zIndex: i }}>
-        <div className="relative h-[17rem] overflow-hidden rounded-[1.3rem] bg-[#f7f0e8]">
+        <div className="relative h-[17rem] overflow-hidden rounded-[1.3rem] bg-[#163028]">
           <div className="absolute top-1.5 left-1/2 -translate-x-1/2 h-3 w-11 rounded-full bg-[#0b0b0b] z-10" />
           <img src={src} alt="" loading="lazy" className="w-full" />
         </div>

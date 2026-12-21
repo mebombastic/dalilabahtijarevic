@@ -32,19 +32,19 @@ type Lang = "en" | "de" | "sr" | "sq";
 const db = supabase as any;
 
 const T = {
-  en: { days: ["M", "T", "W", "T", "F", "S", "S"], today: "Today", ready: "Ready, {n}?", readyNo: "Ready?", sub: "Let's do today's workout!", rest: "Rest day today. Take a walk and stretch.", easy: "Easy day today, move a little.", special: "Made for you", rounds: "rounds", doneToday: "Done today", workouts: "workouts", ex: "exercises",
+  en: { days: ["M", "T", "W", "T", "F", "S", "S"], today: "Today", ready: "Ready, {n}?", readyNo: "Ready?", sub: "Let's do today's workout!", rest: "Rest day today. Take a walk and stretch.", easy: "Easy day today, move a little.", special: "Made for you", rounds: "rounds", doneToday: "Done today", workouts: "workouts", ex: "exercises", ex1: "exercise",
     quick: [["Smart Plate", "Log your food"], ["My answers", "Change your plan"]], tasks: "Today's tasks",
     t: { coach: ["Question for Dalila", "Ask me anything"], food: ["Nutrition", "Log your food"], habits: ["Habits", "done today"], checkin: ["Check-in", "Sent this week", "Not sent yet"], progress: ["Progress", "Last weight", "Add your numbers"] },
     nav: ["Home", "Training", "Food", "Progress", "Check-in"], logout: "Log out", vip: "VIP" },
-  de: { days: ["M", "D", "M", "D", "F", "S", "S"], today: "Heute", ready: "Bereit, {n}?", readyNo: "Bereit?", sub: "Lass uns das heutige Training machen!", rest: "Heute ist Ruhetag. Geh spazieren und dehn dich.", easy: "Heute ein lockerer Tag, beweg dich ein bisschen.", special: "Für dich gemacht", rounds: "Runden", doneToday: "Heute erledigt", workouts: "Trainings", ex: "Übungen",
+  de: { days: ["M", "D", "M", "D", "F", "S", "S"], today: "Heute", ready: "Bereit, {n}?", readyNo: "Bereit?", sub: "Lass uns das heutige Training machen!", rest: "Heute ist Ruhetag. Geh spazieren und dehn dich.", easy: "Heute ein lockerer Tag, beweg dich ein bisschen.", special: "Für dich gemacht", rounds: "Runden", doneToday: "Heute erledigt", workouts: "Trainings", ex: "Übungen", ex1: "Übung",
     quick: [["Smart Plate", "Essen eintragen"], ["Meine Antworten", "Plan ändern"]], tasks: "Heutige Aufgaben",
     t: { coach: ["Frage an Dalila", "Frag mich alles"], food: ["Ernährung", "Essen eintragen"], habits: ["Gewohnheiten", "heute erledigt"], checkin: ["Check-in", "Diese Woche gesendet", "Noch nicht gesendet"], progress: ["Fortschritt", "Letztes Gewicht", "Werte eintragen"] },
     nav: ["Start", "Training", "Essen", "Fortschritt", "Check-in"], logout: "Abmelden", vip: "VIP" },
-  sr: { days: ["P", "U", "S", "Č", "P", "S", "N"], today: "Danas", ready: "Spremna, {n}?", readyNo: "Spremna?", sub: "Hajde da uradimo današnji trening!", rest: "Danas je dan odmora. Prošetaj i istegni se.", easy: "Danas lagan dan, malo se pokreni.", special: "Posebno za tebe", rounds: "kruga", doneToday: "Urađeno danas", workouts: "treninga", ex: "vežbi",
+  sr: { days: ["P", "U", "S", "Č", "P", "S", "N"], today: "Danas", ready: "Spremna, {n}?", readyNo: "Spremna?", sub: "Hajde da uradimo današnji trening!", rest: "Danas je dan odmora. Prošetaj i istegni se.", easy: "Danas lagan dan, malo se pokreni.", special: "Posebno za tebe", rounds: "kruga", doneToday: "Urađeno danas", workouts: "treninga", ex: "vežbi", ex1: "vežba",
     quick: [["Smart Plate", "Upiši hranu"], ["Moji odgovori", "Promeni plan"]], tasks: "Današnji zadaci",
     t: { coach: ["Pitanje za Dalilu", "Pitaj me bilo šta"], food: ["Ishrana", "Upiši hranu"], habits: ["Navike", "urađeno danas"], checkin: ["Check-in", "Poslat ove nedelje", "Još nije poslat"], progress: ["Napredak", "Poslednja težina", "Upiši svoje brojeve"] },
     nav: ["Početna", "Trening", "Ishrana", "Napredak", "Check-in"], logout: "Odjava", vip: "VIP" },
-  sq: { days: ["H", "M", "M", "E", "P", "Sh", "D"], today: "Sot", ready: "E gatshme, {n}?", readyNo: "E gatshme?", sub: "Hajde ta bëjmë stërvitjen e sotme!", rest: "Sot është ditë pushimi. Shëtit pak dhe zgjatu.", easy: "Sot ditë e lehtë, lëviz pak.", special: "Posaçërisht për ty", rounds: "raunde", doneToday: "Kryer sot", workouts: "stërvitje", ex: "ushtrime",
+  sq: { days: ["H", "M", "M", "E", "P", "Sh", "D"], today: "Sot", ready: "E gatshme, {n}?", readyNo: "E gatshme?", sub: "Hajde ta bëjmë stërvitjen e sotme!", rest: "Sot është ditë pushimi. Shëtit pak dhe zgjatu.", easy: "Sot ditë e lehtë, lëviz pak.", special: "Posaçërisht për ty", rounds: "raunde", doneToday: "Kryer sot", workouts: "stërvitje", ex: "ushtrime", ex1: "ushtrim",
     quick: [["Smart Plate", "Shëno ushqimin"], ["Përgjigjet e mia", "Ndrysho planin"]], tasks: "Detyrat e sotme",
     t: { coach: ["Pyetje për Dalilën", "Më pyet çfarëdo"], food: ["Ushqimi", "Shëno ushqimin"], habits: ["Zakonet", "kryer sot"], checkin: ["Check-in", "Dërguar këtë javë", "Ende i padërguar"], progress: ["Progresi", "Pesha e fundit", "Shëno numrat e tu"] },
     nav: ["Kreu", "Stërvitja", "Ushqimi", "Progresi", "Check-in"], logout: "Dil", vip: "VIP" },
@@ -108,13 +108,13 @@ export const MemberHome = ({ lang, name, userId, profile, startFallback, done, v
 
       {/* today's workout: one big red card */}
       <button onClick={() => (s ? setDetail({ s, title, today: true }) : go("plan"))} className="relative w-full overflow-hidden rounded-[2rem] text-white text-left min-h-[27rem] p-6 flex flex-col bg-[radial-gradient(90%_80%_at_70%_30%,hsl(6_90%_62%),hsl(4_80%_50%)_55%,hsl(355_72%_38%))] shadow-[0_30px_60px_-30px_hsl(350_70%_30%/0.8)]">
-        {exKeys[0] && <img src={`${import.meta.env.BASE_URL}ex/${exKeys[0]}-2.webp`} alt="" onError={(e) => { e.currentTarget.style.display = "none"; }} className="absolute left-1/2 -translate-x-1/2 top-[12%] w-[105%] max-w-none h-auto object-contain drop-shadow-[0_20px_25px_rgba(80,0,0,0.35)]" />}
+        {(exKeys[0] ?? s?.items[0]?.ex) && <img src={`${import.meta.env.BASE_URL}ex/${exKeys[0] ?? s?.items[0]?.ex}-2.webp`} alt="" onError={(e) => { const im = e.currentTarget; if (im.src.endsWith("-2.webp")) im.src = im.src.replace(/-2\.webp$/, "-1.webp"); else im.style.display = "none"; }} className="absolute left-1/2 -translate-x-1/2 top-[12%] w-[105%] max-w-none h-auto object-contain drop-shadow-[0_20px_25px_rgba(80,0,0,0.35)]" />}
         <span className="relative self-start inline-flex items-center gap-1.5 rounded-full bg-white text-[hsl(355_72%_36%)] px-3 py-1 font-body text-[10px] font-medium"><Sparkles className="h-3 w-3" /> {t.special}</span>
         <span className="absolute top-5 right-5 h-14 w-14 rounded-full bg-white text-[hsl(4_80%_50%)] inline-flex items-center justify-center shadow-lg"><Play className="h-6 w-6 translate-x-0.5" fill="currentColor" /></span>
         <div className="relative mt-auto">
           <div className="font-body text-[10px] tracking-luxe uppercase text-white/85">{t.today} · {s ? s.minutes : today.type === "rest" ? 0 : 20} min</div>
           <div className="font-display text-4xl leading-[1.05] mt-2">{title}</div>
-          <div className="font-body text-sm text-white/85 mt-2">{s ? (s.rounds > 1 ? `${s.rounds} ${t.rounds} · ` : "") + `${new Set(s.items.map((x) => x.ex)).size} ${t.ex}` : today.type === "rest" ? t.rest : t.easy}</div>
+          <div className="font-body text-sm text-white/85 mt-2">{s ? (s.rounds > 1 ? `${s.rounds} ${t.rounds} · ` : "") + `${new Set(s.items.map((x) => x.ex)).size} ${new Set(s.items.map((x) => x.ex)).size === 1 ? t.ex1 : t.ex}` : today.type === "rest" ? t.rest : t.easy}</div>
           {isDone(pos.day) && <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1.5 font-body text-[11px]"><Check className="h-3.5 w-3.5" /> {t.doneToday}</span>}
         </div>
       </button>
