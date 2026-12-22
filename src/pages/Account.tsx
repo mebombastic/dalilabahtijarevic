@@ -26,7 +26,7 @@ import pKit from "@/assets/p-kit.webp";
 import { supabase } from "@/integrations/supabase/client";
 import { MEMBER_PLANS } from "@/data/memberPlans";
 import { IG_DM } from "@/data/catalog";
-import { PRICES } from "@/data/payments";
+import { PAYONEER, PRICES } from "@/data/payments";
 import f1Vanilla from "@/assets/f1-vanilla.webp";
 import f1Chocolate from "@/assets/f1-chocolate.webp";
 import f1Raspberry from "@/assets/f1-raspberry.webp";
@@ -326,7 +326,7 @@ const Account = () => {
                     );
                   })}
                 </ol>
-                {!reported && <div className="mb-6"><Button asChild className="w-full sm:w-auto rounded-full h-12 px-8 bg-vermilion text-white hover:bg-vermilion/90 font-body text-[11px] tracking-luxe uppercase"><Link to={`/checkout?plan=${slug}`}><Lock className="mr-2 h-4 w-4" /> {lang === "de" ? "Jetzt bezahlen" : lang === "sr" ? "Plati sada" : lang === "sq" ? "Paguaj tani" : "Pay now"} · {PRICES[slug].toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2 })} €</Link></Button></div>}
+                {!reported && <div className="mb-6"><Button asChild className="w-full sm:w-auto rounded-full h-12 px-8 bg-vermilion text-white hover:bg-vermilion/90 font-body text-[11px] tracking-luxe uppercase"><Link to={`/checkout?plan=${slug}`}><Lock className="mr-2 h-4 w-4" /> {lang === "de" ? "Jetzt bezahlen" : lang === "sr" ? "Plati sada" : lang === "sq" ? "Paguaj tani" : "Pay now"} · {(PAYONEER[slug]?.price ?? PRICES[slug]).toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2 })} €</Link></Button></div>}
                 <p className="font-body text-sm text-muted-foreground leading-relaxed max-w-2xl mb-6">{reported ? m.paidThanks : m.payText}</p>
                 <div className="flex flex-wrap gap-3">
                   <Button asChild variant="outline" className="w-full sm:w-auto rounded-full h-12 px-7 bg-transparent font-body text-[11px] tracking-luxe uppercase"><a href={IG_DM} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-4 w-4" /> {m.payDetails}</a></Button>

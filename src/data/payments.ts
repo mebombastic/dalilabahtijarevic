@@ -11,10 +11,10 @@ export const PAYPAL = {
   currency: "EUR",
 };
 
-/** Monthly prices in euros. */
+/** Price per month in euros, shown on the site (package price ÷ months). */
 export const PRICES: Record<PlanId, number> = {
-  "Strong-and-Toned": 11.7,
-  "VIP-1-1": 15.6,
+  "Strong-and-Toned": 11,
+  "VIP-1-1": 15,
 };
 
 /**
