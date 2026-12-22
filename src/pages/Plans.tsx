@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, type MouseEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { RESULTS_NOTE } from "@/data/disclaimer";
 import { Check, X, Crown, Dumbbell, ArrowRight, Calculator, Clock, MapPin, Target, MessageCircle, ChevronDown, ShieldCheck, Zap, RefreshCcw, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { useReveal } from "@/hooks/use-reveal";
 import { useLang } from "@/i18n";
 import { useAuth, userPlan, isActive, type PlanId } from "@/hooks/use-auth";
 import { PAYONEER, PRICES } from "@/data/payments";
+import { openCardPayment, reportStarted } from "@/lib/cardPay";
 import { PLANS_TEXT } from "@/data/plansText";
 import workoutEn from "@/assets/plans/workout-en.webp";
 import workoutDe from "@/assets/plans/workout-de.webp";
@@ -69,6 +70,7 @@ const Plans = () => {
   const { lang, setLang, t } = useLang();
   const p = PLANS_TEXT[lang];
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"register" | "login">("register");
   const [plan, setPlan] = useState<PlanId>("Strong-and-Toned");
@@ -80,6 +82,14 @@ const Plans = () => {
   const money = (n: number) => n.toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
   const PACK = { en: "{t} for {m} months, paid once", de: "{t} für {m} Monate, einmal bezahlt", sr: "{t} za {m} meseci, plaća se jednom", sq: "{t} për {m} muaj, paguhet një herë" }[lang];
   const packLine = (id: PlanId) => { const k = PAYONEER[id]; return k ? PACK.replace("{t}", money(k.price)).replace("{m}", String(k.months)) : ""; };
+  /** One tap: the card payment opens, and this tab shows what to do next. */
+  const goPay = (e: MouseEvent, id: PlanId) => {
+    const po = PAYONEER[id]; if (!po) return;
+    e.preventDefault();
+    openCardPayment(po.link);
+    if (user) reportStarted(id, user.email || "");
+    navigate(`/checkout?plan=${id}&sent=1`);
+  };
   const packPrice = (id: PlanId) => money(PAYONEER[id]?.price ?? PRICES[id]);
 
   const cards = [
@@ -160,7 +170,7 @@ const Plans = () => {
                       </Button>
                     ) : (
                       <Button asChild className={`w-full h-12 rounded-full font-body text-[11px] tracking-luxe uppercase ${c.dark ? "bg-vermilion text-white hover:bg-vermilion/90" : "bg-primary text-primary-foreground"}`}>
-                        <Link to={`/checkout?plan=${c.id}`}>{t.plans.join} · {packPrice(c.id)} <ArrowRight className="ml-2 h-3.5 w-3.5" /></Link>
+                        <a href={PAYONEER[c.id]?.link ?? `/checkout?plan=${c.id}`} onClick={(e) => goPay(e, c.id)}>{t.plans.join} · {packPrice(c.id)} <ArrowRight className="ml-2 h-3.5 w-3.5" /></a>
                       </Button>
                     )}
                     {!isMine && <p className={`text-center font-body text-[11px] mt-3 ${c.dark ? "text-[hsl(37_40%_90%/0.6)]" : "text-muted-foreground"}`}>{p.note}</p>}
@@ -287,8 +297,8 @@ const Plans = () => {
           <h2 className="font-display text-5xl md:text-6xl leading-[1]"><em className="text-[hsl(var(--vermilion))]">{p.finalA}</em><br />{p.finalB}</h2>
           <p className="font-body text-sm text-[hsl(37_40%_90%/0.75)] mt-5 mb-8">{p.finalSub}</p>
           <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <Link to="/checkout?plan=Strong-and-Toned" className="rounded-full border border-[hsl(37_40%_90%/0.35)] px-6 py-3.5 font-body text-[11px] tracking-luxe uppercase hover:bg-[hsl(37_40%_90%/0.08)]">Strong &amp; Toned · {packPrice("Strong-and-Toned")}</Link>
-            <Link to="/checkout?plan=VIP-1-1" className="rounded-full bg-vermilion text-white px-6 py-3.5 font-body text-[11px] tracking-luxe uppercase">VIP 1:1 · {packPrice("VIP-1-1")}</Link>
+            <a href={PAYONEER["Strong-and-Toned"]?.link} onClick={(e) => goPay(e, "Strong-and-Toned")} className="rounded-full border border-[hsl(37_40%_90%/0.35)] px-6 py-3.5 font-body text-[11px] tracking-luxe uppercase hover:bg-[hsl(37_40%_90%/0.08)]">Strong &amp; Toned · {packPrice("Strong-and-Toned")}</a>
+            <a href={PAYONEER["VIP-1-1"]?.link} onClick={(e) => goPay(e, "VIP-1-1")} className="rounded-full bg-vermilion text-white px-6 py-3.5 font-body text-[11px] tracking-luxe uppercase">VIP 1:1 · {packPrice("VIP-1-1")}</a>
           </div>
         </div>
       </section>

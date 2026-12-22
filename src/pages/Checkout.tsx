@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeft, CheckCircle2, CreditCard, ExternalLink, Lock, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,27 +6,27 @@ import { Input } from "@/components/ui/input";
 import { AuthDialog } from "@/components/AuthDialog";
 import { useLang } from "@/i18n";
 import { useAuth, PLAN_NAMES, type PlanId } from "@/hooks/use-auth";
-import { supabase } from "@/integrations/supabase/client";
 import { PAYONEER, PRICES } from "@/data/payments";
+import { openCardPayment, reportStarted } from "@/lib/cardPay";
 import { SCREENS } from "@/pages/Plans";
 
 const T = {
-  en: { pay: "Pay DB FitLife", pack: "{m}-month package", once: "paid once, no automatic renewal", perMonth: "{x} a month", subtotal: "Subtotal", total: "Total due", contact: "Your details", email: "Email", name: "Full name", method: "Payment", fill: "Enter your email and name to pay.", btn: "Pay by card", secure: "Secure card payment. Use the same email as above.", activate: "I activate your plan by hand, usually within 24 hours after the payment arrives.", terms: "Terms", privacy: "Privacy", back: "Back to plans",
+  en: { pay: "Pay DB FitLife", pack: "{m}-month package", once: "paid once, no automatic renewal", perMonth: "{x} a month", subtotal: "Subtotal", total: "Total due", contact: "Your details", email: "Email", name: "Full name", method: "Payment", fill: "Enter your email and name to pay.", btn: "Pay by card", secure: "Secure card payment.", activate: "I activate your plan by hand, usually within 24 hours after the payment arrives.", terms: "Terms", privacy: "Privacy", back: "Back to plans",
     feats: { "Strong-and-Toned": ["Personal training plan, new every 4 weeks", "Calories, protein and meal ideas", "Workout log and progress"], "VIP-1-1": ["Everything in Strong & Toned", "Smart Plate calculator", "Weekly check-in with Dalila"] },
-    sentTitle: "Finish the payment", sentText: "The card payment opened in a new window. After the payment arrives, I activate your plan within 24 hours.", sentAccount: "Create your account with {email} so your plan is ready for you.", again: "Open the payment again", create: "Create my account", open: "Open my account" },
-  de: { pay: "DB FitLife bezahlen", pack: "{m}-Monats-Paket", once: "einmal bezahlt, keine automatische Verlängerung", perMonth: "{x} pro Monat", subtotal: "Zwischensumme", total: "Gesamtbetrag", contact: "Deine Daten", email: "E-Mail", name: "Vollständiger Name", method: "Zahlung", fill: "Gib E-Mail und Name ein, um zu bezahlen.", btn: "Mit Karte zahlen", secure: "Sichere Kartenzahlung. Nutze dieselbe E-Mail wie oben.", activate: "Ich schalte deinen Plan von Hand frei, meist innerhalb von 24 Stunden nach Zahlungseingang.", terms: "AGB", privacy: "Datenschutz", back: "Zurück zu den Plänen",
+    sentTitle: "Finish the payment", sentText: "The card payment opened in a new window. After the payment arrives, I activate your plan within 24 hours.", sentAccount: "Then create your account with the same email you used for the payment, so your plan is ready for you.", again: "Open the payment again", create: "Create my account", open: "Open my account" },
+  de: { pay: "DB FitLife bezahlen", pack: "{m}-Monats-Paket", once: "einmal bezahlt, keine automatische Verlängerung", perMonth: "{x} pro Monat", subtotal: "Zwischensumme", total: "Gesamtbetrag", contact: "Deine Daten", email: "E-Mail", name: "Vollständiger Name", method: "Zahlung", fill: "Gib E-Mail und Name ein, um zu bezahlen.", btn: "Mit Karte zahlen", secure: "Sichere Kartenzahlung.", activate: "Ich schalte deinen Plan von Hand frei, meist innerhalb von 24 Stunden nach Zahlungseingang.", terms: "AGB", privacy: "Datenschutz", back: "Zurück zu den Plänen",
     feats: { "Strong-and-Toned": ["Persönlicher Trainingsplan, alle 4 Wochen neu", "Kalorien, Eiweiß und Mahlzeiten", "Trainingslog und Fortschritt"], "VIP-1-1": ["Alles aus Strong & Toned", "Smart-Plate-Rechner", "Wöchentlicher Check-in mit Dalila"] },
-    sentTitle: "Schließe die Zahlung ab", sentText: "Die Kartenzahlung wurde in einem neuen Fenster geöffnet. Nach Zahlungseingang schalte ich deinen Plan innerhalb von 24 Stunden frei.", sentAccount: "Erstelle dein Konto mit {email}, damit dein Plan für dich bereit ist.", again: "Zahlung erneut öffnen", create: "Konto erstellen", open: "Mein Konto öffnen" },
-  sr: { pay: "Plati DB FitLife", pack: "Paket od {m} meseci", once: "plaća se jednom, bez automatskog produžavanja", perMonth: "{x} mesečno", subtotal: "Međuzbir", total: "Ukupno za plaćanje", contact: "Tvoji podaci", email: "Email", name: "Ime i prezime", method: "Plaćanje", fill: "Upiši email i ime da bi platila.", btn: "Plati karticom", secure: "Sigurno plaćanje karticom. Koristi isti email kao gore.", activate: "Plan ti aktiviram ručno, obično u roku od 24 sata kad uplata stigne.", terms: "Uslovi", privacy: "Privatnost", back: "Nazad na planove",
+    sentTitle: "Schließe die Zahlung ab", sentText: "Die Kartenzahlung wurde in einem neuen Fenster geöffnet. Nach Zahlungseingang schalte ich deinen Plan innerhalb von 24 Stunden frei.", sentAccount: "Erstelle danach dein Konto mit derselben E-Mail wie bei der Zahlung, damit dein Plan für dich bereit ist.", again: "Zahlung erneut öffnen", create: "Konto erstellen", open: "Mein Konto öffnen" },
+  sr: { pay: "Plati DB FitLife", pack: "Paket od {m} meseci", once: "plaća se jednom, bez automatskog produžavanja", perMonth: "{x} mesečno", subtotal: "Međuzbir", total: "Ukupno za plaćanje", contact: "Tvoji podaci", email: "Email", name: "Ime i prezime", method: "Plaćanje", fill: "Upiši email i ime da bi platila.", btn: "Plati karticom", secure: "Sigurno plaćanje karticom.", activate: "Plan ti aktiviram ručno, obično u roku od 24 sata kad uplata stigne.", terms: "Uslovi", privacy: "Privatnost", back: "Nazad na planove",
     feats: { "Strong-and-Toned": ["Lični plan treninga, nov na svake 4 nedelje", "Kalorije, proteini i ideje za obroke", "Evidencija treninga i napredak"], "VIP-1-1": ["Sve iz Strong & Toned", "Smart Plate kalkulator", "Nedeljni check-in sa Dalilom"] },
-    sentTitle: "Završi plaćanje", sentText: "Plaćanje karticom se otvorilo u novom prozoru. Kad uplata stigne, plan ti aktiviram u roku od 24 sata.", sentAccount: "Napravi nalog sa {email} da te plan čeka spreman.", again: "Otvori plaćanje ponovo", create: "Napravi nalog", open: "Otvori moj nalog" },
-  sq: { pay: "Paguaj DB FitLife", pack: "Paketë {m}-mujore", once: "paguhet një herë, pa rinovim automatik", perMonth: "{x} në muaj", subtotal: "Nëntotali", total: "Totali për pagesë", contact: "Të dhënat e tua", email: "Email", name: "Emri dhe mbiemri", method: "Pagesa", fill: "Shkruaj emailin dhe emrin për të paguar.", btn: "Paguaj me kartë", secure: "Pagesë e sigurt me kartë. Përdor të njëjtin email si më lart.", activate: "Planin ta aktivizoj vetë, zakonisht brenda 24 orëve pasi të arrijë pagesa.", terms: "Kushtet", privacy: "Privatësia", back: "Kthehu te planet",
+    sentTitle: "Završi plaćanje", sentText: "Plaćanje karticom se otvorilo u novom prozoru. Kad uplata stigne, plan ti aktiviram u roku od 24 sata.", sentAccount: "Zatim napravi nalog sa istim emailom koji si upisala pri plaćanju, da te plan čeka spreman.", again: "Otvori plaćanje ponovo", create: "Napravi nalog", open: "Otvori moj nalog" },
+  sq: { pay: "Paguaj DB FitLife", pack: "Paketë {m}-mujore", once: "paguhet një herë, pa rinovim automatik", perMonth: "{x} në muaj", subtotal: "Nëntotali", total: "Totali për pagesë", contact: "Të dhënat e tua", email: "Email", name: "Emri dhe mbiemri", method: "Pagesa", fill: "Shkruaj emailin dhe emrin për të paguar.", btn: "Paguaj me kartë", secure: "Pagesë e sigurt me kartë.", activate: "Planin ta aktivizoj vetë, zakonisht brenda 24 orëve pasi të arrijë pagesa.", terms: "Kushtet", privacy: "Privatësia", back: "Kthehu te planet",
     feats: { "Strong-and-Toned": ["Plan personal stërvitjeje, i ri çdo 4 javë", "Kalori, proteina dhe ide për vakte", "Regjistrim stërvitjesh dhe progres"], "VIP-1-1": ["Gjithçka nga Strong & Toned", "Kalkulatori Smart Plate", "Check-in javor me Dalilën"] },
-    sentTitle: "Përfundo pagesën", sentText: "Pagesa me kartë u hap në një dritare të re. Pasi të arrijë pagesa, planin ta aktivizoj brenda 24 orëve.", sentAccount: "Krijo llogari me {email} që plani të të presë gati.", again: "Hap pagesën përsëri", create: "Krijo llogari", open: "Hap llogarinë time" },
+    sentTitle: "Përfundo pagesën", sentText: "Pagesa me kartë u hap në një dritare të re. Pasi të arrijë pagesa, planin ta aktivizoj brenda 24 orëve.", sentAccount: "Pastaj krijo llogari me të njëjtin email që përdore për pagesën, që plani të të presë gati.", again: "Hap pagesën përsëri", create: "Krijo llogari", open: "Hap llogarinë time" },
 };
 
 const money = (n: number, lang: string) => n.toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
-const validEmail = (e: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.trim());
+
 
 const Checkout = () => {
   const { lang, setLang } = useLang();
@@ -36,27 +36,14 @@ const Checkout = () => {
   const po = PAYONEER[plan];
   const { user, refresh } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState(params.get("sent") === "1");
   const [authOpen, setAuthOpen] = useState(false);
-  const ok = validEmail(email) && name.trim().length >= 2;
-
-  useEffect(() => {
-    if (user) { setEmail((e) => e || user.email || ""); setName((n) => n || (user.user_metadata?.name as string) || ""); }
-  }, [user]);
-
   const pay = () => {
-    if (!po || !ok) return;
-    const em = email.trim().toLowerCase(), nm = name.trim(), at = new Date().toISOString();
-    window.open(po.link, "_blank", "noopener");
+    if (!po) return;
+    openCardPayment(po.link);
     setSent(true);
     window.scrollTo(0, 0);
-    // let Dalila see who went to pay; she activates the plan in Admin once the money arrives
-    (supabase.rpc as unknown as (fn: string, args: object) => PromiseLike<unknown>)("record_payment", {
-      p_order: `card-${Date.now()}`, p_email: em, p_name: nm, p_plan: plan, p_amount: po.price, p_currency: "EUR", p_status: `CARD_STARTED_${po.months}M`, p_test: false,
-    }).then(undefined, () => {});
-    if (user) supabase.auth.updateUser({ data: { plan, payment_reported: at, payment: { provider: "payoneer", id: `${po.months} months`, status: "STARTED", amount: po.price, currency: "EUR", plan, payer: em, test: false, at } } }).then(() => refresh(), () => {});
+    if (user) reportStarted(plan, user.email || "");
   };
 
   const img = (plan === "VIP-1-1" ? SCREENS.homevip : SCREENS.home)[lang];
@@ -107,22 +94,15 @@ const Checkout = () => {
                 <Button onClick={() => navigate("/account")} className="mt-8 w-full h-12 rounded-lg bg-primary text-primary-foreground font-body text-sm">{c.open}</Button>
               ) : (
                 <>
-                  <p className="font-body text-sm mt-8 mb-4">{c.sentAccount.replace("{email}", email.trim())}</p>
+                  <p className="font-body text-sm mt-8 mb-4">{c.sentAccount}</p>
                   <Button onClick={() => setAuthOpen(true)} className="w-full h-12 rounded-lg bg-[hsl(var(--vermilion))] text-white hover:bg-[hsl(var(--vermilion)/0.9)] font-body text-sm">{c.create}</Button>
                 </>
               )}
             </div>
           ) : (
             <>
-              <h2 className="font-body text-base font-semibold mb-3">{c.contact}</h2>
-              <label className="block font-body text-sm text-muted-foreground mb-1.5">{c.email}</label>
-              <Input type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="h-11 rounded-lg bg-background mb-4" />
-              <label className="block font-body text-sm text-muted-foreground mb-1.5">{c.name}</label>
-              <Input autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className="h-11 rounded-lg bg-background mb-7" />
-
               <h2 className="font-body text-base font-semibold mb-3">{c.method}</h2>
-              {!ok && <p className="mb-3 font-body text-xs text-muted-foreground">{c.fill}</p>}
-              <Button type="button" onClick={pay} disabled={!ok || !po} className="w-full h-12 rounded-lg bg-[hsl(var(--vermilion))] text-white hover:bg-[hsl(var(--vermilion)/0.9)] font-body text-sm inline-flex items-center justify-center gap-2"><CreditCard className="h-4 w-4" /> {c.btn} · {money(total, lang)}</Button>
+              <Button type="button" onClick={pay} disabled={!po} className="w-full h-12 rounded-lg bg-[hsl(var(--vermilion))] text-white hover:bg-[hsl(var(--vermilion)/0.9)] font-body text-sm inline-flex items-center justify-center gap-2"><CreditCard className="h-4 w-4" /> {c.btn} · {money(total, lang)}</Button>
               <p className="mt-4 font-body text-xs text-muted-foreground inline-flex items-start gap-1.5"><Lock className="h-3.5 w-3.5 shrink-0 mt-px" /> {c.secure}</p>
               <p className="mt-2 font-body text-xs text-muted-foreground inline-flex items-start gap-1.5"><ShieldCheck className="h-3.5 w-3.5 shrink-0 mt-px" /> Visa · Mastercard</p>
               <p className="mt-4 font-body text-xs text-muted-foreground leading-relaxed">{c.activate}</p>
@@ -133,7 +113,7 @@ const Checkout = () => {
           )}
         </div>
       </main>
-      <AuthDialog open={authOpen} onOpenChange={setAuthOpen} defaultMode="register" lang={lang} onLangChange={setLang} defaultEmail={email.trim()} defaultName={name.trim()} />
+      <AuthDialog open={authOpen} onOpenChange={setAuthOpen} defaultMode="register" lang={lang} onLangChange={setLang} />
     </div>
   );
 };
