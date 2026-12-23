@@ -10,7 +10,7 @@ import { Words } from "@/components/Words";
 import { useReveal } from "@/hooks/use-reveal";
 import { useLang } from "@/i18n";
 import { useAuth, userPlan, isActive, type PlanId } from "@/hooks/use-auth";
-import { PAYONEER, PRICES } from "@/data/payments";
+import { PRICES } from "@/data/payments";
 import { PLANS_TEXT } from "@/data/plansText";
 import workoutEn from "@/assets/plans/workout-en.webp";
 import workoutDe from "@/assets/plans/workout-de.webp";
@@ -78,9 +78,7 @@ const Plans = () => {
   useHashScroll();
   const mine = user && isActive(user) ? userPlan(user) : null;
   const money = (n: number) => n.toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
-  const PACK = { en: "{t} for {m} months, paid once", de: "{t} für {m} Monate, einmal bezahlt", sr: "{t} za {m} meseci, plaća se jednom", sq: "{t} për {m} muaj, paguhet një herë" }[lang];
-  const packLine = (id: PlanId) => { const k = PAYONEER[id]; return k ? PACK.replace("{t}", money(k.price)).replace("{m}", String(k.months)) : ""; };
-  const packPrice = (id: PlanId) => money(PAYONEER[id]?.price ?? PRICES[id]);
+  const weekly = (n: number) => p.perWeek.replace("{x}", money(Math.round((n * 12 / 52) * 100) / 100));
 
   const cards = [
     { id: "Strong-and-Toned" as PlanId, name: "Strong &", em: "Toned", tag: t.plans.strongTag, badge: p.popular, forYou: p.strongFor, feats: p.strong, no: p.strongNo, icon: Dumbbell, dark: false, screens: [SCREENS.home[lang]], tone: "red" as const },
@@ -124,7 +122,7 @@ const Plans = () => {
                   <div className={`font-body text-[10px] tracking-luxe uppercase mb-2 inline-flex items-center gap-2 ${c.dark ? "text-[hsl(var(--vermilion))]" : "text-gold"}`}><Icon className="h-3.5 w-3.5" /> {c.tag}</div>
                   <h2 className="font-display text-5xl leading-none mb-4">{c.name} <em className={c.dark ? "text-[hsl(var(--vermilion))]" : "gold-text"}>{c.em}</em></h2>
                   <p className="font-body"><span className="font-display text-4xl">{money(PRICES[c.id])}</span> <span className={`text-sm ${c.dark ? "text-[hsl(37_40%_90%/0.7)]" : "text-muted-foreground"}`}>{p.perMonth}</span></p>
-                  <p className={`font-body text-xs mt-1 mb-6 ${c.dark ? "text-[hsl(37_40%_90%/0.6)]" : "text-muted-foreground"}`}>{packLine(c.id)}</p>
+                  <p className={`font-body text-xs mt-1 mb-6 ${c.dark ? "text-[hsl(37_40%_90%/0.6)]" : "text-muted-foreground"}`}>{weekly(PRICES[c.id])}</p>
                   <div className={`mb-6 rounded-2xl p-4 ${c.dark ? "bg-[hsl(37_40%_90%/0.06)]" : "bg-secondary/60"}`}>
                     <div className="font-body text-[9px] tracking-luxe uppercase text-[hsl(var(--vermilion))] mb-2">{p.forYou}</div>
                     <ul className="space-y-1.5">{c.forYou.map((f) => <li key={f} className="flex gap-2 font-body text-[13px] leading-snug"><span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[hsl(var(--vermilion))]" />{f}</li>)}</ul>
@@ -160,7 +158,7 @@ const Plans = () => {
                       </Button>
                     ) : (
                       <Button asChild className={`w-full h-12 rounded-full font-body text-[11px] tracking-luxe uppercase ${c.dark ? "bg-vermilion text-white hover:bg-vermilion/90" : "bg-primary text-primary-foreground"}`}>
-                        <Link to={`/checkout?plan=${c.id}`}>{t.plans.join} · {packPrice(c.id)} <ArrowRight className="ml-2 h-3.5 w-3.5" /></Link>
+                        <Link to={`/checkout?plan=${c.id}`}>{t.plans.join} · {money(PRICES[c.id])} <ArrowRight className="ml-2 h-3.5 w-3.5" /></Link>
                       </Button>
                     )}
                     {!isMine && <p className={`text-center font-body text-[11px] mt-3 ${c.dark ? "text-[hsl(37_40%_90%/0.6)]" : "text-muted-foreground"}`}>{p.note}</p>}
@@ -287,8 +285,8 @@ const Plans = () => {
           <h2 className="font-display text-5xl md:text-6xl leading-[1]"><em className="text-[hsl(var(--vermilion))]">{p.finalA}</em><br />{p.finalB}</h2>
           <p className="font-body text-sm text-[hsl(37_40%_90%/0.75)] mt-5 mb-8">{p.finalSub}</p>
           <div className="flex flex-col sm:flex-row justify-center gap-3">
-            <Link to="/checkout?plan=Strong-and-Toned" className="rounded-full border border-[hsl(37_40%_90%/0.35)] px-6 py-3.5 font-body text-[11px] tracking-luxe uppercase hover:bg-[hsl(37_40%_90%/0.08)]">Strong &amp; Toned · {packPrice("Strong-and-Toned")}</Link>
-            <Link to="/checkout?plan=VIP-1-1" className="rounded-full bg-vermilion text-white px-6 py-3.5 font-body text-[11px] tracking-luxe uppercase">VIP 1:1 · {packPrice("VIP-1-1")}</Link>
+            <Link to="/checkout?plan=Strong-and-Toned" className="rounded-full border border-[hsl(37_40%_90%/0.35)] px-6 py-3.5 font-body text-[11px] tracking-luxe uppercase hover:bg-[hsl(37_40%_90%/0.08)]">Strong &amp; Toned · {money(PRICES["Strong-and-Toned"])}</Link>
+            <Link to="/checkout?plan=VIP-1-1" className="rounded-full bg-vermilion text-white px-6 py-3.5 font-body text-[11px] tracking-luxe uppercase">VIP 1:1 · {money(PRICES["VIP-1-1"])}</Link>
           </div>
         </div>
       </section>
