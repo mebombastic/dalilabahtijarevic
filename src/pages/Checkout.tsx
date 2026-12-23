@@ -35,10 +35,7 @@ const Checkout = () => {
   const c = T[lang];
   const [params] = useSearchParams();
   const plan: PlanId = params.get("plan") === "Strong-and-Toned" ? "Strong-and-Toned" : "VIP-1-1";
-  // hidden 1 € test payment (/checkout?plan=test): checks that PayPal works, never activates or changes a plan
-  const isTest = params.get("plan") === "test";
-  const price = isTest ? 1 : PRICES[plan];
-  const planName = isTest ? "Test payment" : PLAN_NAMES[plan];
+  const price = PRICES[plan];
   const { user, refresh } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -71,8 +68,8 @@ const Checkout = () => {
         createOrder: (_d: unknown, actions: PayPalActions) => actions.order.create({
           intent: "CAPTURE",
           purchase_units: [{
-            description: isTest ? "DB FitLife test payment" : `DB FitLife ${PLAN_NAMES[plan]}, 1 month`,
-            custom_id: `${isTest ? "test" : plan}|${live.current.email.trim().toLowerCase()}`.slice(0, 127),
+            description: `DB FitLife ${PLAN_NAMES[plan]}, 1 month`,
+            custom_id: `${plan}|${live.current.email.trim().toLowerCase()}`.slice(0, 127),
             amount: { currency_code: PAYPAL.currency, value: price.toFixed(2) },
           }],
           application_context: { brand_name: "DB FitLife", shipping_preference: "NO_SHIPPING" },
@@ -81,7 +78,6 @@ const Checkout = () => {
           let r: Awaited<ReturnType<PayPalActions["order"]["capture"]>>;
           try { r = await actions.order.capture(); }
           catch (e) { setDetail(String((e as Error)?.message || e).slice(0, 300)); setState("error"); return; }
-          if (isTest) { setState("done"); window.scrollTo(0, 0); return; }
           const em = live.current.email.trim().toLowerCase(), nm = live.current.name.trim();
           try {
             await (supabase.rpc as unknown as (fn: string, args: object) => PromiseLike<unknown>)("record_payment", {
@@ -108,7 +104,7 @@ const Checkout = () => {
       buttons.render(ref.current).then(() => alive && setState("ready")).catch(() => alive && setState("error"));
     }).catch(() => alive && setState("error"));
     return () => { alive = false; buttons?.close().catch(() => {}); };
-  }, [plan, isTest]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [plan]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const img = plan === "VIP-1-1" ? pKit : pShaker;
 
@@ -128,9 +124,9 @@ const Checkout = () => {
           <div className="flex gap-4 items-start">
             <img src={img} alt="" className="h-14 w-14 rounded-lg object-contain bg-secondary p-1 shrink-0" />
             <div className="flex-1 min-w-0">
-              <div className="flex justify-between gap-3 font-body text-sm"><span className="font-medium">{planName}</span><span className="font-medium">{money(price, lang)}</span></div>
+              <div className="flex justify-between gap-3 font-body text-sm"><span className="font-medium">{PLAN_NAMES[plan]}</span><span className="font-medium">{money(price, lang)}</span></div>
               <p className="font-body text-xs text-muted-foreground mt-0.5">{c.month} · {c.qty}</p>
-              <ul className="mt-2 space-y-0.5">{(isTest ? [] : c.feats[plan]).map((f) => <li key={f} className="font-body text-xs text-muted-foreground">✓ {f}</li>)}</ul>
+              <ul className="mt-2 space-y-0.5">{c.feats[plan].map((f) => <li key={f} className="font-body text-xs text-muted-foreground">✓ {f}</li>)}</ul>
             </div>
           </div>
           <div className="ml-[4.5rem] mt-6 border-t border-border pt-4 space-y-3 font-body text-sm">
@@ -150,8 +146,8 @@ const Checkout = () => {
             <div className="text-center py-10">
               <CheckCircle2 className="h-14 w-14 mx-auto text-[hsl(var(--vermilion))] mb-4" />
               <h1 className="font-display text-4xl mb-3">{c.okTitle}</h1>
-              <p className="font-body text-sm text-muted-foreground mb-2">{isTest ? "Test payment received. PayPal works. No plan was changed." : auto === "active" ? c.okActive : auto === "pending" ? c.okPending : c.okText}</p>
-              {isTest ? null : user ? (
+              <p className="font-body text-sm text-muted-foreground mb-2">{auto === "active" ? c.okActive : auto === "pending" ? c.okPending : c.okText}</p>
+              {user ? (
                 <Button onClick={() => navigate("/account")} className="mt-6 w-full h-12 rounded-lg bg-primary text-primary-foreground font-body text-sm">{c.open}</Button>
               ) : (
                 <>
