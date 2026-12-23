@@ -16,14 +16,3 @@ export const PRICES: Record<PlanId, number> = {
   "Strong-and-Toned": 11.7,
   "VIP-1-1": 15.6,
 };
-
-/**
- * Payoneer payment links (card payments). Payoneer links need at least 50 €,
- * so these are multi-month packages. Payoneer doesn't tell the site about a payment:
- * Dalila sees it in Payoneer and activates the member in Admin.
- * A plan without a link shows no Payoneer option.
- */
-export const PAYONEER: Record<PlanId, { link: string; months: number; price: number } | null> = {
-  "Strong-and-Toned": { link: "https://link.payoneer.com/Token?t=70D557FE8109463AB67F20E5FEC03440&src=pl", months: 5, price: 55 },
-  "VIP-1-1": { link: "https://link.payoneer.com/Token?t=D43AC440A4844C55851FB1CD0CE4E8B2&src=pl", months: 4, price: 60 },
-};
