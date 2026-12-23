@@ -8,7 +8,8 @@ import { useLang } from "@/i18n";
 import { useAuth, PLAN_NAMES, type PlanId } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
 import { PAYONEER, PRICES } from "@/data/payments";
-import { SCREENS } from "@/pages/Plans";
+import pKit from "@/assets/p-kit.webp";
+import pShaker from "@/assets/p-shaker.webp";
 
 const T = {
   en: { pay: "Pay DB FitLife", pack: "{m}-month package", once: "paid once, no automatic renewal", perMonth: "{x} a month", subtotal: "Subtotal", total: "Total due", contact: "Your details", email: "Email", name: "Full name", method: "Payment", fill: "Enter your email and name to pay.", btn: "Pay by card", secure: "Secure card payment. Use the same email as above.", activate: "I activate your plan by hand, usually within 24 hours after the payment arrives.", terms: "Terms", privacy: "Privacy", back: "Back to plans",
@@ -59,7 +60,7 @@ const Checkout = () => {
     if (user) supabase.auth.updateUser({ data: { plan, payment_reported: at, payment: { provider: "payoneer", id: `${po.months} months`, status: "STARTED", amount: po.price, currency: "EUR", plan, payer: em, test: false, at } } }).then(() => refresh(), () => {});
   };
 
-  const img = (plan === "VIP-1-1" ? SCREENS.homevip : SCREENS.home)[lang];
+  const img = plan === "VIP-1-1" ? pKit : pShaker;
   const total = po ? po.price : PRICES[plan];
   const pack = po ? c.pack.replace("{m}", String(po.months)) : "";
 
@@ -77,7 +78,7 @@ const Checkout = () => {
           <p className="font-body text-4xl font-semibold tracking-tight mt-1">{money(total, lang)}</p>
           {po && <p className="font-body text-xs text-muted-foreground mt-1 mb-8">{pack} · {c.perMonth.replace("{x}", money(po.price / po.months, lang))}</p>}
           <div className="flex gap-4 items-start">
-            <span className="relative h-[4.6rem] w-[2.6rem] shrink-0 rounded-[0.7rem] bg-[#0b0b0b] p-[3px] shadow-[0_8px_18px_rgba(0,0,0,0.35)] -rotate-6"><img src={img} alt="" className="h-full w-full rounded-[0.5rem] object-cover object-top" /></span>
+            <img src={img} alt="" className="h-14 w-14 rounded-lg object-contain bg-secondary p-1 shrink-0" />
             <div className="flex-1 min-w-0">
               <div className="flex justify-between gap-3 font-body text-sm"><span className="font-medium">{PLAN_NAMES[plan]}</span><span className="font-medium">{money(total, lang)}</span></div>
               <p className="font-body text-xs text-muted-foreground mt-0.5">{pack} · {c.once}</p>
