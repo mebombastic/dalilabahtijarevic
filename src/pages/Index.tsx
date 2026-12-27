@@ -10,7 +10,7 @@ import recordGlow from "@/assets/record-glow.jpg";
 import { DailyRitual } from "@/components/DailyRitual";
 import { AuthDialog } from "@/components/AuthDialog";
 import { CookieBanner } from "@/components/CookieBanner";
-import { SectionLabel, SiteFooter, SiteHeader, useHashScroll } from "@/components/SiteChrome";
+import { SiteFooter, SiteHeader, useHashScroll } from "@/components/SiteChrome";
 import { useReveal } from "@/hooks/use-reveal";
 import { useParallax } from "@/hooks/use-parallax";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
@@ -105,7 +105,6 @@ const Index = () => {
         <section id="plansD" className="bg-stage text-[hsl(37_40%_90%)] overflow-hidden">
           <div className="container mx-auto py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
             <div>
-              <SectionLabel>{PV[lang].label}</SectionLabel>
               <h2 className="font-display text-[2.8rem] leading-[1] md:text-6xl">{PV2[lang].pocket[0]} <em className="font-normal text-[hsl(var(--vermilion))]">{PV2[lang].pocket[1]}</em></h2>
               <ul className="mt-6 space-y-3">{PV2[lang].feats.map((f) => <li key={f} className="flex gap-3 font-body text-sm"><span className="h-5 w-5 shrink-0 rounded-full bg-vermilion inline-flex items-center justify-center"><Check className="h-3 w-3" strokeWidth={3} /></span>{f}</li>)}</ul>
               <div className="mt-8 flex items-center gap-4">
@@ -122,7 +121,6 @@ const Index = () => {
       <section id="how" className="py-20 md:py-28 bg-background scroll-mt-20">
         <div className="container mx-auto">
           <div className="text-center mb-12 md:mb-16" data-reveal="words" key={lang}>
-            <SectionLabel>{t.how.label}</SectionLabel>
             <h2 className="font-display text-[2.6rem] leading-[1.05] sm:text-5xl md:text-6xl"><Words text={t.how.h2a} /> <br /><em className="font-normal"><Words text={t.how.h2b} className="gold-text" start={0.2} /></em></h2>
           </div>
           <ol className="no-scrollbar -mx-4 px-4 flex md:grid md:grid-cols-3 gap-4 md:gap-6 max-w-5xl md:mx-auto overflow-x-auto snap-x snap-mandatory pb-2">
@@ -167,7 +165,6 @@ const Index = () => {
 
           <div>
             <div data-reveal="words" key={lang}>
-              <SectionLabel>{t.coach.label}</SectionLabel>
               <h2 className="font-display text-[2.6rem] leading-[1.05] sm:text-5xl md:text-6xl mb-8">
                 <Words text={t.coach.h2a} /> <em className="font-normal"><Words text={t.coach.h2b} className="gold-text" start={0.15} /></em>
               </h2>
@@ -198,7 +195,6 @@ const Index = () => {
       <section className="py-20 md:py-32 bg-background overflow-hidden">
         <div className="container mx-auto max-w-5xl">
           <div className="mb-8 md:text-center" data-reveal="words" key={lang}>
-            <SectionLabel>{t.method.label}</SectionLabel>
             <h2 className="font-display text-[2.6rem] leading-[1.05] sm:text-5xl md:text-6xl">
               <Words text={t.method.h2a} /> <br className="hidden md:block" />
               <em className="font-normal"><Words text={t.method.h2b} className="gold-text" start={0.2} /></em>
@@ -232,7 +228,6 @@ const Index = () => {
       <section id="why" className="py-20 md:py-32 bg-secondary/30 relative overflow-hidden scroll-mt-20">
         <div className="container mx-auto">
           <div className="text-center mb-12" data-reveal="words" key={lang}>
-            <SectionLabel>{t.why.label}</SectionLabel>
             <h2 className="font-display text-[2.6rem] leading-[1.05] sm:text-5xl md:text-6xl"><Words text={t.why.h2a} /> <br /><em className="font-normal"><Words text={t.why.h2b} className="gold-text" start={0.25} /></em></h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 max-w-4xl mx-auto">
@@ -251,7 +246,6 @@ const Index = () => {
       <section id="products" className="py-20 md:py-32 bg-secondary/30 scroll-mt-20">
         <div className="container mx-auto">
           <div className="text-center mb-10 md:mb-12" data-reveal="words" key={lang}>
-            <SectionLabel>{t.products.label}</SectionLabel>
             <h2 className="font-display text-[2.6rem] leading-[1.05] sm:text-5xl md:text-6xl"><Words text={t.products.h2a} /> <em className="font-normal"><Words text={t.products.h2b} className="gold-text" start={0.1} /></em></h2>
             <p className="font-body text-muted-foreground mt-6 max-w-xl mx-auto">{t.products.p}</p>
           </div>
@@ -279,7 +273,6 @@ const Index = () => {
       <section id="ritual" className="py-20 md:py-36 bg-background overflow-hidden scroll-mt-20">
         <div className="container mx-auto">
           <div className="text-center mb-16 md:mb-20" data-reveal="words" key={lang}>
-            <SectionLabel>{t.ritual.label}</SectionLabel>
             <h2 className="font-display text-[2.6rem] leading-[1.05] sm:text-5xl md:text-6xl"><Words text={t.ritual.h2a} /> <em className="font-normal"><Words text={t.ritual.h2b} className="gold-text" start={0.15} /></em></h2>
             <p className="font-body text-muted-foreground mt-6 max-w-xl mx-auto">{t.ritual.p}</p>
           </div>
@@ -309,7 +302,6 @@ const Index = () => {
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(10,32,24,0.6),transparent_35%,transparent_60%,rgba(10,32,24,0.9))]" />
         <div className="relative container mx-auto max-w-xl py-20 md:py-28 min-h-[100svh] md:min-h-0 flex flex-col">
           <div className="text-center" data-reveal="words" key={lang}>
-            <p className="font-body text-[11px] tracking-luxe uppercase text-white/80 mb-3">{t.cta.label}</p>
             <h2 className="font-display text-5xl md:text-7xl leading-[1]"><Words text={nx.rec[0]} /> <br /><em className="font-normal"><Words text={nx.rec[1]} start={0.2} /></em></h2>
           </div>
           <div data-reveal="blur" className="my-12 md:my-14 mx-2 rounded-[1.8rem] border border-white/25 bg-white/10 backdrop-blur-xl p-7 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.5)]">
