@@ -98,6 +98,7 @@ export const SiteHeader = ({ onAuth }: { onAuth: (mode: "register" | "login") =>
   const { pathname } = useLocation();
   const { user } = useAuth();
   const links = [
+    { to: "/#coach", label: t.nav.coach },
     { to: "/#why", label: t.nav.why },
     { to: "/products", label: t.nav.products },
     { to: "/plans", label: t.plans.nav },
@@ -224,6 +225,7 @@ export const SiteFooter = ({ onAuth }: { onAuth: (mode: "register" | "login") =>
           <div>
             <h4 className="font-body text-[10px] tracking-luxe uppercase text-gold mb-4">{t.footer.explore}</h4>
             <ul className="space-y-2 font-body text-sm">
+              <li><Link to="/#coach" className={linkCls}>{t.nav.coach}</Link></li>
               <li><Link to="/#why" className={linkCls}>{t.nav.why}</Link></li>
               <li><Link to="/products" className={linkCls}>{t.nav.products}</Link></li>
               <li><Link to="/#ritual" className={linkCls}>{t.nav.dailyRitual}</Link></li>
