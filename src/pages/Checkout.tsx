@@ -8,8 +8,7 @@ import { useAuth, PLAN_NAMES, type PlanId } from "@/hooks/use-auth";
 import { PRICES } from "@/data/payments";
 import { IG_DM } from "@/data/catalog";
 import { openInstagramApp } from "@/lib/instagram";
-import pKit from "@/assets/p-kit.webp";
-import pShaker from "@/assets/p-shaker.webp";
+import { PhoneTile, SCREENS } from "@/pages/Plans";
 
 const T = {
   en: { month: "Monthly membership", qty: "1 month", subtotal: "Subtotal", total: "Total", terms: "Terms", privacy: "Privacy", back: "Back to plans",
@@ -38,7 +37,7 @@ const Checkout = () => {
   const navigate = useNavigate();
   const [authOpen, setAuthOpen] = useState(false);
   useEffect(() => { window.scrollTo(0, 0); }, []);
-  const img = plan === "VIP-1-1" ? pKit : pShaker;
+  const vipPlan = plan === "VIP-1-1";
 
   return (
     <div className="min-h-screen bg-background text-foreground lg:grid lg:grid-cols-2">
@@ -50,10 +49,11 @@ const Checkout = () => {
             <span className="h-9 w-9 rounded-full bg-[#0F372B] inline-flex items-center justify-center font-display text-[15px] leading-none"><span className="text-[#E8392B]">D</span><span className="text-[#EFE7DA]/50 italic">/</span><span className="text-[#EFE7DA] italic">B</span></span>
             <span className="font-body text-sm font-medium">DB FitLife</span>
           </div>
+          <div className="mb-6"><PhoneTile screens={vipPlan ? [SCREENS.calc[lang], SCREENS.homevip[lang]] : [SCREENS.home[lang]]} tone={vipPlan ? "green" : "red"} /></div>
           <p className="font-body text-sm text-muted-foreground">{PLAN_NAMES[plan]}</p>
           <p className="font-body text-4xl font-semibold tracking-tight mt-1 mb-8">{money(price, lang)}</p>
           <div className="flex gap-4 items-start">
-            <img src={img} alt="" className="h-14 w-14 rounded-lg object-contain bg-secondary p-1 shrink-0" />
+            <span className={`h-14 w-14 rounded-lg shrink-0 inline-flex items-center justify-center font-display text-lg text-white ${vipPlan ? "bg-[hsl(162_57%_18%)]" : "bg-[hsl(var(--vermilion))]"}`}>{vipPlan ? "VIP" : "S&T"}</span>
             <div className="flex-1 min-w-0">
               <div className="flex justify-between gap-3 font-body text-sm"><span className="font-medium">{PLAN_NAMES[plan]}</span><span className="font-medium">{money(price, lang)}</span></div>
               <p className="font-body text-xs text-muted-foreground mt-0.5">{c.month} · {c.qty}</p>
