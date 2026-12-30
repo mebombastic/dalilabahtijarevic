@@ -5,7 +5,7 @@ import { Check, Crown, Sparkles, Lock, LogOut, MessageCircle, Clock, TrendingUp,
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AuthDialog } from "@/components/AuthDialog";
-import { SectionLabel, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { useLang } from "@/i18n";
 import { useAuth, isActive, paidUntil, isAdmin, hasPlan, hasVip, userPlan, PLAN_NAMES, type PlanId } from "@/hooks/use-auth";
 import { FoodCalculator } from "@/components/FoodCalculator";
@@ -148,7 +148,6 @@ const Account = () => {
       ) : !user ? (
         <section className="min-h-[80vh] flex items-center justify-center px-6 pt-24">
           <div className="text-center max-w-md">
-            <SectionLabel>{m.account}</SectionLabel>
             <h1 className="font-display text-5xl mb-4">{m.title}</h1>
             <p className="font-body text-muted-foreground mb-8">{m.signInNeeded}</p>
             <div className="flex gap-3 justify-center">
@@ -259,7 +258,6 @@ const Account = () => {
           <section className="bg-stage text-[hsl(37_40%_90%)] pt-24 md:pt-28 pb-10 md:pb-12">
             <div className="container mx-auto flex flex-wrap items-end justify-between gap-6">
               <div>
-                <div className="font-body text-[10px] tracking-luxe uppercase text-gold mb-3">{m.account}</div>
                 <h1 className="font-display text-[2.6rem] sm:text-5xl md:text-6xl leading-none">{m.hello}{name ? "," : ""} <em className="gold-text">{name || ""}{name ? "." : ""}</em></h1>
                 <div className="flex flex-wrap gap-3 mt-6">
                   <span className="inline-flex items-center gap-2 rounded-full border border-[hsl(37_40%_90%/0.25)] px-4 py-2 font-body text-[11px] tracking-wide-2 uppercase"><Crown className="h-3.5 w-3.5 text-gold" /> {m.plan}: {planChosen ? PLAN_NAMES[slug] : m.free}</span>
@@ -284,7 +282,7 @@ const Account = () => {
             )}
             {/* personal plan from the quiz */}
             <section id="plan" className={`${card} scroll-mt-24`}>
-              <SectionLabel>{QUIZ[lang].plan.title}</SectionLabel>
+              <h2 className="font-display text-3xl leading-tight mb-3">{QUIZ[lang].plan.title}</h2>
               {profile ? (
                 <>
                   <p className="font-body text-xs text-muted-foreground -mt-2 mb-5">{QUIZ[lang].plan.sub}</p>
@@ -358,11 +356,11 @@ const Account = () => {
                 ) : (
                   <>
                     <section id="checkin" className={`${card} lg:col-span-2 scroll-mt-24`}>
-                      <SectionLabel>{COACH[lang].ci.label}</SectionLabel>
+                      <h2 className="font-display text-3xl leading-tight mb-3">{COACH[lang].ci.label}</h2>
                       <p className="font-body text-xs text-muted-foreground -mt-2 mb-5">{COACH[lang].ci.sub}</p>
                     </section>
                     <section id="habits" className={`${card} scroll-mt-24`}>
-                      <SectionLabel>{COACH[lang].hb.label}</SectionLabel>
+                      <h2 className="font-display text-3xl leading-tight mb-3">{COACH[lang].hb.label}</h2>
                       <p className="font-body text-xs text-muted-foreground -mt-2 mb-5">{COACH[lang].hb.sub}</p>
                     </section>
                   </>
@@ -370,7 +368,7 @@ const Account = () => {
 
                 {/* products */}
                 <section className={`${card} lg:col-span-1`}>
-                  <SectionLabel>{m.products}</SectionLabel>
+                  <h2 className="font-display text-3xl leading-tight mb-3">{m.products}</h2>
                   <p className="font-body text-xs text-muted-foreground -mt-2 mb-4">{m.productsSub}</p>
                   <ul className="space-y-3">
                     {data.routine.map((r) => (
@@ -391,7 +389,7 @@ const Account = () => {
 
                 {/* progress */}
                 <section id="progress" className={`${card} lg:col-span-2 scroll-mt-24`}>
-                  <SectionLabel>{m.progress}</SectionLabel>
+                  <h2 className="font-display text-3xl leading-tight mb-3">{m.progress}</h2>
                   <p className="font-body text-xs text-muted-foreground -mt-2 mb-5">{m.progressSub}</p>
                   <ProgressChart entries={entries} lang={lang} />
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -430,7 +428,7 @@ const Account = () => {
                 {/* food calculator (VIP) */}
                 <section id="food" className={`${card} lg:col-span-3 scroll-mt-24`}>
                   <div className="flex flex-wrap items-center gap-x-3">
-                    <SectionLabel>{lang === "de" ? "Smart-Plate-Rechner" : lang === "sr" ? "Smart Plate kalkulator" : lang === "sq" ? "Kalkulatori Smart Plate" : "Smart Plate Calculator"}</SectionLabel>
+                    <h2 className="font-display text-3xl leading-tight mb-3">{lang === "de" ? "Smart-Plate-Rechner" : lang === "sr" ? "Smart Plate kalkulator" : lang === "sq" ? "Kalkulatori Smart Plate" : "Smart Plate Calculator"}</h2>
                     <span className="mb-4 inline-flex items-center gap-1 rounded-full bg-primary text-primary-foreground px-2.5 py-1 font-body text-[9px] tracking-luxe uppercase"><Crown className="h-3 w-3" /> VIP</span>
                   </div>
                   <p className="font-body text-xs text-muted-foreground -mt-2 mb-5 inline-flex items-start gap-1.5"><Utensils className="h-3.5 w-3.5 shrink-0 mt-px text-gold" />{lang === "de" ? "Stell jeden Teller grammgenau zusammen, Kalorien, Eiweiß, Kohlenhydrate und Fett werden sofort berechnet." : lang === "sr" ? "Složi svaki tanjir na gram, kalorije, proteini, ugljeni hidrati i masti se računaju odmah." : lang === "sq" ? "Përgatit çdo pjatë në gram, kaloritë, proteinat, karbohidratet dhe yndyrnat llogariten menjëherë." : "Build every plate to the gram, calories, protein, carbs and fat are calculated instantly."}</p>

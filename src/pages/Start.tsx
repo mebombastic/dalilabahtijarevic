@@ -198,7 +198,6 @@ const Start = () => {
 
         {user && phase === "done" && n && (
           <div className="animate-blur-up">
-            <div className="font-body text-[10px] tracking-luxe uppercase text-[hsl(var(--vermilion))] mb-2">{q.result.label}</div>
             <h1 className="font-display text-5xl leading-none mb-3">{q.result.title}{name ? <> <em className="text-[hsl(var(--vermilion))]">{name}.</em></> : null}</h1>
             <p className="font-body text-sm text-muted-foreground mb-6">
               {n.mode === "lose" ? q.result.lose.replace("{x}", String(Math.abs(n.weekly))) : n.mode === "gain" ? q.result.gain : q.result.keep}

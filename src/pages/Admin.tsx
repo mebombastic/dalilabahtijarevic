@@ -4,7 +4,7 @@ import { Check, ChevronDown, Clock, Crown, Loader2, RefreshCw, Search, ShieldAle
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AuthDialog } from "@/components/AuthDialog";
-import { SectionLabel, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { useLang } from "@/i18n";
 import { useAuth, isAdmin, PLAN_NAMES, type PlanId } from "@/hooks/use-auth";
 import { supabase } from "@/integrations/supabase/client";
@@ -115,7 +115,6 @@ const Admin = () => {
           <>
             <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
               <div>
-                <SectionLabel>{a.nav}</SectionLabel>
                 <h1 className="font-display text-[2.6rem] sm:text-5xl md:text-6xl leading-none">{a.title}</h1>
                 <p className="font-body text-sm text-muted-foreground mt-3 max-w-xl">{a.sub}</p>
               </div>

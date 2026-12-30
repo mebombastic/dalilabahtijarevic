@@ -5,7 +5,7 @@ import { Check, X, Crown, Dumbbell, ArrowRight, Calculator, Clock, MapPin, Targe
 import { Button } from "@/components/ui/button";
 import { AuthDialog } from "@/components/AuthDialog";
 import { CookieBanner } from "@/components/CookieBanner";
-import { SectionLabel, SiteFooter, SiteHeader, useHashScroll } from "@/components/SiteChrome";
+import { SiteFooter, SiteHeader, useHashScroll } from "@/components/SiteChrome";
 import { Words } from "@/components/Words";
 import { useReveal } from "@/hooks/use-reveal";
 import { useLang } from "@/i18n";
@@ -94,7 +94,6 @@ const Plans = () => {
       {/* Hero */}
       <section className="pt-28 md:pt-40 pb-10 text-center">
         <div className="container mx-auto" key={lang}>
-          <div className="animate-blur-up"><SectionLabel>{t.plans.label}</SectionLabel></div>
           <h1 className="words-in font-display text-5xl sm:text-6xl md:text-7xl leading-[0.95]">
             <Words text={p.h1a} start={0.1} /> <em className="font-normal"><Words text={p.h1b} className="gold-text" start={0.25} /></em>
           </h1>

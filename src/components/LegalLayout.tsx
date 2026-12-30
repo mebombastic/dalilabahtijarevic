@@ -12,7 +12,6 @@ export const LegalLayout = ({ title, updated, children }: { title: string; updat
       </div>
     </header>
     <main className="container mx-auto max-w-3xl py-20">
-      <p className="font-body text-[10px] tracking-luxe uppercase text-gold mb-3">Legal</p>
       <h1 className="font-display text-5xl md:text-6xl mb-3">{title}</h1>
       <p className="font-body text-xs text-muted-foreground mb-12">Last updated: {updated}</p>
       <article className="prose-legal font-body text-foreground/85 leading-relaxed space-y-6 text-[15px]">

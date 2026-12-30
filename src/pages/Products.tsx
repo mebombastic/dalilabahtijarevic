@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ProductMenu } from "@/components/ProductMenu";
 import { AuthDialog } from "@/components/AuthDialog";
 import { CookieBanner } from "@/components/CookieBanner";
-import { SectionLabel, SiteFooter, SiteHeader, useHashScroll } from "@/components/SiteChrome";
+import { SiteFooter, SiteHeader, useHashScroll } from "@/components/SiteChrome";
 import { Words } from "@/components/Words";
 import { useReveal } from "@/hooks/use-reveal";
 import { useLang } from "@/i18n";
@@ -46,7 +46,6 @@ const Products = () => {
               <ArrowLeft className="h-3 w-3" /> {t.products.back}
             </Link>
             <div className="animate-blur-up" style={{ animationDelay: "0.15s" }}>
-              <SectionLabel>{t.products.label}</SectionLabel>
             </div>
             <h1 key={lang} className="words-in font-display text-6xl md:text-7xl lg:text-8xl leading-[0.95] mb-6">
               <Words text={t.products.pageH1a} start={0.2} /> <em className="font-normal"><Words text={t.products.pageH1b} className="gold-text" start={0.35} /></em>
@@ -86,7 +85,6 @@ const Products = () => {
       {/* HELP */}
       <section className="py-16 md:py-28 bg-background">
         <div className="container mx-auto max-w-3xl text-center" data-reveal="words" key={lang}>
-          <SectionLabel>{t.products.helpLabel}</SectionLabel>
           <h2 className="font-display text-5xl md:text-6xl mb-6">
             <Words text={t.products.helpH2a} /> <em className="font-normal"><Words text={t.products.helpH2b} className="gold-text" start={0.15} /></em>
           </h2>
