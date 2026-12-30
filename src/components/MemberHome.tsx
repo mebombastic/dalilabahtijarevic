@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Calculator, Check, ClipboardList, Dumbbell, Flame, Lock, LogOut, MessageCircle, RefreshCw, Sparkles, TrendingUp, Utensils, Home, HeartPulse, Play } from "lucide-react";
+import { ArrowRight, Calculator, Check, ClipboardList, Dumbbell, Flame, Lock, LogOut, MessageCircle, Sparkles, TrendingUp, Utensils, } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { doneKey, planPosition, training, type Answers, type Done } from "@/lib/plan";
 import { QUIZ } from "@/data/quizText";
@@ -81,57 +81,66 @@ export const MemberHome = ({ lang, name, userId, profile, startFallback, done, v
 
   return (
     <div className="space-y-6">
-      {/* top row + greeting */}
-      <div className="flex items-center justify-end">
-        <div className="flex items-center gap-2">
-          {vip && <span className="rounded-full bg-primary text-primary-foreground px-2.5 py-1 font-body text-[9px] tracking-luxe">{t.vip}</span>}
-          <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1.5 font-body text-xs"><Flame className="h-3.5 w-3.5 text-[hsl(var(--vermilion))]" /> {done.length}</span>
-          <button onClick={onLogout} aria-label={t.logout} className="h-8 w-8 rounded-full bg-secondary inline-flex items-center justify-center"><LogOut className="h-3.5 w-3.5" /></button>
+      {/* hero card: streak, week, greeting and today's workout in one gradient card */}
+      <section className="relative -mx-4 sm:mx-0 -mt-2 overflow-hidden rounded-b-[2.2rem] sm:rounded-[2.2rem] text-white px-5 pt-5 pb-6 bg-[linear-gradient(165deg,hsl(6_88%_57%)_0%,hsl(354_70%_42%)_45%,hsl(340_55%_24%)_75%,#122a21_100%)] shadow-[0_30px_60px_-30px_hsl(350_70%_25%/0.9)]">
+        <div className="absolute -top-24 -right-16 h-64 w-64 rounded-full bg-white/10 blur-3xl pointer-events-none" />
+        <div className="relative flex items-center justify-between">
+          <span className="font-body text-[10px] tracking-luxe uppercase text-white/80">{new Date().toLocaleDateString(lang === "sr" ? "sr-Latn" : lang, { weekday: "long", day: "numeric", month: "long" })}</span>
+          <div className="flex items-center gap-2">
+            {vip && <span className="rounded-full bg-white/15 border border-white/25 px-2.5 py-1 font-body text-[9px] tracking-luxe">{t.vip}</span>}
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 border border-white/25 px-3 py-1.5 font-body text-xs"><Flame className="h-3.5 w-3.5" fill="currentColor" /> {done.length}</span>
+            <button onClick={onLogout} aria-label={t.logout} className="h-8 w-8 rounded-full bg-white/15 border border-white/25 inline-flex items-center justify-center"><LogOut className="h-3.5 w-3.5" /></button>
+          </div>
         </div>
-      </div>
-      <h1 className="font-display text-[2.6rem] sm:text-5xl leading-[1.05] -mt-4">{name ? <>{t.ready.split("{n}")[0]}<em className="text-[hsl(var(--vermilion))]">{name}</em>{t.ready.split("{n}")[1]}</> : t.readyNo}</h1>
 
-      {/* week strip */}
-      <div className="grid grid-cols-7 gap-1 text-center -mt-2">
-        {week.map((d, i) => {
-          const isToday = i === pos.day; const ok = isDone(i); const train = d.type === "train";
-          return (
-            <div key={i} className="flex flex-col items-center gap-1.5">
-              <span className={`font-body text-[10px] ${isToday ? "font-semibold text-[hsl(var(--vermilion))]" : "text-muted-foreground"}`}>{isToday ? t.today.toUpperCase().slice(0, 5) : t.days[i]}</span>
-              <span className={`h-9 w-9 rounded-full inline-flex items-center justify-center ${ok ? "bg-primary text-primary-foreground" : isToday ? "bg-[hsl(var(--vermilion))] text-white" : train ? "bg-secondary" : "border border-border"}`}>
-                {ok ? <Check className="h-4 w-4" /> : train ? <Dumbbell className="h-3.5 w-3.5 opacity-80" /> : <span className="h-1 w-1 rounded-full bg-muted-foreground/50" />}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* today's workout: one big red card */}
-      <button onClick={() => (s ? setDetail({ s, title, today: true }) : go("plan"))} className="relative w-full overflow-hidden rounded-[2rem] text-white text-left min-h-[27rem] p-6 flex flex-col bg-[radial-gradient(90%_80%_at_70%_30%,hsl(6_90%_62%),hsl(4_80%_50%)_55%,hsl(355_72%_38%))] shadow-[0_30px_60px_-30px_hsl(350_70%_30%/0.8)]">
-        {(exKeys[0] ?? s?.items[0]?.ex) && <img src={`${import.meta.env.BASE_URL}ex/${exKeys[0] ?? s?.items[0]?.ex}-2.webp`} alt="" onError={(e) => { const im = e.currentTarget; if (im.src.endsWith("-2.webp")) im.src = im.src.replace(/-2\.webp$/, "-1.webp"); else im.style.display = "none"; }} className="absolute left-1/2 -translate-x-1/2 top-[12%] w-[105%] max-w-none h-auto object-contain drop-shadow-[0_20px_25px_rgba(80,0,0,0.35)]" />}
-        <span className="relative self-start inline-flex items-center gap-1.5 rounded-full bg-white text-[hsl(355_72%_36%)] px-3 py-1 font-body text-[10px] font-medium"><Sparkles className="h-3 w-3" /> {t.special}</span>
-        <span className="absolute top-5 right-5 h-14 w-14 rounded-full bg-white text-[hsl(4_80%_50%)] inline-flex items-center justify-center shadow-lg"><Play className="h-6 w-6 translate-x-0.5" fill="currentColor" /></span>
-        <div className="relative mt-auto">
-          <div className="font-body text-[10px] tracking-luxe uppercase text-white/85">{t.today} · {s ? s.minutes : today.type === "rest" ? 0 : 20} min</div>
-          <div className="font-display text-4xl leading-[1.05] mt-2">{title}</div>
-          <div className="font-body text-sm text-white/85 mt-2">{s ? (s.rounds > 1 ? `${s.rounds} ${t.rounds} · ` : "") + `${new Set(s.items.map((x) => x.ex)).size} ${new Set(s.items.map((x) => x.ex)).size === 1 ? t.ex1 : t.ex}` : today.type === "rest" ? t.rest : t.easy}</div>
-          {isDone(pos.day) && <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1.5 font-body text-[11px]"><Check className="h-3.5 w-3.5" /> {t.doneToday}</span>}
+        {/* week strip */}
+        <div className="relative grid grid-cols-7 gap-1 text-center mt-5">
+          {week.map((d, i) => {
+            const isToday = i === pos.day; const ok = isDone(i); const train = d.type === "train";
+            return (
+              <div key={i} className="flex flex-col items-center gap-1.5">
+                <span className={`font-body text-[10px] ${isToday ? "font-semibold" : "text-white/70"}`}>{isToday ? t.today.toUpperCase().slice(0, 5) : t.days[i]}</span>
+                <span className={`h-9 w-9 rounded-full inline-flex items-center justify-center ${ok ? "bg-white text-[hsl(354_70%_42%)]" : isToday ? "bg-white/25 ring-2 ring-white" : train ? "border border-white/40" : "border border-white/15"}`}>
+                  {ok ? <Check className="h-4 w-4" /> : train ? <Dumbbell className="h-3.5 w-3.5 opacity-90" /> : <span className="h-1 w-1 rounded-full bg-white/50" />}
+                </span>
+              </div>
+            );
+          })}
         </div>
-      </button>
-      <button onClick={() => setBuilder(true)} className="w-full flex items-center gap-3 rounded-[1.4rem] border border-border bg-card p-3 text-left -mt-2">
-        <span className="h-10 w-10 rounded-xl bg-[hsl(var(--vermilion)/0.12)] text-[hsl(var(--vermilion))] inline-flex items-center justify-center"><SlidersHorizontal className="h-4 w-4" /></span>
-        <span className="flex-1 font-body text-sm font-medium">{g.custom}</span><ChevronRight className="h-4 w-4 text-muted-foreground" />
-      </button>
+
+        <h1 className="relative font-display text-[2.2rem] sm:text-5xl leading-[1.05] mt-6">{name ? <>{t.ready.split("{n}")[0]}<em>{name}</em>{t.ready.split("{n}")[1]}</> : t.readyNo}</h1>
+        <p className="relative font-body text-sm text-white/80 mt-1">{s ? t.sub : today.type === "rest" ? t.rest : t.easy}</p>
+        <div className="relative h-px bg-white/20 my-5" />
+
+        <span className="relative inline-flex items-center gap-1.5 rounded-full bg-white text-[hsl(354_70%_40%)] px-3 py-1 font-body text-[10px] font-medium"><Sparkles className="h-3 w-3" /> {t.special}</span>
+        <div className="relative font-display text-5xl leading-none mt-3">{s ? s.minutes : today.type === "rest" ? 0 : 20} min</div>
+        <div className="relative font-body text-sm text-white/85 mt-1.5">{title}{s ? ` · ${new Set(s.items.map((x) => x.ex)).size} ${new Set(s.items.map((x) => x.ex)).size === 1 ? t.ex1 : t.ex}` : ""}</div>
+
+        <div className="relative mt-4 flex items-center gap-2">
+          <div className="flex-1 min-w-0 flex gap-2 overflow-hidden">
+            {exKeys.slice(0, 4).map((k) => (
+              <img key={k} src={`${import.meta.env.BASE_URL}ex/${k}-1.webp`} alt="" onError={(e) => { e.currentTarget.style.display = "none"; }}
+                className="h-16 w-14 shrink-0 rounded-xl object-cover object-top bg-white/90" />
+            ))}
+            {!exKeys.length && <span className="h-16 flex items-center font-body text-xs text-white/75">{today.type === "rest" ? t.rest : t.easy}</span>}
+          </div>
+          <button onClick={() => (s ? setDetail({ s, title, today: true }) : go("plan"))} aria-label={g.see}
+            className="h-16 w-16 shrink-0 rounded-2xl bg-white text-[hsl(354_70%_40%)] inline-flex items-center justify-center shadow-lg active:scale-95 transition-transform">
+            <ArrowRight className="h-6 w-6" />
+          </button>
+        </div>
+        {isDone(pos.day) && <span className="relative mt-4 inline-flex items-center gap-1 rounded-full bg-white/20 px-3 py-1.5 font-body text-[11px]"><Check className="h-3.5 w-3.5" /> {t.doneToday}</span>}
+      </section>
 
       {/* quick buttons */}
       <div className="grid grid-cols-2 gap-3">
-        <button onClick={() => go("food")} className="rounded-[1.4rem] border border-border bg-card p-4 flex items-center gap-3 text-left">
+        <button onClick={() => setBuilder(true)} className="rounded-[1.4rem] border border-border bg-card p-4 flex items-center gap-3 text-left shadow-sm">
+          <span className="h-10 w-10 shrink-0 rounded-xl bg-[hsl(var(--vermilion)/0.12)] text-[hsl(var(--vermilion))] inline-flex items-center justify-center"><SlidersHorizontal className="h-4 w-4" /></span>
+          <span className="font-body text-sm font-medium leading-tight">{g.custom}</span>
+        </button>
+        <button onClick={() => go("food")} className="rounded-[1.4rem] border border-border bg-card p-4 flex items-center gap-3 text-left shadow-sm">
           <span className="h-10 w-10 shrink-0 rounded-xl bg-[hsl(var(--vermilion)/0.12)] text-[hsl(var(--vermilion))] inline-flex items-center justify-center">{vip ? <Calculator className="h-5 w-5" /> : <Lock className="h-4 w-4" />}</span>
           <span><span className="block font-body text-sm font-medium leading-tight">{t.quick[0][0]}</span><span className="block font-body text-[11px] text-muted-foreground">{t.quick[0][1]}</span></span>
-        </button>
-        <button onClick={onRedo} className="rounded-[1.4rem] border border-border bg-card p-4 flex items-center gap-3 text-left">
-          <span className="h-10 w-10 shrink-0 rounded-xl bg-[hsl(var(--vermilion)/0.12)] text-[hsl(var(--vermilion))] inline-flex items-center justify-center"><RefreshCw className="h-4 w-4" /></span>
-          <span><span className="block font-body text-sm font-medium leading-tight">{t.quick[1][0]}</span><span className="block font-body text-[11px] text-muted-foreground">{t.quick[1][1]}</span></span>
         </button>
       </div>
 
