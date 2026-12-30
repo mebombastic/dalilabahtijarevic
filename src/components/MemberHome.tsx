@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, Calculator, Check, ClipboardList, Dumbbell, Flame, Lock, LogOut, MessageCircle, Sparkles, TrendingUp, Utensils, } from "lucide-react";
+import { ArrowRight, Plus, Calculator, Check, ClipboardList, Dumbbell, Flame, Lock, LogOut, MessageCircle, Sparkles, TrendingUp, } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { doneKey, planPosition, training, type Answers, type Done } from "@/lib/plan";
 import { QUIZ } from "@/data/quizText";
@@ -144,36 +144,58 @@ export const MemberHome = ({ lang, name, userId, profile, startFallback, done, v
         </button>
       </div>
 
-      {/* daily tasks */}
+      {/* daily tasks: light cards you swipe, each with its own picture */}
       <div>
         <h2 className="font-display text-3xl mb-3">{t.tasks}</h2>
-        <div className="no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 flex gap-3 overflow-x-auto snap-x pb-1">
-          <button onClick={() => go("checkin")} className={`${tile} bg-card border border-border`}>
+        <div className="no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 flex gap-3 overflow-x-auto snap-x pb-2">
+          <button onClick={() => go("checkin")} className={`${tile} bg-[#f7f1e8] text-[#16241d] shadow-[0_10px_25px_-15px_rgba(0,0,0,0.5)]`}>
             <span className="font-body text-sm font-medium leading-tight">{t.t.coach[0]}</span>
-            <span className="font-body text-[11px] text-muted-foreground mt-1">{t.t.coach[1]}</span>
-            <span className="mt-auto flex items-end justify-between"><img src={coachBubble} alt="" className="h-11 w-11 rounded-full object-cover ring-2 ring-[hsl(var(--vermilion))]" /><MessageCircle className="h-4 w-4 text-[hsl(var(--vermilion))]" /></span>
+            <span className="font-body text-[11px] text-[#16241d]/60 mt-1">{t.t.coach[1]}</span>
+            <span className="relative mt-auto self-start">
+              <img src={coachBubble} alt="" className="h-12 w-12 rounded-full object-cover ring-2 ring-white" />
+              <span className="absolute -bottom-0.5 -right-1 h-5 w-5 rounded-full bg-[hsl(var(--vermilion))] text-white ring-2 ring-[#f7f1e8] inline-flex items-center justify-center"><MessageCircle className="h-2.5 w-2.5" /></span>
+            </span>
           </button>
-          <button onClick={() => go("food")} className={`${tile} bg-[hsl(var(--vermilion)/0.08)] border-2 border-[hsl(var(--vermilion)/0.35)]`}>
+
+          <button onClick={() => go("food")} className={`${tile} relative overflow-hidden bg-[#f7f1e8] text-[#16241d] ring-2 ring-[hsl(var(--vermilion))] shadow-[0_10px_25px_-15px_rgba(0,0,0,0.5)]`}>
             <span className="font-body text-[9px] tracking-luxe uppercase text-[hsl(var(--vermilion))]">{t.t.food[0]}</span>
             <span className="font-body text-sm font-medium leading-tight mt-1">{t.t.food[1]}</span>
-            <span className="mt-auto mx-auto h-16 w-16 rounded-full bg-card border border-border inline-flex items-center justify-center">{vip ? <Utensils className="h-6 w-6 text-[hsl(var(--vermilion))]" /> : <Lock className="h-5 w-5 text-muted-foreground" />}</span>
+            <svg viewBox="0 0 120 120" className="absolute -bottom-9 -left-3 h-32 w-32" aria-hidden="true">
+              <circle cx="60" cy="62" r="56" fill="#ffffff" /><circle cx="60" cy="62" r="49" fill="#e9efe0" />
+              <circle cx="60" cy="62" r="44" fill="#5b9a3c" />
+              {[[40,40,14],[78,38,13],[90,62,12],[30,66,12],[46,88,12],[76,90,12],[60,58,12]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill={i % 2 ? "#7cb342" : "#4e8a32"} />)}
+              <g fill="#e53935">{[[72,30],[84,40],[78,50]].map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="8" /><circle cx={x} cy={y} r="5" fill="#ef6c5a" /></g>)}</g>
+              <g>{[[34,56],[44,48]].map(([x, y], i) => <g key={i}><ellipse cx={x} cy={y} rx="11" ry="9" fill="#fff8e1" /><circle cx={x} cy={y} r="5" fill="#ffb300" /></g>)}</g>
+              <g>{[[86,74],[74,84]].map(([x, y], i) => <g key={i}><ellipse cx={x} cy={y} rx="10" ry="7" fill="#c5e1a5" transform={`rotate(-30 ${x} ${y})`} /><ellipse cx={x} cy={y} rx="7" ry="4.5" fill="#9ccc65" transform={`rotate(-30 ${x} ${y})`} /></g>)}</g>
+              <g fill="#d7a86e">{[[40,80],[46,76],[50,84],[36,86],[44,90]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3.6" />)}</g>
+              <g fill="#ffffff" opacity=".9">{[[58,66],[62,72],[55,74]].map(([x, y], i) => <rect key={i} x={x} y={y} width="6" height="6" rx="1.5" />)}</g>
+            </svg>
+            <span className="absolute bottom-3 right-3 h-10 w-10 rounded-full bg-white text-[#16241d] shadow-md inline-flex items-center justify-center">{vip ? <Plus className="h-5 w-5" /> : <Lock className="h-4 w-4" />}</span>
           </button>
-          <button onClick={() => go("habits")} className={`${tile} bg-stage text-[hsl(37_40%_90%)]`}>
-            <span className="font-body text-[9px] tracking-luxe uppercase text-[hsl(var(--vermilion))]">{t.t.habits[0]}</span>
+
+          <button onClick={() => go("habits")} className={`${tile} relative overflow-hidden text-white bg-[linear-gradient(160deg,hsl(354_60%_38%),hsl(340_50%_22%))] shadow-[0_10px_25px_-15px_rgba(0,0,0,0.6)]`}>
+            <span className="font-body text-[9px] tracking-luxe uppercase text-white/75">{t.t.habits[0]}</span>
             <span className="font-display text-3xl leading-none mt-1">{habitsToday ?? "-"}/{HABITS.length}</span>
-            <span className="font-body text-[11px] opacity-70">{t.t.habits[1]}</span>
-            <svg viewBox="0 0 36 36" className="mt-auto ml-auto h-12 w-12 -rotate-90"><circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" strokeOpacity=".15" strokeWidth="4" />{pct > 0 && <circle cx="18" cy="18" r="15" fill="none" stroke="hsl(var(--vermilion))" strokeWidth="4" strokeLinecap="round" strokeDasharray={`${pct * 94.2} 94.2`} />}</svg>
+            <span className="font-body text-[11px] text-white/70">{t.t.habits[1]}</span>
+            <svg viewBox="0 0 100 56" className="absolute bottom-3 left-1/2 -translate-x-1/2 w-[7.5rem]" aria-hidden="true">
+              <path d="M8 52a42 42 0 0 1 84 0" fill="none" stroke="#ffffff" strokeOpacity=".18" strokeWidth="9" strokeLinecap="round" />
+              {pct > 0 && <path d="M8 52a42 42 0 0 1 84 0" fill="none" stroke="#ffffff" strokeWidth="9" strokeLinecap="round" pathLength="100" strokeDasharray={`${pct * 100} 100`} />}
+              {Array.from({ length: 13 }).map((_, i) => { const ang = Math.PI - (i / 12) * Math.PI; return <line key={i} x1={50 + Math.cos(ang) * 28} y1={52 - Math.sin(ang) * 28} x2={50 + Math.cos(ang) * 32} y2={52 - Math.sin(ang) * 32} stroke="#ffffff" strokeOpacity=".35" strokeWidth="1.5" />; })}
+            </svg>
+            <Flame className="absolute bottom-4 left-1/2 -translate-x-1/2 h-5 w-5" fill="currentColor" />
           </button>
-          <button onClick={() => go("checkin")} className={`${tile} bg-card border border-border`}>
-            <span className="font-body text-[9px] tracking-luxe uppercase text-[hsl(var(--vermilion))]">{t.t.checkin[0]}</span>
+
+          <button onClick={() => go("checkin")} className={`${tile} bg-[hsl(152_45%_86%)] text-[#16241d] shadow-[0_10px_25px_-15px_rgba(0,0,0,0.5)]`}>
+            <span className="font-body text-[9px] tracking-luxe uppercase text-[#16241d]/60">{t.t.checkin[0]}</span>
             <span className="font-body text-sm font-medium leading-tight mt-1">{checkinSent ? t.t.checkin[1] : t.t.checkin[2]}</span>
-            <span className={`mt-auto ml-auto h-11 w-11 rounded-full inline-flex items-center justify-center ${checkinSent ? "bg-primary text-primary-foreground" : "bg-secondary"}`}>{checkinSent ? <Check className="h-5 w-5" /> : <ClipboardList className="h-5 w-5" />}</span>
+            <span className={`mt-auto self-end h-12 w-12 rounded-2xl inline-flex items-center justify-center ${checkinSent ? "bg-[#16241d] text-white" : "bg-white text-[#16241d]"}`}>{checkinSent ? <Check className="h-5 w-5" /> : <ClipboardList className="h-5 w-5" />}</span>
           </button>
-          <button onClick={() => go("progress")} className={`${tile} bg-card border border-border`}>
+
+          <button onClick={() => go("progress")} className={`${tile} bg-[#f7f1e8] text-[#16241d] shadow-[0_10px_25px_-15px_rgba(0,0,0,0.5)]`}>
             <span className="font-body text-[9px] tracking-luxe uppercase text-[hsl(var(--vermilion))]">{t.t.progress[0]}</span>
-            {lastWeight ? <><span className="font-display text-3xl leading-none mt-1">{lastWeight} <span className="text-base">kg</span></span><span className="font-body text-[11px] text-muted-foreground">{t.t.progress[1]}</span></>
+            {lastWeight ? <><span className="font-display text-3xl leading-none mt-1">{lastWeight} <span className="text-base">kg</span></span><span className="font-body text-[11px] text-[#16241d]/60">{t.t.progress[1]}</span></>
               : <span className="font-body text-sm font-medium leading-tight mt-1">{t.t.progress[2]}</span>}
-            <TrendingUp className="mt-auto ml-auto h-6 w-6 text-[hsl(var(--vermilion))]" />
+            <span className="mt-auto self-end h-12 w-12 rounded-2xl bg-[hsl(var(--vermilion))] text-white inline-flex items-center justify-center"><TrendingUp className="h-5 w-5" /></span>
           </button>
         </div>
       </div>
