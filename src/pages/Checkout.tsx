@@ -1,34 +1,32 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowLeft, CheckCircle2, Loader2, Lock, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Instagram, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { AuthDialog } from "@/components/AuthDialog";
-import { loadSdk, type PayPalActions, type PayPalButtons } from "@/components/PayPalPay";
 import { useLang } from "@/i18n";
 import { useAuth, PLAN_NAMES, type PlanId } from "@/hooks/use-auth";
-import { supabase } from "@/integrations/supabase/client";
-import { PAYPAL, PRICES } from "@/data/payments";
+import { PRICES } from "@/data/payments";
+import { IG_DM } from "@/data/catalog";
+import { openInstagramApp } from "@/lib/instagram";
 import pKit from "@/assets/p-kit.webp";
 import pShaker from "@/assets/p-shaker.webp";
 
 const T = {
-  en: { pay: "Pay DB FitLife", month: "Monthly membership", qty: "1 month", subtotal: "Subtotal", total: "Total due", contact: "Your details", email: "Email", name: "Full name", method: "Payment", fill: "Enter your email and name to pay.", secure: "Secure payment by PayPal. Card or PayPal account.", terms: "Terms", privacy: "Privacy", powered: "Powered by", back: "Back to plans",
+  en: { month: "Monthly membership", qty: "1 month", subtotal: "Subtotal", total: "Total", terms: "Terms", privacy: "Privacy", back: "Back to plans",
     feats: { "Strong-and-Toned": ["Personal training plan for 4 weeks", "Calories, protein and meal ideas", "Workout log and progress"], "VIP-1-1": ["Everything in Strong & Toned", "Smart Plate calculator", "Weekly check-in with Dalila"] },
-    okActive: "Your plan is active now. Enjoy!", okPending: "As soon as you create your account with the same email and confirm it, your plan unlocks automatically.", okTitle: "Payment received!", okText: "Thank you! Your membership will be activated within 24 hours.", okAccount: "Create your account with {email} to get your plan.", create: "Create my account", open: "Open my account", err: "The payment didn't go through. Please try again or message me on Instagram.", loading: "Loading payment…", test: "Test mode: no real money is charged." },
-  de: { pay: "DB FitLife bezahlen", month: "Monatliche Mitgliedschaft", qty: "1 Monat", subtotal: "Zwischensumme", total: "Gesamtbetrag", contact: "Deine Daten", email: "E-Mail", name: "Vollständiger Name", method: "Zahlung", fill: "Gib E-Mail und Name ein, um zu bezahlen.", secure: "Sichere Zahlung über PayPal. Karte oder PayPal-Konto.", terms: "AGB", privacy: "Datenschutz", powered: "Powered by", back: "Zurück zu den Plänen",
+    title: "How to join", sub: "Card payment on the website is coming soon. Until then, you join with a message:", steps: ["Message me on Instagram and tell me your plan: {plan}", "We agree on the payment, I send you all the details", "I unlock your plan the same day"], ig: "Message me on Instagram", acct: "Create your account now", acctSub: "Create your account with the email you send me, so I can unlock your plan right away.", open: "Open my account" },
+  de: { month: "Monatliche Mitgliedschaft", qty: "1 Monat", subtotal: "Zwischensumme", total: "Gesamt", terms: "AGB", privacy: "Datenschutz", back: "Zurück zu den Plänen",
     feats: { "Strong-and-Toned": ["Persönlicher Trainingsplan für 4 Wochen", "Kalorien, Eiweiß und Mahlzeiten", "Trainingslog und Fortschritt"], "VIP-1-1": ["Alles aus Strong & Toned", "Smart-Plate-Rechner", "Wöchentlicher Check-in mit Dalila"] },
-    okActive: "Dein Plan ist jetzt aktiv. Viel Spaß!", okPending: "Sobald du dein Konto mit derselben E-Mail erstellst und bestätigst, wird dein Plan automatisch freigeschaltet.", okTitle: "Zahlung erhalten!", okText: "Danke! Deine Mitgliedschaft wird innerhalb von 24 Stunden freigeschaltet.", okAccount: "Erstelle dein Konto mit {email}, um deinen Plan zu bekommen.", create: "Konto erstellen", open: "Mein Konto öffnen", err: "Die Zahlung hat nicht geklappt. Versuche es noch einmal oder schreib mir auf Instagram.", loading: "Zahlung wird geladen…", test: "Testmodus: es wird kein echtes Geld abgebucht." },
-  sr: { pay: "Plati DB FitLife", month: "Mesečno članstvo", qty: "1 mesec", subtotal: "Međuzbir", total: "Ukupno za plaćanje", contact: "Tvoji podaci", email: "Email", name: "Ime i prezime", method: "Plaćanje", fill: "Upiši email i ime da bi platila.", secure: "Sigurno plaćanje preko PayPal-a. Kartica ili PayPal nalog.", terms: "Uslovi", privacy: "Privatnost", powered: "Powered by", back: "Nazad na planove",
+    title: "So wirst du Mitglied", sub: "Kartenzahlung auf der Website kommt bald. Bis dahin meldest du dich per Nachricht an:", steps: ["Schreib mir auf Instagram, welchen Plan du willst: {plan}", "Wir klären die Zahlung, ich schicke dir alle Details", "Ich schalte deinen Plan noch am selben Tag frei"], ig: "Schreib mir auf Instagram", acct: "Jetzt Konto erstellen", acctSub: "Erstelle dein Konto mit der E-Mail, die du mir schickst, dann schalte ich deinen Plan sofort frei.", open: "Mein Konto öffnen" },
+  sr: { month: "Mesečno članstvo", qty: "1 mesec", subtotal: "Međuzbir", total: "Ukupno", terms: "Uslovi", privacy: "Privatnost", back: "Nazad na planove",
     feats: { "Strong-and-Toned": ["Lični plan treninga za 4 nedelje", "Kalorije, proteini i ideje za obroke", "Evidencija treninga i napredak"], "VIP-1-1": ["Sve iz Strong & Toned", "Smart Plate kalkulator", "Nedeljni check-in sa Dalilom"] },
-    okActive: "Tvoj plan je sada aktivan. Uživaj!", okPending: "Čim napraviš nalog sa istim emailom i potvrdiš ga, tvoj plan se automatski otključava.", okTitle: "Plaćanje je primljeno!", okText: "Hvala! Tvoje članstvo će biti aktivirano u roku od 24 sata.", okAccount: "Napravi nalog sa {email} da dobiješ svoj plan.", create: "Napravi nalog", open: "Otvori moj nalog", err: "Plaćanje nije uspelo. Pokušaj ponovo ili mi piši na Instagramu.", loading: "Učitavam plaćanje…", test: "Test način: ne naplaćuje se pravi novac." },
-  sq: { pay: "Paguaj DB FitLife", month: "Anëtarësim mujor", qty: "1 muaj", subtotal: "Nëntotali", total: "Totali për pagesë", contact: "Të dhënat e tua", email: "Email", name: "Emri dhe mbiemri", method: "Pagesa", fill: "Shkruaj emailin dhe emrin për të paguar.", secure: "Pagesë e sigurt përmes PayPal. Kartë ose llogari PayPal.", terms: "Kushtet", privacy: "Privatësia", powered: "Powered by", back: "Kthehu te planet",
+    title: "Kako da se učlaniš", sub: "Plaćanje karticom na sajtu stiže uskoro. Do tada se učlaniš preko poruke:", steps: ["Piši mi na Instagram i napiši koji plan želiš: {plan}", "Dogovorimo plaćanje, pošaljem ti sve podatke", "Otključam ti plan isti dan"], ig: "Piši mi na Instagram", acct: "Napravi nalog odmah", acctSub: "Napravi nalog sa emailom koji mi pošalješ, pa ti plan otključam odmah.", open: "Otvori moj nalog" },
+  sq: { month: "Anëtarësim mujor", qty: "1 muaj", subtotal: "Nëntotali", total: "Totali", terms: "Kushtet", privacy: "Privatësia", back: "Kthehu te planet",
     feats: { "Strong-and-Toned": ["Plan personal stërvitjeje për 4 javë", "Kalori, proteina dhe ide për vakte", "Regjistrim stërvitjesh dhe progres"], "VIP-1-1": ["Gjithçka nga Strong & Toned", "Kalkulatori Smart Plate", "Check-in javor me Dalilën"] },
-    okActive: "Plani yt tani është aktiv. Shijoje!", okPending: "Sapo të krijosh llogari me të njëjtin email dhe ta konfirmosh, plani yt hapet automatikisht.", okTitle: "Pagesa u mor!", okText: "Faleminderit! Anëtarësimi yt do të aktivizohet brenda 24 orëve.", okAccount: "Krijo llogari me {email} për të marrë planin tënd.", create: "Krijo llogari", open: "Hap llogarinë time", err: "Pagesa nuk u krye. Provo përsëri ose më shkruaj në Instagram.", loading: "Po ngarkoj pagesën…", test: "Mënyrë testimi: nuk tërhiqen para të vërteta." },
+    title: "Si të anëtarësohesh", sub: "Pagesa me kartë në faqe vjen së shpejti. Deri atëherë anëtarësohesh me mesazh:", steps: ["Më shkruaj në Instagram cilin plan dëshiron: {plan}", "Biem dakord për pagesën, të dërgoj të gjitha të dhënat", "Ta hap planin në të njëjtën ditë"], ig: "Më shkruaj në Instagram", acct: "Krijo llogari tani", acctSub: "Krijo llogari me emailin që më dërgon, dhe ta hap planin menjëherë.", open: "Hap llogarinë time" },
 };
 
 const money = (n: number, lang: string) => n.toLocaleString(lang === "en" ? "en" : "de", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
-const validEmail = (e: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.trim());
 
 const Checkout = () => {
   const { lang, setLang } = useLang();
@@ -36,76 +34,10 @@ const Checkout = () => {
   const [params] = useSearchParams();
   const plan: PlanId = params.get("plan") === "Strong-and-Toned" ? "Strong-and-Toned" : "VIP-1-1";
   const price = PRICES[plan];
-  const { user, refresh } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
-  const [state, setState] = useState<"loading" | "ready" | "done" | "error">("loading");
-  const [detail, setDetail] = useState("");
   const [authOpen, setAuthOpen] = useState(false);
-  const [auto, setAuto] = useState<"" | "active" | "pending">("");
-  const ref = useRef<HTMLDivElement>(null);
-  const live = useRef({ email, name });
-  live.current = { email, name };
-  const ok = validEmail(email) && name.trim().length >= 2;
-
-  useEffect(() => {
-    if (user) { setEmail((e) => e || user.email || ""); setName((n) => n || (user.user_metadata?.name as string) || ""); }
-  }, [user]);
-
-  useEffect(() => {
-    let buttons: PayPalButtons | null = null; let alive = true;
-    setState("loading");
-    loadSdk().then(() => {
-      if (!alive || !ref.current || !window.paypal) return;
-      ref.current.innerHTML = "";
-      buttons = window.paypal.Buttons({
-        style: { layout: "vertical", shape: "rect", color: "black", label: "pay", height: 48 },
-        onClick: (_d: unknown, actions: { reject: () => void; resolve: () => void }) => {
-          if (!(validEmail(live.current.email) && live.current.name.trim().length >= 2)) { setDetail(""); setState("ready"); return actions.reject(); }
-          return actions.resolve();
-        },
-        createOrder: (_d: unknown, actions: PayPalActions) => actions.order.create({
-          intent: "CAPTURE",
-          purchase_units: [{
-            description: `DB FitLife ${PLAN_NAMES[plan]}, 1 month`,
-            custom_id: `${plan}|${live.current.email.trim().toLowerCase()}`.slice(0, 127),
-            amount: { currency_code: PAYPAL.currency, value: price.toFixed(2) },
-          }],
-          application_context: { brand_name: "DB FitLife", shipping_preference: "NO_SHIPPING" },
-        }),
-        onApprove: async (_d: unknown, actions: PayPalActions) => {
-          let r: Awaited<ReturnType<PayPalActions["order"]["capture"]>>;
-          try { r = await actions.order.capture(); }
-          catch (e) { setDetail(String((e as Error)?.message || e).slice(0, 300)); setState("error"); return; }
-          const em = live.current.email.trim().toLowerCase(), nm = live.current.name.trim();
-          try {
-            await (supabase.rpc as unknown as (fn: string, args: object) => PromiseLike<unknown>)("record_payment", {
-              p_order: r.id, p_email: em, p_name: nm, p_plan: plan, p_amount: price, p_currency: PAYPAL.currency, p_status: r.status, p_test: PAYPAL.sandbox,
-            });
-          } catch { /* the payment itself succeeded; the record is a convenience */ }
-          try { localStorage.setItem("paid-plan", JSON.stringify({ plan, id: r.id, amount: price, status: r.status, email: em, at: new Date().toISOString() })); } catch { /* ignore */ }
-          if (user) {
-            try { localStorage.removeItem("paid-plan"); } catch { /* ignore */ }
-            await supabase.auth.updateUser({ data: { plan, payment_reported: new Date().toISOString(), payment: { provider: "paypal", id: r.id, status: r.status, amount: price, currency: PAYPAL.currency, plan, payer: r.payer?.email_address || em, test: PAYPAL.sandbox, at: new Date().toISOString() } } });
-            await refresh();
-          }
-          try {
-            const { data } = await supabase.functions.invoke("paypal-activate", { body: { orderId: r.id } });
-            if (data?.activated) { setAuto("active"); try { localStorage.removeItem("paid-plan"); } catch { /* ignore */ } await refresh(); }
-            else if (data?.pending) setAuto("pending");
-          } catch { /* manual activation still works */ }
-          setState("done");
-          window.scrollTo(0, 0);
-        },
-        onCancel: () => setState("ready"),
-        onError: (e: unknown) => { setDetail(String((e as Error)?.message || e).slice(0, 300)); setState("error"); },
-      });
-      buttons.render(ref.current).then(() => alive && setState("ready")).catch(() => alive && setState("error"));
-    }).catch(() => alive && setState("error"));
-    return () => { alive = false; buttons?.close().catch(() => {}); };
-  }, [plan]); // eslint-disable-line react-hooks/exhaustive-deps
-
+  useEffect(() => { window.scrollTo(0, 0); }, []);
   const img = plan === "VIP-1-1" ? pKit : pShaker;
 
   return (
@@ -117,9 +49,8 @@ const Checkout = () => {
             <Link to="/plans" aria-label={c.back} className="h-9 w-9 -ml-2 inline-flex items-center justify-center rounded-full hover:bg-secondary"><ArrowLeft className="h-4 w-4" /></Link>
             <span className="h-9 w-9 rounded-full bg-[#0F372B] inline-flex items-center justify-center font-display text-[15px] leading-none"><span className="text-[#E8392B]">D</span><span className="text-[#EFE7DA]/50 italic">/</span><span className="text-[#EFE7DA] italic">B</span></span>
             <span className="font-body text-sm font-medium">DB FitLife</span>
-            {PAYPAL.sandbox && <span className="rounded bg-amber-200 text-amber-900 px-1.5 py-0.5 font-body text-[10px] font-semibold uppercase">Test mode</span>}
           </div>
-          <p className="font-body text-sm text-muted-foreground">{c.pay}</p>
+          <p className="font-body text-sm text-muted-foreground">{PLAN_NAMES[plan]}</p>
           <p className="font-body text-4xl font-semibold tracking-tight mt-1 mb-8">{money(price, lang)}</p>
           <div className="flex gap-4 items-start">
             <img src={img} alt="" className="h-14 w-14 rounded-lg object-contain bg-secondary p-1 shrink-0" />
@@ -134,52 +65,45 @@ const Checkout = () => {
             <div className="flex justify-between border-t border-border pt-3"><span className="font-medium">{c.total}</span><span className="font-semibold">{money(price, lang)}</span></div>
           </div>
           <div className="hidden lg:flex gap-4 mt-24 font-body text-xs text-muted-foreground">
-            <span>{c.powered} <b className="font-semibold">PayPal</b></span><Link to="/terms" className="hover:text-foreground">{c.terms}</Link><Link to="/privacy" className="hover:text-foreground">{c.privacy}</Link>
+            <Link to="/terms" className="hover:text-foreground">{c.terms}</Link><Link to="/privacy" className="hover:text-foreground">{c.privacy}</Link>
           </div>
         </div>
       </aside>
 
-      {/* right: payment */}
+      {/* right: how to join (no online payment for now) */}
       <main className="bg-card lg:shadow-[-12px_0_30px_-20px_rgba(0,0,0,0.25)] border-t lg:border-t-0 border-border">
         <div className="w-full max-w-md mx-auto lg:mx-0 lg:ml-16 px-5 pt-8 pb-12 lg:pt-20">
-          {state === "done" ? (
-            <div className="text-center py-10">
-              <CheckCircle2 className="h-14 w-14 mx-auto text-[hsl(var(--vermilion))] mb-4" />
-              <h1 className="font-display text-4xl mb-3">{c.okTitle}</h1>
-              <p className="font-body text-sm text-muted-foreground mb-2">{auto === "active" ? c.okActive : auto === "pending" ? c.okPending : c.okText}</p>
-              {user ? (
-                <Button onClick={() => navigate("/account")} className="mt-6 w-full h-12 rounded-lg bg-primary text-primary-foreground font-body text-sm">{c.open}</Button>
-              ) : (
-                <>
-                  <p className="font-body text-sm mb-6">{c.okAccount.replace("{email}", email.trim())}</p>
-                  <Button onClick={() => setAuthOpen(true)} className="w-full h-12 rounded-lg bg-[hsl(var(--vermilion))] text-white hover:bg-[hsl(var(--vermilion)/0.9)] font-body text-sm">{c.create}</Button>
-                </>
-              )}
-            </div>
-          ) : (
-            <>
-              <h2 className="font-body text-base font-semibold mb-3">{c.contact}</h2>
-              <label className="block font-body text-sm text-muted-foreground mb-1.5">{c.email}</label>
-              <Input type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="h-11 rounded-lg bg-background mb-4" />
-              <label className="block font-body text-sm text-muted-foreground mb-1.5">{c.name}</label>
-              <Input autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className="h-11 rounded-lg bg-background mb-7" />
+          <h1 className="font-display text-4xl leading-tight">{c.title}</h1>
+          <p className="font-body text-sm text-muted-foreground mt-2">{c.sub}</p>
+          <ol className="mt-6 space-y-4">
+            {c.steps.map((st, i) => (
+              <li key={i} className="flex gap-3 items-start">
+                <span className="h-8 w-8 shrink-0 rounded-full bg-[hsl(var(--vermilion))] text-white inline-flex items-center justify-center font-body text-sm font-semibold">{i + 1}</span>
+                <span className="font-body text-sm pt-1.5">{st.split("{plan}")[0]}{st.includes("{plan}") && <b className="font-semibold">{PLAN_NAMES[plan]}</b>}{st.split("{plan}")[1]}</span>
+              </li>
+            ))}
+          </ol>
+          <a href={IG_DM} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (openInstagramApp()) e.preventDefault(); }}
+            className="mt-8 w-full h-12 rounded-xl bg-[hsl(var(--vermilion))] text-white hover:bg-[hsl(var(--vermilion)/0.9)] inline-flex items-center justify-center gap-2 font-body text-sm font-medium">
+            <Instagram className="h-4 w-4" /> {c.ig}
+          </a>
 
-              <h2 className="font-body text-base font-semibold mb-3">{c.method}</h2>
-              {PAYPAL.sandbox && <p className="mb-3 font-body text-xs text-amber-700">{c.test}</p>}
-              {!ok && <p className="mb-3 font-body text-xs text-muted-foreground">{c.fill}</p>}
-              {state === "loading" && <p className="font-body text-xs text-muted-foreground inline-flex items-center gap-2 mb-2"><Loader2 className="h-4 w-4 animate-spin" /> {c.loading}</p>}
-              {state === "error" && <div role="alert" className="font-body text-sm text-destructive bg-destructive/10 rounded-lg px-4 py-3 mb-3">{c.err}{detail && <span className="block mt-1 text-[11px] opacity-80 break-all">PayPal: {detail}</span>}</div>}
-              <div className={`transition-opacity ${ok ? "" : "opacity-50"}`}><div ref={ref} className="min-h-[110px]" /></div>
-              <p className="mt-4 font-body text-xs text-muted-foreground inline-flex items-center gap-1.5"><Lock className="h-3.5 w-3.5" /> {c.secure}</p>
-              <p className="mt-2 font-body text-xs text-muted-foreground inline-flex items-center gap-1.5"><ShieldCheck className="h-3.5 w-3.5" /> Visa · Mastercard · PayPal</p>
-              <div className="flex lg:hidden gap-4 mt-8 font-body text-xs text-muted-foreground">
-                <span>{c.powered} <b className="font-semibold">PayPal</b></span><Link to="/terms">{c.terms}</Link><Link to="/privacy">{c.privacy}</Link>
-              </div>
-            </>
-          )}
+          <div className="mt-8 rounded-2xl border border-border bg-background p-5">
+            {user ? (
+              <Button onClick={() => navigate("/account")} variant="outline" className="w-full h-12 rounded-xl font-body text-sm">{c.open}</Button>
+            ) : (
+              <>
+                <p className="font-body text-sm text-muted-foreground mb-4">{c.acctSub}</p>
+                <Button onClick={() => setAuthOpen(true)} variant="outline" className="w-full h-12 rounded-xl font-body text-sm gap-2"><UserPlus className="h-4 w-4" /> {c.acct}</Button>
+              </>
+            )}
+          </div>
+          <div className="flex lg:hidden gap-4 mt-8 font-body text-xs text-muted-foreground">
+            <Link to="/terms">{c.terms}</Link><Link to="/privacy">{c.privacy}</Link>
+          </div>
         </div>
       </main>
-      <AuthDialog open={authOpen} onOpenChange={setAuthOpen} defaultMode="register" lang={lang} onLangChange={setLang} defaultEmail={email.trim()} defaultName={name.trim()} />
+      <AuthDialog open={authOpen} onOpenChange={setAuthOpen} defaultMode="register" lang={lang} onLangChange={setLang} />
     </div>
   );
 };
