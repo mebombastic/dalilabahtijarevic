@@ -5,10 +5,8 @@ import type { PlanId } from "@/hooks/use-auth";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Mail, Lock, Eye, EyeOff, X, Globe, User, Check, ArrowRight, Loader2 } from "lucide-react";
-import heroImg from "@/assets/hero-coach-light.jpg";
-import heroImgDark from "@/assets/hero-coach-dark.jpg";
+import glowImg from "@/assets/hero-train-glow.jpg";
 
 type Lang = "en" | "de" | "sr" | "sq";
 type Mode = "register" | "login";
@@ -231,34 +229,35 @@ export const AuthDialog = ({ open, onOpenChange, defaultMode = "register", lang,
     if (err) setError(c.errGeneric); else setInfo(c.resetSent);
   };
 
+  const field = "pl-11 h-12 rounded-xl bg-white/10 border-white/25 text-white placeholder:text-white/55 focus-visible:border-white/70 focus-visible:ring-0 font-body backdrop-blur-sm";
+  const icon = "absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/70";
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100%-1.5rem)] max-w-lg max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain p-0 gap-0 border-gold/30 bg-background rounded-2xl [&>button]:hidden">
+      <DialogContent className="w-[calc(100%-1.5rem)] max-w-lg max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain p-0 gap-0 border-0 bg-transparent shadow-none rounded-[28px] [&>button]:hidden">
         <DialogTitle className="sr-only">{isRegister ? c.create : c.signIn}</DialogTitle>
         <DialogDescription className="sr-only">{c.tagline}</DialogDescription>
 
-        {/* Header banner */}
-        <div className="relative h-32 sm:h-40 shrink-0 overflow-hidden border-b border-gold/30">
-          <img src={heroImg} alt="" className="absolute inset-0 w-full h-full object-cover opacity-40 block dark:hidden" />
-          <img src={heroImgDark} alt="" className="absolute inset-0 w-full h-full object-cover opacity-40 hidden dark:block" />
-
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/30" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(var(--gold)/0.25),transparent_70%)]" />
+        {/* Glass login: blurred green photo behind a frosted card */}
+        <div className="relative overflow-hidden rounded-[28px] p-3 sm:p-5 text-white">
+          <img src={glowImg} alt="" aria-hidden="true" className="absolute inset-0 w-full h-full object-cover object-[50%_30%] scale-110 blur-[2px]" />
+          <div className="absolute inset-0 bg-[#0b2219]/45" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(120,220,170,0.25),transparent_65%)]" />
 
           {/* Top controls */}
-          <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+          <div className="relative flex items-center justify-between mb-3">
             <div className="relative">
               <button
                 onClick={() => setLangOpen((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-background/60 backdrop-blur border border-border hover:border-gold/60 font-body text-[10px] tracking-luxe uppercase transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/25 hover:bg-white/20 font-body text-[10px] tracking-luxe uppercase transition-colors"
               >
                 <Globe className="h-3 w-3" /> {langLabel[lang]}
               </button>
               {langOpen && (
-                <div className="absolute left-0 top-full mt-1 z-10 bg-background border border-border min-w-[80px] shadow-soft">
+                <div className="absolute left-0 top-full mt-1 z-10 rounded-xl overflow-hidden bg-[#0b2219]/90 backdrop-blur-md border border-white/20 min-w-[80px]">
                   {(Object.keys(langLabel) as Lang[]).map((l) => (
                     <button key={l} onClick={() => { onLangChange(l); setLangOpen(false); }}
-                      className={`w-full text-left px-3 py-2 font-body text-[10px] tracking-luxe uppercase hover:bg-secondary hover:text-gold transition-colors ${l === lang ? "text-gold" : ""}`}>
+                      className={`w-full text-left px-3 py-2 font-body text-[10px] tracking-luxe uppercase hover:bg-white/10 transition-colors ${l === lang ? "text-[hsl(var(--vermilion))]" : ""}`}>
                       {langLabel[l]}
                     </button>
                   ))}
@@ -267,114 +266,91 @@ export const AuthDialog = ({ open, onOpenChange, defaultMode = "register", lang,
             </div>
             <button
               onClick={() => onOpenChange(false)}
-              className="h-8 w-8 inline-flex items-center justify-center bg-background/60 backdrop-blur border border-border hover:border-gold/60 hover:text-gold transition-colors"
+              className="h-8 w-8 inline-flex items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/25 hover:bg-white/20 transition-colors"
               aria-label="Close"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          {/* Brand center */}
-          <div className="absolute inset-x-0 bottom-4 text-center">
-            <div className="font-display font-bold text-3xl inline-flex items-center">
-              <span className="gold-text">D</span>
-              <span className="mx-0.5 text-foreground/40 italic font-light">/</span>
-              <span className="text-foreground italic">B</span>
+          {/* Frosted card */}
+          <div className="relative rounded-3xl bg-white/[0.08] backdrop-blur-xl border border-white/25 shadow-[0_20px_60px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.25)] px-5 py-7 sm:px-9 sm:py-9">
+            <div className="text-center mb-6">
+              <div className="font-display text-3xl inline-flex items-center">
+                <span>D</span><span className="mx-0.5 text-white/50 italic font-light">/</span><span className="italic">B</span>
+              </div>
+              <h2 className="font-display text-3xl sm:text-4xl mt-3">
+                {isRegister ? c.welcome : c.signInTitle}
+              </h2>
+              <p className="font-body text-sm text-white/75 mt-1.5">
+                {isRegister ? c.tagline : c.signInSub}
+              </p>
             </div>
-            <p className="font-script text-base text-gold mt-0.5">Prove yourself right.</p>
-          </div>
-        </div>
 
-        {/* Body */}
-        <div className="p-6 sm:p-8 md:p-10">
-          {/* Mode tabs */}
-          <div className="flex border border-border mb-8">
-            <button
-              onClick={() => setMode("register")}
-              className={`flex-1 py-2.5 font-body text-[10px] tracking-luxe uppercase transition-colors ${
-                isRegister ? "bg-gold text-primary-foreground" : "text-muted-foreground hover:text-gold"
-              }`}
-            >
-              {c.signUpLink}
-            </button>
-            <button
-              onClick={() => setMode("login")}
-              className={`flex-1 py-2.5 font-body text-[10px] tracking-luxe uppercase transition-colors ${
-                !isRegister ? "bg-gold text-primary-foreground" : "text-muted-foreground hover:text-gold"
-              }`}
-            >
-              {c.signInLink}
-            </button>
-          </div>
+            {/* Mode switch */}
+            <div className="flex p-1 rounded-full bg-white/10 border border-white/20 mb-6">
+              {(["register", "login"] as Mode[]).map((m) => (
+                <button key={m} type="button" onClick={() => setMode(m)}
+                  className={`flex-1 py-2.5 px-2 rounded-full font-body text-[10px] tracking-[0.14em] whitespace-nowrap uppercase transition-colors ${
+                    mode === m ? "bg-white text-[#0b2219]" : "text-white/75 hover:text-white"
+                  }`}>
+                  {m === "register" ? c.signUpLink : c.signInLink}
+                </button>
+              ))}
+            </div>
 
-          {/* Title */}
-          <div className="mb-7">
-            <h2 className="font-display text-3xl">
-              {isRegister ? c.welcome : c.signInTitle}<span className="gold-text">.</span>
-            </h2>
-            <p className="font-body text-sm text-muted-foreground mt-1.5">
-              {isRegister ? c.tagline : c.signInSub}
-            </p>
-            {isRegister && <p className="font-script text-lg text-gold mt-2">{c.subline}</p>}
-          </div>
-
-          <form onSubmit={submit} className="space-y-5">
-            {isRegister && (
-              <div className="space-y-1.5">
-                <Label className="font-body text-[10px] tracking-luxe uppercase text-foreground/70">{c.firstName}</Label>
+            <form onSubmit={submit} className="space-y-3.5">
+              {isRegister && (
                 <div className="relative">
-                  <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input type="text" required value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" placeholder={c.firstNamePh}
-                    className="pl-10 h-12 rounded-2xl bg-secondary/40 border-border focus-visible:border-gold focus-visible:ring-0 font-body" />
+                  <User className={icon} />
+                  <Input type="text" required value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" placeholder={c.firstName} aria-label={c.firstName} className={field} />
                 </div>
-              </div>
-            )}
+              )}
 
-            <div className="space-y-1.5">
-              <Label className="font-body text-[10px] tracking-luxe uppercase text-foreground/70">{c.email}</Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder={c.emailPh}
-                  className="pl-10 h-12 rounded-2xl bg-secondary/40 border-border focus-visible:border-gold focus-visible:ring-0 font-body" />
+                <Mail className={icon} />
+                <Input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder={c.email} aria-label={c.email} className={field} />
               </div>
-            </div>
 
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <Label className="font-body text-[10px] tracking-luxe uppercase text-foreground/70">{c.password}</Label>
-                {!isRegister && (
-                  <button type="button" onClick={forgot} className="font-body text-[10px] tracking-wide text-gold hover:underline underline-offset-4">
-                    {c.forgot}
-                  </button>
-                )}
-              </div>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input type={showPw ? "text" : "password"} required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={isRegister ? "new-password" : "current-password"} placeholder="••••••••"
-                  className="pl-10 pr-10 h-12 rounded-2xl bg-secondary/40 border-border focus-visible:border-gold focus-visible:ring-0 font-body" />
-                <button type="button" onClick={() => setShowPw((v) => !v)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-gold transition-colors">
+                <Lock className={icon} />
+                <Input type={showPw ? "text" : "password"} required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete={isRegister ? "new-password" : "current-password"} placeholder={c.password} aria-label={c.password}
+                  className={`${field} pr-11`} />
+                <button type="button" onClick={() => setShowPw((v) => !v)} aria-label="Show password"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white transition-colors">
                   {showPw ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
-            </div>
 
-            {error && <p role="alert" className="font-body text-sm text-destructive bg-destructive/10 rounded-xl px-4 py-3">{error}</p>}
-            {info && <p role="status" className="font-body text-sm text-foreground bg-gold/10 border border-gold/30 rounded-xl px-4 py-3">{info}</p>}
+              {!isRegister && (
+                <div className="flex justify-end">
+                  <button type="button" onClick={forgot} className="font-body text-xs text-white/80 hover:text-white hover:underline underline-offset-4">
+                    {c.forgot}
+                  </button>
+                </div>
+              )}
 
-            <Button type="submit" disabled={busy}
-              className="group w-full h-13 py-4 mt-2 bg-foreground text-background hover:bg-gold hover:text-primary-foreground rounded-2xl font-body text-xs tracking-luxe uppercase transition-all">
-              {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              <span>{isRegister ? c.create : c.signIn}</span>
-              <ArrowRight className="ml-2 h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-            </Button>
+              {error && <p role="alert" className="font-body text-sm text-white bg-red-500/25 border border-red-300/40 rounded-xl px-4 py-3">{error}</p>}
+              {info && <p role="status" className="font-body text-sm text-white bg-white/15 border border-white/30 rounded-xl px-4 py-3">{info}</p>}
 
+              <Button type="submit" disabled={busy}
+                className="group relative w-full h-12 mt-2 rounded-xl bg-white text-[#0b2219] hover:bg-white/90 font-body text-sm font-semibold transition-all">
+                {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                <span>{isRegister ? c.create : c.signIn}</span>
+                <ArrowRight className="absolute right-4 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </form>
+
+            <p className="font-body text-sm text-white/75 text-center mt-6">
+              {isRegister ? c.hasAccount : c.noAccount}{" "}
+              <button type="button" onClick={() => setMode(isRegister ? "login" : "register")} className="font-semibold text-white hover:underline underline-offset-4">
+                {isRegister ? c.signInLink : c.signUpLink}
+              </button>
+            </p>
             {isRegister && (
-              <p className="text-[10px] text-muted-foreground text-center font-body leading-relaxed pt-1">
-                {c.terms}
-              </p>
+              <p className="text-[10px] text-white/60 text-center font-body leading-relaxed mt-3">{c.terms}</p>
             )}
-          </form>
+          </div>
         </div>
       </DialogContent>
     </Dialog>
