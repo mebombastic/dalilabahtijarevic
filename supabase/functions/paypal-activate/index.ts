@@ -3,7 +3,7 @@
 // Turn OFF "Verify JWT" for this function (people without an account can pay too).
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const PRICES: Record<string, number> = { "Strong-and-Toned": 11.7, "VIP-1-1": 15.6 };
+const PRICES: Record<string, number> = { "Strong-and-Toned": 14.9, "VIP-1-1": 29.7 };
 const DAYS = 30;
 const PAYPAL_API = "https://api-m.paypal.com"; // live
 const cors = {

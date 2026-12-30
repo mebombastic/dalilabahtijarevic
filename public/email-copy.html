@@ -291,7 +291,7 @@ grant execute on function public.admin_set_membership(uuid, text, date) to authe
 // Turn OFF &quot;Verify JWT&quot; for this function (people without an account can pay too).
 import { createClient } from &quot;npm:@supabase/supabase-js@2&quot;;
 
-const PRICES: Record&lt;string, number&gt; = { &quot;Strong-and-Toned&quot;: 11.7, &quot;VIP-1-1&quot;: 15.6 };
+const PRICES: Record&lt;string, number&gt; = { &quot;Strong-and-Toned&quot;: 14.9, &quot;VIP-1-1&quot;: 29.7 };
 const DAYS = 30;
 const PAYPAL_API = &quot;https://api-m.paypal.com&quot;; // live
 const cors = {

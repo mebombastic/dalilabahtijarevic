@@ -13,6 +13,6 @@ export const PAYPAL = {
 
 /** Monthly prices in euros. */
 export const PRICES: Record<PlanId, number> = {
-  "Strong-and-Toned": 11.7,
-  "VIP-1-1": 15.6,
+  "Strong-and-Toned": 14.9,
+  "VIP-1-1": 29.7,
 };
